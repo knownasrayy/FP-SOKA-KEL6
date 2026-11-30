@@ -9,8 +9,12 @@ Repositori acuan dan pengerjaan Final Project mata kuliah **Strategi Optimasi Ko
 
 | Kriteria | Folder & Berkas | Deskripsi |
 | :--- | :--- | :--- |
+| **SSOT Tim (C-6)** | [`SSOT.md`](./SSOT.md) | Single Source of Truth alur pengerjaan, strategi optimasi, pembagian kerja 4 anggota (parsial + koordinasi), alur Git, kuota submission, template Strategy Card, dan checklist ujian lisan. |
 | **Panduan** | [`panduan/README.md`](./panduan/README.md) | Panduan lengkap platform SOKA Judge, langkah pengerjaan, aturan teknis, aturan Top 10, Strategy card, fitur menu, FAQ, dan tautan unduhan. |
 | **Soal** | [`soal/README.md`](./soal/README.md) | Soal lengkap *Hybrid Task Scheduling 2026*: cerita DPTSI ITS, spesifikasi VM, metrik fitness, surrogate vs evaluator (FE), CPMK, rubrik Q/S/E/K, kebijakan AI, public & hidden instances, dan rumus teknis lengkap. |
+| **Datasets Mentah** | [`datasets/README.md`](./datasets/README.md) | Dataset sumber resmi (`GoCJ_Dataset_1000.txt` & `SDSC-SP2-1998-4.2-cln.swf.gz`) terverifikasi SHA-256 terhadap `soka-kit/calibration.json`. |
+| **SOKA Kit** | [`soka-kit/`](./soka-kit/README.md) | SDK resmi (`soka_sdk.py`), local judge (`judge.py`), contoh solver, dan public instances beserta `.oracle.json`. |
+| **Public Instances** | [`Public Instance Untuk Latihan/`](./Public%20Instance%20Untuk%20Latihan/) | Salinan 6 file JSON public instance (`P-G-N` s.d. `P-S-T`) untuk inspeksi & latihan. |
 
 ## Jadwal Contest
 
