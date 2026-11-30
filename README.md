@@ -15,6 +15,9 @@ Repositori acuan dan pengerjaan Final Project mata kuliah **Strategi Optimasi Ko
 | **Datasets Mentah** | [`datasets/README.md`](./datasets/README.md) | Dataset sumber resmi (`GoCJ_Dataset_1000.txt` & `SDSC-SP2-1998-4.2-cln.swf.gz`) terverifikasi SHA-256 terhadap `soka-kit/calibration.json`. |
 | **SOKA Kit** | [`soka-kit/`](./soka-kit/README.md) | SDK resmi (`soka_sdk.py`), local judge (`judge.py`), contoh solver, dan public instances beserta `.oracle.json`. |
 | **Public Instances** | [`Public Instance Untuk Latihan/`](./Public%20Instance%20Untuk%20Latihan/) | Salinan 6 file JSON public instance (`P-G-N` s.d. `P-S-T`) untuk inspeksi & latihan. |
+| **Benchmark Tools** | [`tools/`](./tools/README.md) | Skrip benchmark otomatis (`tools/benchmark.py`) untuk evaluasi paralel 6 public instance × 3 seed (`Q, S, E, K, Nilai, CPMK`). |
+| **Experiments (4 Track)** | [`experiments/`](./experiments/README.md) | Area kerja parsial 4 anggota (`member1_track_a/` s.d. `member4_track_d/`) bebas konflik Git. |
+| **Submissions** | [`submissions/`](./submissions/README.md) | Arsip kandidat solver `.py` siap upload beserta dokumen Strategy Card `.md`. |
 
 ## Jadwal Contest
 

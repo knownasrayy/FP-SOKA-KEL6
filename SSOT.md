@@ -59,7 +59,7 @@ Setiap anggota memegang **1 Track Algoritma Parsial** (boleh bereksperimen bebas
 
 | Anggota | Nama / NRP | Track Algoritma Parsial | Peran Koordinasi Tim | Target Output Utama |
 | :--- | :--- | :--- | :--- | :--- |
-| **Anggota 1** | `[Isi Nama / NRP]` | **Track A:** *Constructive Heuristics & Warm-Start* | **Repo & Benchmark Lead** | Portofolio heuristik 0/low-FE (`Q ≥ 55`, `E @ 10% ≥ 70`, `K ≥ 85`) + skrip benchmark lokal standar (`6×3`). |
+| **Anggota 1** | **Rayhan Agnan Kusuma** (`5027241102`) | **Track A:** *Constructive Heuristics & Warm-Start* | **Repo & Benchmark Lead** | Portofolio heuristik 0/low-FE (`Q ≥ 55`, `E @ 10% ≥ 70`, `K ≥ 85`) + skrip benchmark lokal standar (`6×3`). |
 | **Anggota 2** | `[Isi Nama / NRP]` | **Track B:** *Surrogate-Assisted Local Search* (ILS / VNS / LNS / Tabu) | **Surrogate & Performance Lead** | Operator neighborhood + repair SLA/cost + kalibrasi estimasi vs aktual + optimasi CPU `< 80% cpu_limit_s`. |
 | **Anggota 3** | `[Isi Nama / NRP]` | **Track C:** *Surrogate-Assisted Metaheuristic* (GA / DE / PSO / Memetic) | **Submission, Quota & Leaderboard Coordinator** | Populasi hemat FE + kontrol varians (`S ≥ 95`) + manajemen antrean `Queue`, kuota `10/hari`, & pantau Top 10. |
 | **Anggota 4** | `[Isi Nama / NRP]` | **Track D:** *Hybrid / Adaptive Budget-Aware Solver* | **Strategy Card, Compare & Oral-Exam Lead** | Arsitektur **Champion Hybrid** (adaptif *tight* vs *normal*) + **Strategy Card** + materi `Compare` & Ujian Lisan. |
@@ -158,14 +158,14 @@ Setiap anggota memegang **1 Track Algoritma Parsial** (boleh bereksperimen bebas
 
 ### C. Perintah Uji Lokal Standar
 
-Jalankan dari dalam folder `soka-kit/`:
-
 ```bash
-# Uji cepat 1 instance (contoh P-G-T tight, seed 1)
-python judge.py run ../experiments/member1_track_a/solver.py --instance instances/P-G-T.json --seed 1
+# 1. Benchmark otomatis 18 run (6 public instances × 3 seeds) dari root repo (Paralel & Cepat)
+python3 tools/benchmark.py soka-kit/examples/edd_mct.py
+python3 tools/benchmark.py experiments/member1_track_a/solver.py --jobs 6
 
-# Uji dengan output JSON terstruktur (untuk skrip benchmark agregat di tools/)
-python judge.py run ../experiments/member1_track_a/solver.py --instance instances/P-G-T.json --seed 1 --json
+# 2. Uji cepat 1 instance langsung dengan local judge dari folder soka-kit/
+cd soka-kit
+python3 judge.py run ../experiments/member1_track_a/solver.py --instance instances/P-G-T.json --seed 1
 ```
 
 **Standar Benchmark Lokal Wajib Sebelum Klaim Skor:**
@@ -180,7 +180,7 @@ Jalankan pada seluruh **6 public instance** (`P-G-N`, `P-G-T`, `P-R-N`, `P-R-T`,
 
 | Tanggal | Fase | Fokus Utama | PIC | Target Keluaran |
 | :--- | :--- | :--- | :--- | :--- |
-| **30 Nov** *(Hari 1)* | **Setup & Baseline** | `soka-kit/`, `Public Instance Untuk Latihan/`, dan `datasets/` (`GoCJ` + `SDSC`) **sudah tersedia di repo**. Langkah selanjutnya: buat struktur `experiments/`, `tools/`, `submissions/`; jalankan baseline `edd_mct.py` & `local_search.py` di 6 public instance; isi nama anggota di SSOT. | Semua (Lead: M1) | Struktur kerja siap & baseline skor lokal tercatat di §8. |
+| **30 Nov** *(Hari 1)* | **Setup & Baseline (`✅ SELESAI`)** | Struktur `experiments/member1..4/`, `tools/benchmark.py`, `submissions/`, `soka-kit/`, `Public Instance Untuk Latihan/`, dan `datasets/` (`GoCJ` + `SDSC`) sudah siap. Baseline 18 run (`6 public × 3 seed`) untuk `edd_mct.py` (**Nilai 56 / C**) & `local_search.py` (**Nilai 66 / B**) selesai dijalankan dan dicatat di §8. | Semua (Lead: M1) | Struktur kerja siap & baseline skor lokal tercatat lengkap di §8 (`✅`). |
 | **01–02 Des** *(Hari 2–3)* | **Eksplorasi Parsial** | Masing-masing anggota kembangkan solver parsial di `experiments/memberX/`. Uji `Test run` untuk validasi kompatibilitas server (stdlib/numpy/scipy & CPU limit). | M1, M2, M3, M4 | 4 prototype solver berjalan bersih di local judge & Test run. |
 | **03 Des** *(Hari 4)* | **Benchmark & Seleksi Awal** | Jalankan benchmark penuh `6×3` untuk semua track; pilih 1–2 kandidat paling stabil + siap dikirim duluan saat Graded dibuka. | Semua (Lead: M1 & M3) | Kandidat lock-in + draf Strategy Card siap. |
 | **04 Des 00:00 WIB** *(Hari 5)* | **Graded Dibuka (Lock-In)** | Kirim graded submission pertama dari kandidat terbaik untuk mengamankan **Aturan Top 10** & mendapatkan baseline skor di hidden instance. | M3 & M4 | Submission Graded #1 tercatat; analisis gap per hidden instance. |
@@ -216,12 +216,50 @@ Jalankan pada seluruh **6 public instance** (`P-G-N`, `P-G-T`, `P-R-N`, `P-R-T`,
 
 | ID / Versi | Tanggal | PIC | Algoritma & Track | Kategori | Local Avg (`Q / S / E / K → Nilai`) | Server Graded (`Q / S / E / K → Nilai`) | Final `★` | Catatan / Hipotesis |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :---: | :--- |
-| `base-01` | 30 Nov | M1 | `examples/edd_mct.py` | Heuristic | `—` | *N/A (Test only)* | — | Baseline 0 FE |
-| `base-02` | 30 Nov | M2 | `examples/local_search.py` | Hybrid | `—` | *N/A (Test only)* | — | Baseline surrogate local search |
+| `base-01` | 30 Nov | M1 | `soka-kit/examples/edd_mct.py` | Heuristic | `45.0 / 100.0 / 45.0 / 82.8 → 56 (C)` | *N/A (Baseline)* | — | Baseline 0 FE (`CPMK-1=82.8, CPMK-2=45.0, CPMK-3=52.9`) |
+| `base-02` | 30 Nov | M1 | `soka-kit/examples/local_search.py` | Hybrid | `61.6 / 90.2 / 59.9 / 71.2 → 66 (B)` | *N/A (Baseline)* | — | Baseline surrogate local search (`CPMK-1=71.2, CPMK-2=59.9, CPMK-3=65.7`) |
 | `tA-v1` | — | M1 | `[Track A]` | Heuristic | `—` | `—` | — | — |
 | `tB-v1` | — | M2 | `[Track B]` | Hybrid | `—` | `—` | — | — |
 | `tC-v1` | — | M3 | `[Track C]` | Metaheuristic | `—` | `—` | — | — |
 | `tD-v1` | — | M4 | `[Champion Hybrid]` | Hybrid | `—` | `—` | — | — |
+
+#### Rincian Baseline Hari 1 per Instance (`6 Public Instances × 3 Seeds = 18 Run`)
+
+**1. `base-01` — `soka-kit/examples/edd_mct.py` (`0 FE`, Deterministic Heuristic)**
+
+| Instance | Family | Tier | `N` | `M` | Budget | Median Fitness | `CV%` | `FE Avg` | `Q` | `S` | `E` | `K` | Total |
+| :--- | :--- | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| **P-G-N** | GoCJ | normal | 600 | 40 | 12,000 | `1.3964` | `0.00%` | `0` | `47.6` | `100.0` | `47.6` | `86.4` | `58.7` |
+| **P-G-T** | GoCJ | tight | 300 | 20 | 1,500 | `1.3169` | `0.00%` | `0` | `48.4` | `100.0` | `48.4` | `81.8` | `58.5` |
+| **P-R-N** | Synthetic | normal | 800 | 52 | 16,000 | `1.2084` | `0.00%` | `0` | `42.6` | `100.0` | `42.6` | `85.7` | `54.8` |
+| **P-R-T** | Synthetic | tight | 500 | 32 | 2,500 | `2.0037` | `0.00%` | `0` | `42.2` | `100.0` | `42.2` | `80.2` | `53.7` |
+| **P-S-N** | SDSC | normal | 600 | 40 | 12,000 | `2.0069` | `0.00%` | `0` | `44.3` | `100.0` | `44.3` | `76.5` | `54.7` |
+| **P-S-T** | SDSC | tight | 300 | 20 | 1,500 | `1.8047` | `0.00%` | `0` | `45.1` | `100.0` | `45.1` | `86.2` | `56.8` |
+| **Rata-rata** | — | — | — | — | — | — | **`0.00%`** | **`0`** | **`45.0`** | **`100.0`** | **`45.0`** | **`82.8`** | **`56 (Grade C)`** |
+
+**2. `base-02` — `soka-kit/examples/local_search.py` (Surrogate-Assisted Local Search)**
+
+| Instance | Family | Tier | `N` | `M` | Budget | Median Fitness | `CV%` | `FE Avg` | `Q` | `S` | `E` | `K` | Total |
+| :--- | :--- | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| **P-G-N** | GoCJ | normal | 600 | 40 | 12,000 | `1.2204` | `0.61%` | `3,444` | `68.0` | `97.5` | `68.5` | `82.1` | `73.1` |
+| **P-G-T** | GoCJ | tight | 300 | 20 | 1,500 | `1.2204` | `1.17%` | `1,500` | `61.4` | `85.1` | `58.6` | `75.2` | `65.4` |
+| **P-R-N** | Synthetic | normal | 800 | 52 | 16,000 | `0.9812` | `1.45%` | `3,840` | `75.3` | `78.9` | `72.0` | `86.7` | `76.9` |
+| **P-R-T** | Synthetic | tight | 500 | 32 | 2,500 | `1.5995` | `0.26%` | `2,500` | `48.1` | `100.0` | `47.7` | `55.7` | `54.4` |
+| **P-S-N** | SDSC | normal | 600 | 40 | 12,000 | `1.6104` | `0.56%` | `3,150` | `54.2` | `98.7` | `55.1` | `52.8` | `58.6` |
+| **P-S-T** | SDSC | tight | 300 | 20 | 1,500 | `1.5384` | `1.36%` | `1,500` | `62.4` | `80.9` | `57.5` | `74.4` | `65.3` |
+| **Rata-rata** | — | — | — | — | — | — | **`0.90%`** | **`2,656`** | **`61.6`** | **`90.2`** | **`59.9`** | **`71.2`** | **`66 (Grade B)`** |
+
+#### Temuan & Diagnosis Penting dari Baseline Hari 1 (Target Aksi untuk 4 Track)
+
+1. **Bottleneck CPU pada `problem.surrogate()` di Tier Normal (`P-G-N`, `P-R-N`, `P-S-N`):**
+   - Pada tier *normal*, `local_search.py` hanya sempat memakai **24%–28% dari budget FE** (`3.444/12.000` di `P-G-N`, `3.840/16.000` di `P-R-N`, `3.150/12.000` di `P-S-N`) karena waktu CPU habis untuk memanggil `problem.surrogate()` penuh (`O(n log n)`) sebanyak 60× tiap 4 FE.
+   - **Aksi Track B & C:** Gunakan **incremental / fast delta-surrogate** (hanya hitung ulang 1–2 VM yang berubah saat `relocate`/`swap`) atau vektorisasi `numpy` agar bisa menghabiskan 100% budget FE di tier *normal*.
+2. **Penurunan Compliance `K` dari `82.8` (`edd_mct`) ke `71.2` (`local_search`), terutama di `P-R-T` (`55.7`) dan `P-S-N` (`52.8`):**
+   - Mutasi `swap` acak pada `prio` di `local_search.py` merusak urutan **EDD (Earliest Due Date)** sehingga meningkatkan jumlah task yang terlambat (`SLA`).
+   - **Aksi Track A & B:** Pertahankan urutan `prio` berbasis **EDD / Slack** di dalam tiap VM dan tambahkan operator repair khusus untuk task terlambat & `cost_max`.
+3. **Kesenjangan Warm-Start (`Q = 45.0` vs Anchor Best Heuristic `50.0`):**
+   - Anchor `Best Heuristic (50)` dosen menggunakan **Max-Min + urutan EDD**, sedangkan `edd_mct.py` hanya memakai **EDD-MCT** (`Q = 45.0`).
+   - **Aksi Track A:** Bangun portofolio multi-heuristik di awal (`Max-Min + EDD`, `Min-Min + EDD`, `EDD-MCT`, `Cost-Aware Greedy`) lalu evaluasi 4–6 kandidat terbaik di FE pertama agar `E @ 10%` dan `Q` langsung melompat.
 
 ### B. Template Strategy Card Wajib (Salin Saat Graded Submit)
 
