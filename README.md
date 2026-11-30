@@ -1,0 +1,25 @@
+# Final Project SOKA — Hybrid Task Scheduling 2026 (Kelompok C-6)
+
+Repositori acuan dan pengerjaan Final Project mata kuliah **Strategi Optimasi Komputasi Awan (SOKA)** — Departemen Teknologi Informasi, Institut Teknologi Sepuluh Nopember (ITS).
+
+- **Contest:** `Hybrid Task Scheduling 2026` ([SOKA Judge](https://soka.it-its.id/c/hybrid-2026))
+- **Kelompok:** `C-6`
+
+## Daftar Dokumentasi
+
+| Kriteria | Folder & Berkas | Deskripsi |
+| :--- | :--- | :--- |
+| **Panduan** | [`panduan/README.md`](./panduan/README.md) | Panduan lengkap platform SOKA Judge, langkah pengerjaan, aturan teknis, aturan Top 10, Strategy card, fitur menu, FAQ, dan tautan unduhan. |
+| **Soal** | [`soal/README.md`](./soal/README.md) | Soal lengkap *Hybrid Task Scheduling 2026*: cerita DPTSI ITS, spesifikasi VM, metrik fitness, surrogate vs evaluator (FE), CPMK, rubrik Q/S/E/K, kebijakan AI, public & hidden instances, dan rumus teknis lengkap. |
+
+## Jadwal Contest
+
+| CONTEST | TEST RUN DIBUKA | GRADED RUN DIBUKA | DITUTUP OTOMATIS |
+| :--- | :--- | :--- | :--- |
+| **Hybrid Task Scheduling 2026** *(kelas A, B, C)* | 29 Nov 2026 23:32 WIB | 04 Des 2026 00:00 WIB | 11 Des 2026 23:59 WIB |
+
+## Quick Links
+
+- **SOKA Kit (SDK, contoh program, local judge, public instances):** [soka-kit.zip](https://soka.it-its.id/downloads/soka-kit.zip)
+- **Halaman Soal:** [https://soka.it-its.id/c/hybrid-2026](https://soka.it-its.id/c/hybrid-2026)
+- **Halaman Panduan:** [https://soka.it-its.id/#panduan](https://soka.it-its.id/#panduan)
