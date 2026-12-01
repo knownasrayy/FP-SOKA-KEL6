@@ -218,7 +218,7 @@ Jalankan pada seluruh **6 public instance** (`P-G-N`, `P-G-T`, `P-R-N`, `P-R-T`,
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :---: | :--- |
 | `base-01` | 30 Nov | M1 | `soka-kit/examples/edd_mct.py` | Heuristic | `45.0 / 100.0 / 45.0 / 82.8 → 56 (C)` | *N/A (Baseline)* | — | Baseline 0 FE (`CPMK-1=82.8, CPMK-2=45.0, CPMK-3=52.9`) |
 | `base-02` | 30 Nov | M1 | `soka-kit/examples/local_search.py` | Hybrid | `61.6 / 90.2 / 59.9 / 71.2 → 66 (B)` | *N/A (Baseline)* | — | Baseline surrogate local search (`CPMK-1=71.2, CPMK-2=59.9, CPMK-3=65.7`) |
-| `tA-v1` | — | M1 | `[Track A]` | Heuristic | `—` | `—` | — | — |
+| `tA-v1` | 01 Des | M1 | `experiments/member1_track_a/track_a_v1.py` | Heuristic/Hybrid | `81.2 / 100.0 / 76.7 / 73.6 → 81 (AB)` | *Belum upload* | — | Branch `exp/m1-rayhan`; `FastSurrogate` + `build_initial_pool` + combo-batch (`CPMK-1=73.6, CPMK-2=76.7, CPMK-3=83.9`); PR selanjutnya: `P-R-T` & `K ≥ 85` |
 | `tB-v1` | — | M2 | `[Track B]` | Hybrid | `—` | `—` | — | — |
 | `tC-v1` | — | M3 | `[Track C]` | Metaheuristic | `—` | `—` | — | — |
 | `tD-v1` | — | M4 | `[Champion Hybrid]` | Hybrid | `—` | `—` | — | — |
