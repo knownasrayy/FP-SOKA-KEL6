@@ -38,13 +38,18 @@
 
 ---
 
-## Hari 3 — 02 Des 2026 (Iterasi `tA-v2` & Handoff Warm-Start)
+## Hari 3 — 02 Des 2026 (Iterasi `tA-v2` Grade A & Handoff Warm-Start) ✅ *(Lokal Selesai)*
 
-- [ ] Analisis & perbaiki titik lemah `tA-v1` di `track_a_v2.py` untuk menembus **Grade A (≥ 86)**:
-  - [ ] Fokus `P-R-T` (*Synthetic heavy-tail tight*: `Q=68.5`, `K=59.5`)
-  - [ ] Dongkrak **Compliance `K`** rata-rata dari `73.6` → `≥ 85` (terutama di `P-R-T`, `P-S-N`, dan `P-G-T`)
-- [ ] Koordinasi dengan Anggota 2, 3, dan 4: lengkapi nama & NRP mereka di `SSOT.md` §3 dan bagikan fungsi `build_initial_pool` + `FastSurrogate` untuk Track B, C, D
-- [ ] Jalankan 1× **Test run** di SOKA Judge saat sudah siap untuk memastikan nol error di lingkungan server
+- [x] Analisis & perbaiki titik lemah `tA-v1` pada [`track_a_v2.py`](./track_a_v2.py) hingga menembus **Grade A (≥ 86)**:
+  - [x] Implementasi **Deadline-Anchored Moore-Hodgson SLA Ordering** (`build_moore_hodgson_prio`) + reset `prio[i] = dl[i]` saat pindah VM
+  - [x] Implementasi **Online 4-Bin Surrogate Calibration (0 FE)** (`calibrate_prior_from_archive`) + prior koreksi lebih dalam (`u050`, `u035`, `sharp_short`)
+  - [x] Implementasi **Calibrated Ruin-and-Recreate ILS Bursts** + **Direct-Oracle Tier-Shift & Intra-VM Priority Rescue** + fast $O(n/m)$ SLA tie-breaking
+  - [x] Perbaiki `P-R-T` (*Synthetic heavy-tail tight*): melonjak **+12.9 poin** (`69.4 → 82.3`, `Q: 68.5 → 82.2`, `E: 62.4 → 81.3`, `K: 59.5 → 71.8`)
+  - [x] Benchmark lokal 18 run (`6 public × 3 seed`): **`Q=86.6 / S=100.0 / E=84.3 / K=78.7 → Nilai 86 (Grade A)`** (`CPMK-1=78.7, CPMK-2=84.3, CPMK-3=88.5`, `S=100.0` di semua 6 instance!)
+- [x] Siapkan panduan handoff modul warm-start & `FastSurrogate` untuk Anggota 2, 3, dan 4 di [`WARM_START_HANDOFF.md`](./WARM_START_HANDOFF.md)
+- [x] Catat hasil `tA-v2` ke `SSOT.md` §8 dan `experiments/member1_track_a/README.md`, lalu push ke branch `exp/m1-rayhan`
+- [ ] *(Koordinasi tim)* Lengkapi nama & NRP Anggota 2, 3, dan 4 di `SSOT.md` §3 dan bagikan tautan [`WARM_START_HANDOFF.md`](./WARM_START_HANDOFF.md) ke grup
+- [ ] *(Ditunda sampai siap upload)* Jalankan 1× **Test run** di SOKA Judge untuk memastikan nol error di lingkungan server
 
 ---
 
