@@ -53,11 +53,18 @@
 
 ---
 
-## Hari 4 — 03 Des 2026 (Benchmark 4 Track & Seleksi Lock-In)
+## Hari 4 — 03 Des 2026 (Audit Branch, Stress-Test, Paket Lock-In & Merge ke `main`) ✅ *(Lokal & Git Selesai)*
 
-- [ ] Review Pull Request dari branch Anggota 2, 3, dan 4 ke `main` (termasuk merge `exp/m1-rayhan`)
-- [ ] Jalankan benchmark standar `tools/benchmark.py` (`6×3`) pada seluruh kandidat dari 4 track secara *apple-to-apple*
-- [ ] Bersama Anggota 3 & 4, pilih 1–2 kandidat terkuat untuk **Early Graded Lock-In** saat Graded dibuka (`04 Des 00:00 WIB`)
+- [x] Audit branch remote GitHub (`git fetch origin --prune`): belum ada branch/PR dari Anggota 2, 3, dan 4; `exp/m1-rayhan` satu-satunya branch aktif yang siap merge.
+- [x] Stress-test skenario hidden-instance (`S-1000-N`: `n=1000/m=64/20k FE`; `S-CostCap`: `cost_max` + `deadline_s` + RAM `512–8192 MB`; `S-NoDL`: `deadline=None`) → 100% `feasible=True`, `penalty=0.0`, `sla_violations=0` di `S-CostCap`.
+- [x] Siapkan paket **Early Graded Lock-In (`04 Des 00:00 WIB`)** di `submissions/`:
+  - [x] [`submissions/v01_mhs_cal_hybrid_c6.py`](../../submissions/v01_mhs_cal_hybrid_c6.py) (`MHS-CalHybrid-C6`, 67 KB, pure stdlib, upgrade tie-breaking `SLA + λ·penalty`, anchor `min_cost_ram`, & tuning `n ≥ 900`)
+  - [x] [`submissions/v01_mhs_cal_hybrid_c6_strategy.md`](../../submissions/v01_mhs_cal_hybrid_c6_strategy.md) (Strategy Card wajib siap salin + deklarasi AI jujur)
+  - [x] Verifikasi 18 run lokal `v01_mhs_cal_hybrid_c6.py`: **`Q=86.6 / S=100.0 / E=84.3 / K=78.8 → Nilai 86 (Grade A)`**, 100% budget FE terpakai di seluruh 6 instance (`CPMK-1=78.8, CPMK-2=84.3, CPMK-3=88.5`)
+- [x] Susun laporan lengkap progres Anggota 1 (Hari 1–4) di [`LAPORAN_ANGGOTA_1.md`](./LAPORAN_ANGGOTA_1.md)
+- [x] Merge `exp/m1-rayhan` ke `main` dan push `main` + `exp/m1-rayhan` ke GitHub
+- [ ] *(Siap klik manual saat Chrome aktif)* Uji 1× **Test run** (`P-G-T`) lalu submit **Graded Lock-In** `MHS-CalHybrid-C6` mulai **04 Des 00:00 WIB**
+- [ ] *(Menunggu PR tim)* Review & benchmark branch Anggota 2, 3, dan 4 begitu mereka push ke GitHub
 
 ---
 

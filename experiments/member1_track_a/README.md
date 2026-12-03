@@ -3,6 +3,7 @@
 - **PIC:** Rayhan Agnan Kusuma (`5027241102`) — *Track A & Repo/Benchmark Lead*
 - **Branch Kerja:** `exp/m1-rayhan`
 - **Checklist Pribadi:** [`CHECKLIST.md`](./CHECKLIST.md)
+- **Laporan Progres Anggota 1 (Hari 1–4):** [`LAPORAN_ANGGOTA_1.md`](./LAPORAN_ANGGOTA_1.md)
 - **Panduan Handoff untuk Track B, C, D:** [`WARM_START_HANDOFF.md`](./WARM_START_HANDOFF.md)
 - **Solver Terbaru:** [`track_a_v2.py`](./track_a_v2.py) (**Nilai Lokal 86 / Grade A** · belum upload ke website)
 - **Versi Sebelumnya:** [`track_a_v1.py`](./track_a_v1.py) (`Nilai 81 / Grade AB`)
