@@ -60,7 +60,7 @@ Setiap anggota memegang **1 Track Algoritma Parsial** (boleh bereksperimen bebas
 | Anggota | Nama / NRP | Track Algoritma Parsial | Peran Koordinasi Tim | Target Output Utama |
 | :--- | :--- | :--- | :--- | :--- |
 | **Anggota 1** | **Rayhan Agnan Kusuma** (`5027241102`) | **Track A:** *Constructive Heuristics & Warm-Start* | **Repo & Benchmark Lead** | Portofolio heuristik 0/low-FE (`Q ≥ 55`, `E @ 10% ≥ 70`, `K ≥ 85`) + skrip benchmark lokal standar (`6×3`). |
-| **Anggota 2** | `[Isi Nama / NRP]` | **Track B:** *Surrogate-Assisted Local Search* (ILS / VNS / LNS / Tabu) | **Surrogate & Performance Lead** | Operator neighborhood + repair SLA/cost + kalibrasi estimasi vs aktual + optimasi CPU `< 80% cpu_limit_s`. |
+| **Anggota 2** | **Ahmad Idza Anafin** (`5027241017`)   | **Track B:** *Surrogate-Assisted Local Search* (ILS / VNS / LNS / Tabu) | **Surrogate & Performance Lead** | Operator neighborhood + repair SLA/cost + kalibrasi estimasi vs aktual + optimasi CPU `< 80% cpu_limit_s`. |
 | **Anggota 3** | `[Isi Nama / NRP]` | **Track C:** *Surrogate-Assisted Metaheuristic* (GA / DE / PSO / Memetic) | **Submission, Quota & Leaderboard Coordinator** | Populasi hemat FE + kontrol varians (`S ≥ 95`) + manajemen antrean `Queue`, kuota `10/hari`, & pantau Top 10. |
 | **Anggota 4** | `[Isi Nama / NRP]` | **Track D:** *Hybrid / Adaptive Budget-Aware Solver* | **Strategy Card, Compare & Oral-Exam Lead** | Arsitektur **Champion Hybrid** (adaptif *tight* vs *normal*) + **Strategy Card** + materi `Compare` & Ujian Lisan. |
 

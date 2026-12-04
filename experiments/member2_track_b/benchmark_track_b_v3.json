@@ -1,0 +1,697 @@
+[
+  {
+    "solver": "/tmp/claude-1000/-home-idzoyy-FP-SOKA-KEL6/01982de1-e9a6-476a-957e-2ad2def7212c/scratchpad/v3/v3_probe.py",
+    "seeds": [
+      1,
+      2,
+      3
+    ],
+    "aggregate": {
+      "Q": 94.33,
+      "S": 99.45,
+      "E": 89.16,
+      "K": 78.16,
+      "nilai": 92,
+      "grade": "A",
+      "cpmk": {
+        "CPMK-1": 78.16,
+        "CPMK-2": 89.16,
+        "CPMK-3": 95.06
+      }
+    },
+    "per_instance": [
+      {
+        "instance": "P-G-N",
+        "family": "GoCJ",
+        "tier": "normal",
+        "n": 600,
+        "m": 40,
+        "budget": 12000,
+        "median_fitness": 1.112359,
+        "cv_pct": 0.2085,
+        "fe_avg": 7568.0,
+        "wall_avg_s": 40.259,
+        "Q": 95.28,
+        "S": 100.0,
+        "E": 94.06,
+        "K": 78.04,
+        "total": 92.98,
+        "runs": [
+          {
+            "instance": "P-G-N",
+            "seed": 1,
+            "status": "OK",
+            "fe_used": 7608,
+            "budget": 12000,
+            "wall_s": 40.163,
+            "cpu_limit_s": 25.0,
+            "fitness": 1.1123587217437843,
+            "feasible": true,
+            "final_source": "final",
+            "metrics": {
+              "makespan": 1533.0,
+              "cost": 7752.520000000001,
+              "di": 0.06039052539757096,
+              "avg_rt": 663.78,
+              "sla": 0.07558550807383178,
+              "sla_violations": 34,
+              "avg_tardiness": 25.63512833333333,
+              "penalty": 0.0
+            },
+            "checkpoints": {
+              "10%": 1.1248442798949483,
+              "25%": 1.1186475334052062,
+              "50%": 1.1147583360159212,
+              "100%": 1.1115924284449077
+            },
+            "violation": 0.07558550807383178,
+            "stderr": "[CalSA-LS-C6-v3] {'start': 'lpt_mct', 'measured': 587, 'fe_after_measure': 602, 'warm': ('sa_edd', 1.125), 'ls_accept': 324} FE=7608/12000 best=1.112 cpu=15.1s wall=40.0s",
+            "message": ""
+          },
+          {
+            "instance": "P-G-N",
+            "seed": 2,
+            "status": "OK",
+            "fe_used": 7596,
+            "budget": 12000,
+            "wall_s": 40.396,
+            "cpu_limit_s": 25.0,
+            "fitness": 1.1160525579141378,
+            "feasible": true,
+            "final_source": "final",
+            "metrics": {
+              "makespan": 1542.5,
+              "cost": 7739.009999999999,
+              "di": 0.07941111797535155,
+              "avg_rt": 650.72875,
+              "sla": 0.0773731152364962,
+              "sla_violations": 35,
+              "avg_tardiness": 25.799003333333335,
+              "penalty": 0.0
+            },
+            "checkpoints": {
+              "10%": 1.1203378649932307,
+              "25%": 1.1193762386354815,
+              "50%": 1.117274678347242,
+              "100%": 1.1157123941972342
+            },
+            "violation": 0.0773731152364962,
+            "stderr": "[CalSA-LS-C6-v3] {'start': 'lpt_mct', 'measured': 584, 'fe_after_measure': 602, 'warm': ('sa_edd', 1.123), 'ls_accept': 285} FE=7596/12000 best=1.116 cpu=14.9s wall=40.1s",
+            "message": ""
+          },
+          {
+            "instance": "P-G-N",
+            "seed": 3,
+            "status": "OK",
+            "fe_used": 7500,
+            "budget": 12000,
+            "wall_s": 40.219,
+            "cpu_limit_s": 25.0,
+            "fitness": 1.1104638345386524,
+            "feasible": true,
+            "final_source": "final",
+            "metrics": {
+              "makespan": 1531.0,
+              "cost": 7733.355000000005,
+              "di": 0.06333946228394403,
+              "avg_rt": 620.2954166666667,
+              "sla": 0.07567485852113251,
+              "sla_violations": 35,
+              "avg_tardiness": 23.497856666666664,
+              "penalty": 0.0
+            },
+            "checkpoints": {
+              "10%": 1.114757909310999,
+              "25%": 1.111526441665209,
+              "50%": 1.1097339848658698,
+              "100%": 1.1097339848658698
+            },
+            "violation": 0.07567485852113251,
+            "stderr": "[CalSA-LS-C6-v3] {'start': 'lpt_mct', 'measured': 586, 'fe_after_measure': 602, 'warm': ('sa_bold', 1.12), 'ls_accept': 300} FE=7500/12000 best=1.11 cpu=15.2s wall=40.0s",
+            "message": ""
+          }
+        ]
+      },
+      {
+        "instance": "P-G-T",
+        "family": "GoCJ",
+        "tier": "tight",
+        "n": 300,
+        "m": 20,
+        "budget": 1500,
+        "median_fitness": 1.087013,
+        "cv_pct": 0.3089,
+        "fe_avg": 1500.0,
+        "wall_avg_s": 8.709,
+        "Q": 96.07,
+        "S": 100.0,
+        "E": 81.82,
+        "K": 77.87,
+        "total": 91.59,
+        "runs": [
+          {
+            "instance": "P-G-T",
+            "seed": 1,
+            "status": "OK",
+            "fe_used": 1500,
+            "budget": 1500,
+            "wall_s": 8.438,
+            "cpu_limit_s": 15.0,
+            "fitness": 1.0924793590536925,
+            "feasible": true,
+            "final_source": "final",
+            "metrics": {
+              "makespan": 1590.5,
+              "cost": 3935.0899999999983,
+              "di": 0.09087255697988174,
+              "avg_rt": 670.5825,
+              "sla": 0.057979424095654764,
+              "sla_violations": 13,
+              "avg_tardiness": 20.644840000000002,
+              "penalty": 0.0
+            },
+            "checkpoints": {
+              "10%": 1.2322031732790126,
+              "25%": 1.1049276523654992,
+              "50%": 1.099957981351674,
+              "100%": 1.0922663362822593
+            },
+            "violation": 0.057979424095654764,
+            "stderr": "[CalSA-LS-C6-v3] {'start': 'lpt_mct', 'measured': 280, 'fe_after_measure': 302, 'warm': ('sa_edd', 1.107), 'ls_accept': 101} FE=1500/1500 best=1.092 cpu=6.4s wall=8.3s",
+            "message": ""
+          },
+          {
+            "instance": "P-G-T",
+            "seed": 2,
+            "status": "OK",
+            "fe_used": 1500,
+            "budget": 1500,
+            "wall_s": 8.844,
+            "cpu_limit_s": 15.0,
+            "fitness": 1.0844167598736287,
+            "feasible": true,
+            "final_source": "final",
+            "metrics": {
+              "makespan": 1560.0,
+              "cost": 3944.3449999999993,
+              "di": 0.06773168716837982,
+              "avg_rt": 617.5241666666667,
+              "sla": 0.05880059346074451,
+              "sla_violations": 14,
+              "avg_tardiness": 17.10374333333333,
+              "penalty": 0.0
+            },
+            "checkpoints": {
+              "10%": 1.2362081427766438,
+              "25%": 1.0963272504766888,
+              "50%": 1.092966080751763,
+              "100%": 1.0840723596481578
+            },
+            "violation": 0.05880059346074451,
+            "stderr": "[CalSA-LS-C6-v3] {'start': 'lpt_mct', 'measured': 284, 'fe_after_measure': 302, 'warm': ('sa_best', 1.097), 'ls_accept': 98} FE=1500/1500 best=1.084 cpu=6.6s wall=8.7s",
+            "message": ""
+          },
+          {
+            "instance": "P-G-T",
+            "seed": 3,
+            "status": "OK",
+            "fe_used": 1500,
+            "budget": 1500,
+            "wall_s": 8.845,
+            "cpu_limit_s": 15.0,
+            "fitness": 1.0870127050788778,
+            "feasible": true,
+            "final_source": "final",
+            "metrics": {
+              "makespan": 1563.5,
+              "cost": 3944.7400000000002,
+              "di": 0.05301371441742538,
+              "avg_rt": 631.075,
+              "sla": 0.06923835208071956,
+              "sla_violations": 16,
+              "avg_tardiness": 22.419400000000003,
+              "penalty": 0.0
+            },
+            "checkpoints": {
+              "10%": 1.2335443704160103,
+              "25%": 1.0922246415066523,
+              "50%": 1.0890954777863793,
+              "100%": 1.0866279813634154
+            },
+            "violation": 0.06923835208071956,
+            "stderr": "[CalSA-LS-C6-v3] {'start': 'lpt_mct', 'measured': 283, 'fe_after_measure': 302, 'warm': ('sa_best', 1.093), 'ls_accept': 89} FE=1500/1500 best=1.087 cpu=6.4s wall=8.6s",
+            "message": ""
+          }
+        ]
+      },
+      {
+        "instance": "P-R-N",
+        "family": "SYN",
+        "tier": "normal",
+        "n": 800,
+        "m": 52,
+        "budget": 16000,
+        "median_fitness": 0.912108,
+        "cv_pct": 0.6481,
+        "fe_avg": 8824.3,
+        "wall_avg_s": 64.202,
+        "Q": 92.27,
+        "S": 96.71,
+        "E": 90.46,
+        "K": 84.61,
+        "total": 91.3,
+        "runs": [
+          {
+            "instance": "P-R-N",
+            "seed": 1,
+            "status": "OK",
+            "fe_used": 8953,
+            "budget": 16000,
+            "wall_s": 64.195,
+            "cpu_limit_s": 40.0,
+            "fitness": 0.919143227951905,
+            "feasible": true,
+            "final_source": "final",
+            "metrics": {
+              "makespan": 2015.856,
+              "cost": 11955.72353,
+              "di": 0.13585147874622008,
+              "avg_rt": 730.21551125,
+              "sla": 0.0856754898772391,
+              "sla_violations": 49,
+              "avg_tardiness": 40.456279374999994,
+              "penalty": 0.0
+            },
+            "checkpoints": {
+              "10%": 0.9326638905804695,
+              "25%": 0.9265982633869487,
+              "50%": 0.9192896854044625,
+              "100%": 0.9190533695575637
+            },
+            "violation": 0.0856754898772391,
+            "stderr": "[CalSA-LS-C6-v3] {'start': 'lpt_mct', 'measured': 698, 'fe_after_measure': 722, 'warm': ('sa_best', 0.9391), 'ls_accept': 398} FE=8953/16000 best=0.9191 cpu=24.3s wall=64.0s",
+            "message": ""
+          },
+          {
+            "instance": "P-R-N",
+            "seed": 2,
+            "status": "OK",
+            "fe_used": 8633,
+            "budget": 16000,
+            "wall_s": 64.151,
+            "cpu_limit_s": 40.0,
+            "fitness": 0.9121079673191655,
+            "feasible": true,
+            "final_source": "final",
+            "metrics": {
+              "makespan": 1977.746,
+              "cost": 11979.29360999999,
+              "di": 0.13274968069490292,
+              "avg_rt": 724.943603125,
+              "sla": 0.087119631061609,
+              "sla_violations": 50,
+              "avg_tardiness": 40.777838124999995,
+              "penalty": 0.0
+            },
+            "checkpoints": {
+              "10%": 0.9210917888091515,
+              "25%": 0.9173122821890823,
+              "50%": 0.9124148828393551,
+              "100%": 0.9120855221646847
+            },
+            "violation": 0.087119631061609,
+            "stderr": "[CalSA-LS-C6-v3] {'start': 'lpt_mct', 'measured': 696, 'fe_after_measure': 722, 'warm': ('sa_bold', 0.926), 'ls_accept': 288} FE=8633/16000 best=0.9121 cpu=25.8s wall=64.0s",
+            "message": ""
+          },
+          {
+            "instance": "P-R-N",
+            "seed": 3,
+            "status": "OK",
+            "fe_used": 8887,
+            "budget": 16000,
+            "wall_s": 64.259,
+            "cpu_limit_s": 40.0,
+            "fitness": 0.904668072952187,
+            "feasible": true,
+            "final_source": "final",
+            "metrics": {
+              "makespan": 1938.893,
+              "cost": 12098.75479999999,
+              "di": 0.1008584300005518,
+              "avg_rt": 801.0492750000001,
+              "sla": 0.08520032628898841,
+              "sla_violations": 50,
+              "avg_tardiness": 37.598866874999985,
+              "penalty": 0.0
+            },
+            "checkpoints": {
+              "10%": 0.9270204524325231,
+              "25%": 0.9129135993378329,
+              "50%": 0.9058078711308721,
+              "100%": 0.9046587934613677
+            },
+            "violation": 0.08520032628898841,
+            "stderr": "[CalSA-LS-C6-v3] {'start': 'lpt_mct', 'measured': 692, 'fe_after_measure': 722, 'warm': ('sa_edd', 0.9378), 'ls_accept': 346} FE=8887/16000 best=0.9047 cpu=24.6s wall=64.1s",
+            "message": ""
+          }
+        ]
+      },
+      {
+        "instance": "P-R-T",
+        "family": "SYN",
+        "tier": "tight",
+        "n": 500,
+        "m": 32,
+        "budget": 2500,
+        "median_fitness": 1.416473,
+        "cv_pct": 0.3863,
+        "fe_avg": 2500.0,
+        "wall_avg_s": 17.405,
+        "Q": 93.17,
+        "S": 100.0,
+        "E": 82.55,
+        "K": 72.68,
+        "total": 89.19,
+        "runs": [
+          {
+            "instance": "P-R-T",
+            "seed": 1,
+            "status": "OK",
+            "fe_used": 2500,
+            "budget": 2500,
+            "wall_s": 17.275,
+            "cpu_limit_s": 25.0,
+            "fitness": 1.4164727711212477,
+            "feasible": true,
+            "final_source": "final",
+            "metrics": {
+              "makespan": 65701.052,
+              "cost": 250102.45150999993,
+              "di": 0.09002257785460917,
+              "avg_rt": 13658.622282,
+              "sla": 0.07816369043954066,
+              "sla_violations": 27,
+              "avg_tardiness": 1075.3274000000001,
+              "penalty": 0.0
+            },
+            "checkpoints": {
+              "10%": 1.4407510777882249,
+              "25%": 1.4244247156094392,
+              "50%": 1.423678902929769,
+              "100%": 1.4158128625093374
+            },
+            "violation": 0.07816369043954066,
+            "stderr": "[CalSA-LS-C6-v3] {'start': 'lpt_mct', 'measured': 246, 'fe_after_measure': 502, 'warm': ('sa_best', 1.425), 'ls_accept': 114} FE=2500/2500 best=1.416 cpu=10.9s wall=17.1s",
+            "message": ""
+          },
+          {
+            "instance": "P-R-T",
+            "seed": 2,
+            "status": "OK",
+            "fe_used": 2500,
+            "budget": 2500,
+            "wall_s": 17.506,
+            "cpu_limit_s": 25.0,
+            "fitness": 1.4140744537825816,
+            "feasible": true,
+            "final_source": "final",
+            "metrics": {
+              "makespan": 65516.294499999996,
+              "cost": 250417.93872000006,
+              "di": 0.06345739807175046,
+              "avg_rt": 13875.103109,
+              "sla": 0.08022122707311635,
+              "sla_violations": 28,
+              "avg_tardiness": 1077.8878829999999,
+              "penalty": 0.0
+            },
+            "checkpoints": {
+              "10%": 1.4602373985495822,
+              "25%": 1.4153184400026704,
+              "50%": 1.4149366760742959,
+              "100%": 1.4135622210212921
+            },
+            "violation": 0.08022122707311635,
+            "stderr": "[CalSA-LS-C6-v3] {'start': 'lpt_mct', 'measured': 248, 'fe_after_measure': 502, 'warm': ('sa_bold', 1.417), 'ls_accept': 147} FE=2500/2500 best=1.414 cpu=10.8s wall=17.2s",
+            "message": ""
+          },
+          {
+            "instance": "P-R-T",
+            "seed": 3,
+            "status": "OK",
+            "fe_used": 2500,
+            "budget": 2500,
+            "wall_s": 17.434,
+            "cpu_limit_s": 25.0,
+            "fitness": 1.4267145099922205,
+            "feasible": true,
+            "final_source": "final",
+            "metrics": {
+              "makespan": 67645.19499999999,
+              "cost": 247792.1365100001,
+              "di": 0.11944464196280512,
+              "avg_rt": 13659.110707,
+              "sla": 0.07823277229493913,
+              "sla_violations": 27,
+              "avg_tardiness": 1078.401666,
+              "penalty": 0.0
+            },
+            "checkpoints": {
+              "10%": 1.4625175124464787,
+              "25%": 1.42765619582664,
+              "50%": 1.4267135545811445,
+              "100%": 1.42654698672682
+            },
+            "violation": 0.07823277229493913,
+            "stderr": "[CalSA-LS-C6-v3] {'start': 'lpt_mct', 'measured': 242, 'fe_after_measure': 502, 'warm': ('sa_best', 1.431), 'ls_accept': 89} FE=2500/2500 best=1.427 cpu=11.0s wall=17.3s",
+            "message": ""
+          }
+        ]
+      },
+      {
+        "instance": "P-S-N",
+        "family": "SDSC",
+        "tier": "normal",
+        "n": 600,
+        "m": 40,
+        "budget": 12000,
+        "median_fitness": 1.45548,
+        "cv_pct": 0.1694,
+        "fe_avg": 6436.7,
+        "wall_avg_s": 40.19,
+        "Q": 94.5,
+        "S": 100.0,
+        "E": 94.25,
+        "K": 72.2,
+        "total": 91.67,
+        "runs": [
+          {
+            "instance": "P-S-N",
+            "seed": 1,
+            "status": "OK",
+            "fe_used": 6784,
+            "budget": 12000,
+            "wall_s": 40.174,
+            "cpu_limit_s": 25.0,
+            "fitness": 1.4554795244344811,
+            "feasible": true,
+            "final_source": "final",
+            "metrics": {
+              "makespan": 67739.0,
+              "cost": 336442.03,
+              "di": 0.08378288496907504,
+              "avg_rt": 12053.485,
+              "sla": 0.07515901334360305,
+              "sla_violations": 33,
+              "avg_tardiness": 907.7426599999999,
+              "penalty": 0.0
+            },
+            "checkpoints": {
+              "10%": 1.4554152983803712,
+              "25%": 1.454765859580874,
+              "50%": 1.454765859580874,
+              "100%": 1.454765859580874
+            },
+            "violation": 0.07515901334360305,
+            "stderr": "[CalSA-LS-C6-v3] {'start': 'lpt_mct', 'measured': 209, 'fe_after_measure': 602, 'warm': ('sa_best', 1.456), 'ls_accept': 130} FE=6784/12000 best=1.455 cpu=14.6s wall=40.0s",
+            "message": ""
+          },
+          {
+            "instance": "P-S-N",
+            "seed": 2,
+            "status": "OK",
+            "fe_used": 6696,
+            "budget": 12000,
+            "wall_s": 40.184,
+            "cpu_limit_s": 25.0,
+            "fitness": 1.4524300337846414,
+            "feasible": true,
+            "final_source": "final",
+            "metrics": {
+              "makespan": 67172.5,
+              "cost": 337608.81000000006,
+              "di": 0.0618929466046079,
+              "avg_rt": 11504.640833333333,
+              "sla": 0.07658694879983485,
+              "sla_violations": 34,
+              "avg_tardiness": 896.9928033333334,
+              "penalty": 0.0
+            },
+            "checkpoints": {
+              "10%": 1.4616711417012893,
+              "25%": 1.4543262394102063,
+              "50%": 1.4515982360996433,
+              "100%": 1.4515982360996433
+            },
+            "violation": 0.07658694879983485,
+            "stderr": "[CalSA-LS-C6-v3] {'start': 'lpt_mct', 'measured': 210, 'fe_after_measure': 602, 'warm': ('sa_bold', 1.462), 'ls_accept': 272} FE=6696/12000 best=1.452 cpu=14.6s wall=40.0s",
+            "message": ""
+          },
+          {
+            "instance": "P-S-N",
+            "seed": 3,
+            "status": "OK",
+            "fe_used": 5830,
+            "budget": 12000,
+            "wall_s": 40.213,
+            "cpu_limit_s": 25.0,
+            "fitness": 1.458468844593242,
+            "feasible": true,
+            "final_source": "final",
+            "metrics": {
+              "makespan": 68200.0,
+              "cost": 336237.0899999999,
+              "di": 0.09756879038988757,
+              "avg_rt": 12008.410833333333,
+              "sla": 0.07040741801399857,
+              "sla_violations": 31,
+              "avg_tardiness": 843.8795683333333,
+              "penalty": 0.0
+            },
+            "checkpoints": {
+              "10%": 1.4602831662726379,
+              "25%": 1.4588270004167374,
+              "50%": 1.4577814964168434,
+              "100%": 1.4577814964168434
+            },
+            "violation": 0.07040741801399857,
+            "stderr": "[CalSA-LS-C6-v3] {'start': 'lpt_mct', 'measured': 210, 'fe_after_measure': 602, 'warm': ('sa_best', 1.463), 'ls_accept': 295} FE=5830/12000 best=1.458 cpu=15.7s wall=40.1s",
+            "message": ""
+          }
+        ]
+      },
+      {
+        "instance": "P-S-T",
+        "family": "SDSC",
+        "tier": "tight",
+        "n": 300,
+        "m": 20,
+        "budget": 1500,
+        "median_fitness": 1.454473,
+        "cv_pct": 0.1483,
+        "fe_avg": 1500.0,
+        "wall_avg_s": 10.134,
+        "Q": 94.67,
+        "S": 100.0,
+        "E": 91.83,
+        "K": 83.55,
+        "total": 93.11,
+        "runs": [
+          {
+            "instance": "P-S-T",
+            "seed": 1,
+            "status": "OK",
+            "fe_used": 1500,
+            "budget": 1500,
+            "wall_s": 12.015,
+            "cpu_limit_s": 15.0,
+            "fitness": 1.4544732308457249,
+            "feasible": true,
+            "final_source": "final",
+            "metrics": {
+              "makespan": 99816.0,
+              "cost": 246725.16999999998,
+              "di": 0.09015610648667682,
+              "avg_rt": 22402.801666666666,
+              "sla": 0.1142457723159824,
+              "sla_violations": 24,
+              "avg_tardiness": 2287.070393333334,
+              "penalty": 0.0
+            },
+            "checkpoints": {
+              "10%": 1.4958929665223382,
+              "25%": 1.458338948256317,
+              "50%": 1.4562072526284682,
+              "100%": 1.4540997513599894
+            },
+            "violation": 0.1142457723159824,
+            "stderr": "[CalSA-LS-C6-v3] {'start': 'lpt_mct', 'measured': 118, 'fe_after_measure': 302, 'warm': ('sa_bold', 1.458), 'ls_accept': 136} FE=1500/1500 best=1.454 cpu=7.1s wall=11.6s",
+            "message": ""
+          },
+          {
+            "instance": "P-S-T",
+            "seed": 2,
+            "status": "OK",
+            "fe_used": 1500,
+            "budget": 1500,
+            "wall_s": 9.36,
+            "cpu_limit_s": 15.0,
+            "fitness": 1.4584493618423189,
+            "feasible": true,
+            "final_source": "final",
+            "metrics": {
+              "makespan": 100572.0,
+              "cost": 246611.94999999995,
+              "di": 0.09318991614993945,
+              "avg_rt": 24585.58,
+              "sla": 0.11463994659235943,
+              "sla_violations": 24,
+              "avg_tardiness": 2313.3949366666666,
+              "penalty": 0.0
+            },
+            "checkpoints": {
+              "10%": 1.47771703719753,
+              "25%": 1.460819108969967,
+              "50%": 1.4586268204585997,
+              "100%": 1.457517969654163
+            },
+            "violation": 0.11463994659235943,
+            "stderr": "[CalSA-LS-C6-v3] {'start': 'lpt_mct', 'measured': 118, 'fe_after_measure': 302, 'warm': ('sa_edd', 1.461), 'ls_accept': 70} FE=1500/1500 best=1.458 cpu=6.5s wall=9.2s",
+            "message": ""
+          },
+          {
+            "instance": "P-S-T",
+            "seed": 3,
+            "status": "OK",
+            "fe_used": 1500,
+            "budget": 1500,
+            "wall_s": 9.026,
+            "cpu_limit_s": 15.0,
+            "fitness": 1.4534418448885114,
+            "feasible": true,
+            "final_source": "final",
+            "metrics": {
+              "makespan": 100546.0,
+              "cost": 245969.03999999995,
+              "di": 0.0959248165572134,
+              "avg_rt": 22310.053333333333,
+              "sla": 0.10520449545461666,
+              "sla_violations": 21,
+              "avg_tardiness": 2351.0977799999996,
+              "penalty": 0.0
+            },
+            "checkpoints": {
+              "10%": 1.4961814307919945,
+              "25%": 1.4531309353925386,
+              "50%": 1.4531309353925386,
+              "100%": 1.4531309353925386
+            },
+            "violation": 0.10520449545461666,
+            "stderr": "[CalSA-LS-C6-v3] {'start': 'lpt_mct', 'measured': 117, 'fe_after_measure': 302, 'warm': ('sa_best', 1.453), 'ls_accept': 32} FE=1500/1500 best=1.453 cpu=6.3s wall=8.7s",
+            "message": ""
+          }
+        ]
+      }
+    ]
+  }
+]

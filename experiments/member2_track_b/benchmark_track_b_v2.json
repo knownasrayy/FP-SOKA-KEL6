@@ -1,0 +1,697 @@
+[
+  {
+    "solver": "experiments/member2_track_b/track_b_v2.py",
+    "seeds": [
+      1,
+      2,
+      3
+    ],
+    "aggregate": {
+      "Q": 88.12,
+      "S": 95.72,
+      "E": 85.22,
+      "K": 80.35,
+      "nilai": 87,
+      "grade": "A",
+      "cpmk": {
+        "CPMK-1": 80.35,
+        "CPMK-2": 85.22,
+        "CPMK-3": 89.21
+      }
+    },
+    "per_instance": [
+      {
+        "instance": "P-G-N",
+        "family": "GoCJ",
+        "tier": "normal",
+        "n": 600,
+        "m": 40,
+        "budget": 12000,
+        "median_fitness": 1.129422,
+        "cv_pct": 0.6355,
+        "fe_avg": 7418.0,
+        "wall_avg_s": 40.433,
+        "Q": 90.59,
+        "S": 96.99,
+        "E": 86.23,
+        "K": 82.46,
+        "total": 89.36,
+        "runs": [
+          {
+            "instance": "P-G-N",
+            "seed": 1,
+            "status": "OK",
+            "fe_used": 7360,
+            "budget": 12000,
+            "wall_s": 40.502,
+            "cpu_limit_s": 25.0,
+            "fitness": 1.1428627515168837,
+            "feasible": true,
+            "final_source": "final",
+            "metrics": {
+              "makespan": 1660.0,
+              "cost": 7631.705000000005,
+              "di": 0.17096855531570757,
+              "avg_rt": 663.6079166666667,
+              "sla": 0.06678055264603,
+              "sla_violations": 33,
+              "avg_tardiness": 15.962709999999994,
+              "penalty": 0.0
+            },
+            "checkpoints": {
+              "10%": 1.1639009426983775,
+              "25%": 1.1499971072299338,
+              "50%": 1.1428367759890636,
+              "100%": 1.142579765221726
+            },
+            "violation": 0.06678055264603,
+            "stderr": "[CalSA-LS-C6] start=['lpt_mct', 'edd_mct', 'lpt_mct', 'edd_mct'] warm=(5, 1.2, 'sa_main_edd') final=(7360/12000 FE, best=1.143, ls_acc=412, comb=4, cpu=15.1s/25s, wall=40.0s)",
+            "message": ""
+          },
+          {
+            "instance": "P-G-N",
+            "seed": 2,
+            "status": "OK",
+            "fe_used": 7353,
+            "budget": 12000,
+            "wall_s": 40.485,
+            "cpu_limit_s": 25.0,
+            "fitness": 1.129422131943763,
+            "feasible": true,
+            "final_source": "final",
+            "metrics": {
+              "makespan": 1611.5,
+              "cost": 7659.410000000004,
+              "di": 0.14968179188362674,
+              "avg_rt": 666.8891666666667,
+              "sla": 0.06264115967067577,
+              "sla_violations": 31,
+              "avg_tardiness": 14.870495,
+              "penalty": 0.0
+            },
+            "checkpoints": {
+              "10%": 1.1576738893402674,
+              "25%": 1.1437228198384792,
+              "50%": 1.129595269487226,
+              "100%": 1.1286691387804049
+            },
+            "violation": 0.06264115967067577,
+            "stderr": "[CalSA-LS-C6] start=['lpt_mct', 'edd_mct', 'lpt_mct', 'edd_mct'] warm=(5, 1.182, 'sa_main_edd') final=(7353/12000 FE, best=1.129, ls_acc=440, comb=5, cpu=15.2s/25s, wall=40.0s)",
+            "message": ""
+          },
+          {
+            "instance": "P-G-N",
+            "seed": 3,
+            "status": "OK",
+            "fe_used": 7541,
+            "budget": 12000,
+            "wall_s": 40.312,
+            "cpu_limit_s": 25.0,
+            "fitness": 1.1262573223435857,
+            "feasible": true,
+            "final_source": "final",
+            "metrics": {
+              "makespan": 1602.0,
+              "cost": 7657.280000000003,
+              "di": 0.14381348725055546,
+              "avg_rt": 673.3983333333333,
+              "sla": 0.06285723387348713,
+              "sla_violations": 31,
+              "avg_tardiness": 15.163276666666665,
+              "penalty": 0.0
+            },
+            "checkpoints": {
+              "10%": 1.1543005427813624,
+              "25%": 1.1358394392968154,
+              "50%": 1.1297029357562756,
+              "100%": 1.1256333075990825
+            },
+            "violation": 0.06285723387348713,
+            "stderr": "[CalSA-LS-C6] start=['lpt_mct', 'edd_mct', 'lpt_mct', 'edd_mct'] warm=(5, 1.204, 'sa_main_edd') final=(7541/12000 FE, best=1.126, ls_acc=366, comb=4, cpu=15.3s/25s, wall=40.0s)",
+            "message": ""
+          }
+        ]
+      },
+      {
+        "instance": "P-G-T",
+        "family": "GoCJ",
+        "tier": "tight",
+        "n": 300,
+        "m": 20,
+        "budget": 1500,
+        "median_fitness": 1.111278,
+        "cv_pct": 1.4423,
+        "fe_avg": 1500.0,
+        "wall_avg_s": 8.721,
+        "Q": 90.68,
+        "S": 79.06,
+        "E": 83.53,
+        "K": 78.44,
+        "total": 86.61,
+        "runs": [
+          {
+            "instance": "P-G-T",
+            "seed": 1,
+            "status": "OK",
+            "fe_used": 1500,
+            "budget": 1500,
+            "wall_s": 8.78,
+            "cpu_limit_s": 15.0,
+            "fitness": 1.1363174123375903,
+            "feasible": true,
+            "final_source": "final",
+            "metrics": {
+              "makespan": 1759.5,
+              "cost": 3790.154999999999,
+              "di": 0.31681454230686,
+              "avg_rt": 630.7375,
+              "sla": 0.07130505064288652,
+              "sla_violations": 17,
+              "avg_tardiness": 20.63397666666667,
+              "penalty": 0.0
+            },
+            "checkpoints": {
+              "10%": 1.1757411269099451,
+              "25%": 1.1564894189710229,
+              "50%": 1.1450197846042076,
+              "100%": 1.1360452710980928
+            },
+            "violation": 0.07130505064288652,
+            "stderr": "[CalSA-LS-C6] start=['lpt_mct', 'edd_mct', 'lpt_mct', 'edd_mct'] warm=(5, 1.184, 'sa_main') final=(1500/1500 FE, best=1.136, ls_acc=122, comb=2, cpu=6.6s/15s, wall=8.6s)",
+            "message": ""
+          },
+          {
+            "instance": "P-G-T",
+            "seed": 2,
+            "status": "OK",
+            "fe_used": 1500,
+            "budget": 1500,
+            "wall_s": 8.861,
+            "cpu_limit_s": 15.0,
+            "fitness": 1.1112784489042595,
+            "feasible": true,
+            "final_source": "final",
+            "metrics": {
+              "makespan": 1666.5,
+              "cost": 3887.894999999999,
+              "di": 0.16930488644184447,
+              "avg_rt": 642.9616666666667,
+              "sla": 0.05842426393015061,
+              "sla_violations": 14,
+              "avg_tardiness": 16.57327666666667,
+              "penalty": 0.0
+            },
+            "checkpoints": {
+              "10%": 1.152541417907616,
+              "25%": 1.1384886407904007,
+              "50%": 1.126851103658762,
+              "100%": 1.1112784489042595
+            },
+            "violation": 0.05842426393015061,
+            "stderr": "[CalSA-LS-C6] start=['lpt_mct', 'edd_mct', 'lpt_mct', 'edd_mct'] warm=(5, 1.158, 'sa_main') final=(1500/1500 FE, best=1.111, ls_acc=91, comb=1, cpu=6.6s/15s, wall=8.6s)",
+            "message": ""
+          },
+          {
+            "instance": "P-G-T",
+            "seed": 3,
+            "status": "OK",
+            "fe_used": 1500,
+            "budget": 1500,
+            "wall_s": 8.521,
+            "cpu_limit_s": 15.0,
+            "fitness": 1.0974600683643838,
+            "feasible": true,
+            "final_source": "final",
+            "metrics": {
+              "makespan": 1609.0,
+              "cost": 3924.5550000000007,
+              "di": 0.13226680618171563,
+              "avg_rt": 671.4858333333333,
+              "sla": 0.051460485170023176,
+              "sla_violations": 12,
+              "avg_tardiness": 16.154473333333335,
+              "penalty": 0.0
+            },
+            "checkpoints": {
+              "10%": 1.139565186284299,
+              "25%": 1.1350822845693445,
+              "50%": 1.1152027638364586,
+              "100%": 1.0974600683643838
+            },
+            "violation": 0.051460485170023176,
+            "stderr": "[CalSA-LS-C6] start=['lpt_mct', 'edd_mct', 'lpt_mct', 'edd_mct'] warm=(5, 1.174, 'sa_main_edd') final=(1500/1500 FE, best=1.097, ls_acc=148, comb=6, cpu=6.4s/15s, wall=8.4s)",
+            "message": ""
+          }
+        ]
+      },
+      {
+        "instance": "P-R-N",
+        "family": "SYN",
+        "tier": "normal",
+        "n": 800,
+        "m": 52,
+        "budget": 16000,
+        "median_fitness": 0.941335,
+        "cv_pct": 0.3323,
+        "fe_avg": 8931.7,
+        "wall_avg_s": 64.207,
+        "Q": 85.05,
+        "S": 100.0,
+        "E": 82.22,
+        "K": 89.52,
+        "total": 86.79,
+        "runs": [
+          {
+            "instance": "P-R-N",
+            "seed": 1,
+            "status": "OK",
+            "fe_used": 8940,
+            "budget": 16000,
+            "wall_s": 64.173,
+            "cpu_limit_s": 40.0,
+            "fitness": 0.9462491064966202,
+            "feasible": true,
+            "final_source": "final",
+            "metrics": {
+              "makespan": 2137.068,
+              "cost": 11804.086159999997,
+              "di": 0.28394353265235867,
+              "avg_rt": 768.518490625,
+              "sla": 0.060474548683687346,
+              "sla_violations": 35,
+              "avg_tardiness": 27.701103125000003,
+              "penalty": 0.0
+            },
+            "checkpoints": {
+              "10%": 0.9812234009261229,
+              "25%": 0.952169945591632,
+              "50%": 0.9464993692413382,
+              "100%": 0.9462491064966202
+            },
+            "violation": 0.060474548683687346,
+            "stderr": "[CalSA-LS-C6] start=['lpt_mct', 'edd_mct', 'lpt_mct', 'edd_mct'] warm=(5, 1.029, 'sa_half') final=(8940/16000 FE, best=0.9462, ls_acc=319, comb=9, cpu=25.2s/40s, wall=64.0s)",
+            "message": ""
+          },
+          {
+            "instance": "P-R-N",
+            "seed": 2,
+            "status": "OK",
+            "fe_used": 9034,
+            "budget": 16000,
+            "wall_s": 64.277,
+            "cpu_limit_s": 40.0,
+            "fitness": 0.9413345263718563,
+            "feasible": true,
+            "final_source": "final",
+            "metrics": {
+              "makespan": 2070.6040000000003,
+              "cost": 12034.196559999995,
+              "di": 0.26095087027678754,
+              "avg_rt": 808.2763106250001,
+              "sla": 0.06945320924486091,
+              "sla_violations": 43,
+              "avg_tardiness": 26.009444374999998,
+              "penalty": 0.0
+            },
+            "checkpoints": {
+              "10%": 0.9552246306922731,
+              "25%": 0.9486692412935369,
+              "50%": 0.9422390439768028,
+              "100%": 0.9413345263718563
+            },
+            "violation": 0.06945320924486091,
+            "stderr": "[CalSA-LS-C6] start=['lpt_mct', 'edd_mct', 'lpt_mct', 'edd_mct'] warm=(5, 1.003, 'sa_main_edd') final=(9034/16000 FE, best=0.9413, ls_acc=271, comb=20, cpu=24.3s/40s, wall=64.0s)",
+            "message": ""
+          },
+          {
+            "instance": "P-R-N",
+            "seed": 3,
+            "status": "OK",
+            "fe_used": 8821,
+            "budget": 16000,
+            "wall_s": 64.171,
+            "cpu_limit_s": 40.0,
+            "fitness": 0.9386933237328136,
+            "feasible": true,
+            "final_source": "final",
+            "metrics": {
+              "makespan": 2078.386,
+              "cost": 11846.495739999988,
+              "di": 0.27786177624210684,
+              "avg_rt": 767.006145625,
+              "sla": 0.07328330775263535,
+              "sla_violations": 44,
+              "avg_tardiness": 30.282897499999994,
+              "penalty": 0.0
+            },
+            "checkpoints": {
+              "10%": 0.9632072389020468,
+              "25%": 0.9477208602044124,
+              "50%": 0.9388622443161327,
+              "100%": 0.9386521543389771
+            },
+            "violation": 0.07328330775263535,
+            "stderr": "[CalSA-LS-C6] start=['lpt_mct', 'edd_mct', 'lpt_mct', 'edd_mct'] warm=(5, 1.002, 'sa_main') final=(8821/16000 FE, best=0.9387, ls_acc=298, comb=19, cpu=25.3s/40s, wall=64.0s)",
+            "message": ""
+          }
+        ]
+      },
+      {
+        "instance": "P-R-T",
+        "family": "SYN",
+        "tier": "tight",
+        "n": 500,
+        "m": 32,
+        "budget": 2500,
+        "median_fitness": 1.443161,
+        "cv_pct": 0.5786,
+        "fe_avg": 2500.0,
+        "wall_avg_s": 17.425,
+        "Q": 79.6,
+        "S": 98.25,
+        "E": 78.43,
+        "K": 72.5,
+        "total": 80.22,
+        "runs": [
+          {
+            "instance": "P-R-T",
+            "seed": 1,
+            "status": "OK",
+            "fe_used": 2500,
+            "budget": 2500,
+            "wall_s": 17.578,
+            "cpu_limit_s": 25.0,
+            "fitness": 1.4301603239890004,
+            "feasible": true,
+            "final_source": "final",
+            "metrics": {
+              "makespan": 67264.508,
+              "cost": 249902.82648000022,
+              "di": 0.1117609133160777,
+              "avg_rt": 14158.055484999999,
+              "sla": 0.07786241521067698,
+              "sla_violations": 27,
+              "avg_tardiness": 1061.920114,
+              "penalty": 0.0
+            },
+            "checkpoints": {
+              "10%": 1.4347158550895915,
+              "25%": 1.4326694873301193,
+              "50%": 1.4319107299889415,
+              "100%": 1.4301603239890004
+            },
+            "violation": 0.07786241521067698,
+            "stderr": "[CalSA-LS-C6] start=['lpt_mct', 'edd_mct', 'lpt_mct', 'edd_mct'] warm=(5, 1.439, 'sa_main') final=(2500/2500 FE, best=1.43, ls_acc=163, comb=0, cpu=11.2s/25s, wall=17.4s)",
+            "message": ""
+          },
+          {
+            "instance": "P-R-T",
+            "seed": 2,
+            "status": "OK",
+            "fe_used": 2500,
+            "budget": 2500,
+            "wall_s": 17.415,
+            "cpu_limit_s": 25.0,
+            "fitness": 1.4431609725308885,
+            "feasible": true,
+            "final_source": "final",
+            "metrics": {
+              "makespan": 69721.751,
+              "cost": 246226.61207999996,
+              "di": 0.17262202664224854,
+              "avg_rt": 14510.740635,
+              "sla": 0.0789853100242225,
+              "sla_violations": 28,
+              "avg_tardiness": 1022.8873659999996,
+              "penalty": 0.0
+            },
+            "checkpoints": {
+              "10%": 1.4459629859579413,
+              "25%": 1.445527230480467,
+              "50%": 1.4430689759469186,
+              "100%": 1.4430689759469186
+            },
+            "violation": 0.0789853100242225,
+            "stderr": "[CalSA-LS-C6] start=['lpt_mct', 'edd_mct', 'lpt_mct', 'edd_mct'] warm=(5, 1.446, 'sa_main') final=(2500/2500 FE, best=1.443, ls_acc=209, comb=0, cpu=10.7s/25s, wall=17.2s)",
+            "message": ""
+          },
+          {
+            "instance": "P-R-T",
+            "seed": 3,
+            "status": "OK",
+            "fe_used": 2500,
+            "budget": 2500,
+            "wall_s": 17.282,
+            "cpu_limit_s": 25.0,
+            "fitness": 1.4503026376156574,
+            "feasible": true,
+            "final_source": "final",
+            "metrics": {
+              "makespan": 68878.099,
+              "cost": 250114.1385300002,
+              "di": 0.16880895571528218,
+              "avg_rt": 14607.004153999998,
+              "sla": 0.08124267126353739,
+              "sla_violations": 29,
+              "avg_tardiness": 1034.3404010000004,
+              "penalty": 0.0
+            },
+            "checkpoints": {
+              "10%": 1.4495733005992717,
+              "25%": 1.4495733005992717,
+              "50%": 1.4495733005992717,
+              "100%": 1.4495733005992717
+            },
+            "violation": 0.08124267126353739,
+            "stderr": "[CalSA-LS-C6] start=['lpt_mct', 'edd_mct', 'lpt_mct', 'edd_mct'] warm=(5, 1.46, 'sa_main_edd') final=(2500/2500 FE, best=1.45, ls_acc=173, comb=0, cpu=10.9s/25s, wall=17.1s)",
+            "message": ""
+          }
+        ]
+      },
+      {
+        "instance": "P-S-N",
+        "family": "SDSC",
+        "tier": "normal",
+        "n": 600,
+        "m": 40,
+        "budget": 12000,
+        "median_fitness": 1.470322,
+        "cv_pct": 0.4038,
+        "fe_avg": 8243.0,
+        "wall_avg_s": 40.218,
+        "Q": 91.15,
+        "S": 100.0,
+        "E": 89.93,
+        "K": 74.75,
+        "total": 89.39,
+        "runs": [
+          {
+            "instance": "P-S-N",
+            "seed": 1,
+            "status": "OK",
+            "fe_used": 7928,
+            "budget": 12000,
+            "wall_s": 40.219,
+            "cpu_limit_s": 25.0,
+            "fitness": 1.4639142513367387,
+            "feasible": true,
+            "final_source": "final",
+            "metrics": {
+              "makespan": 68793.0,
+              "cost": 336334.37999999995,
+              "di": 0.11061360483432117,
+              "avg_rt": 10831.995,
+              "sla": 0.06798074534882682,
+              "sla_violations": 29,
+              "avg_tardiness": 884.7057016666664,
+              "penalty": 0.0
+            },
+            "checkpoints": {
+              "10%": 1.4729487882655876,
+              "25%": 1.4716905516640786,
+              "50%": 1.4708800827675503,
+              "100%": 1.4639142513367387
+            },
+            "violation": 0.06798074534882682,
+            "stderr": "[CalSA-LS-C6] start=['lpt_mct', 'edd_mct', 'lpt_mct', 'edd_mct'] warm=(5, 1.483, 'sa_half') final=(7928/12000 FE, best=1.464, ls_acc=529, comb=0, cpu=14.7s/25s, wall=40.0s)",
+            "message": ""
+          },
+          {
+            "instance": "P-S-N",
+            "seed": 2,
+            "status": "OK",
+            "fe_used": 8138,
+            "budget": 12000,
+            "wall_s": 40.215,
+            "cpu_limit_s": 25.0,
+            "fitness": 1.4784298679694536,
+            "feasible": true,
+            "final_source": "final",
+            "metrics": {
+              "makespan": 69654.0,
+              "cost": 337304.0900000001,
+              "di": 0.1668637774195831,
+              "avg_rt": 10837.968333333334,
+              "sla": 0.06668041619764069,
+              "sla_violations": 30,
+              "avg_tardiness": 751.1044866666665,
+              "penalty": 0.0
+            },
+            "checkpoints": {
+              "10%": 1.4788185570669063,
+              "25%": 1.4786134864796903,
+              "50%": 1.4778134108372645,
+              "100%": 1.4778134108372645
+            },
+            "violation": 0.06668041619764069,
+            "stderr": "[CalSA-LS-C6] start=['lpt_mct', 'edd_mct', 'lpt_mct', 'edd_mct'] warm=(5, 1.485, 'sa_main') final=(8138/12000 FE, best=1.478, ls_acc=251, comb=0, cpu=14.0s/25s, wall=40.0s)",
+            "message": ""
+          },
+          {
+            "instance": "P-S-N",
+            "seed": 3,
+            "status": "OK",
+            "fe_used": 8663,
+            "budget": 12000,
+            "wall_s": 40.22,
+            "cpu_limit_s": 25.0,
+            "fitness": 1.470321682216086,
+            "feasible": true,
+            "final_source": "final",
+            "metrics": {
+              "makespan": 69277.0,
+              "cost": 335575.33,
+              "di": 0.15093672120745522,
+              "avg_rt": 11111.87,
+              "sla": 0.07011132981063799,
+              "sla_violations": 31,
+              "avg_tardiness": 830.5469766666664,
+              "penalty": 0.0
+            },
+            "checkpoints": {
+              "10%": 1.4813984349274374,
+              "25%": 1.4747472376774848,
+              "50%": 1.474702660116111,
+              "100%": 1.470321682216086
+            },
+            "violation": 0.07011132981063799,
+            "stderr": "[CalSA-LS-C6] start=['lpt_mct', 'edd_mct', 'lpt_mct', 'edd_mct'] warm=(5, 1.484, 'sa_main') final=(8663/12000 FE, best=1.47, ls_acc=465, comb=0, cpu=13.9s/25s, wall=40.0s)",
+            "message": ""
+          }
+        ]
+      },
+      {
+        "instance": "P-S-T",
+        "family": "SDSC",
+        "tier": "tight",
+        "n": 300,
+        "m": 20,
+        "budget": 1500,
+        "median_fitness": 1.468495,
+        "cv_pct": 0.2083,
+        "fe_avg": 1500.0,
+        "wall_avg_s": 8.672,
+        "Q": 91.68,
+        "S": 100.0,
+        "E": 91.0,
+        "K": 84.43,
+        "total": 91.32,
+        "runs": [
+          {
+            "instance": "P-S-T",
+            "seed": 1,
+            "status": "OK",
+            "fe_used": 1500,
+            "budget": 1500,
+            "wall_s": 8.676,
+            "cpu_limit_s": 15.0,
+            "fitness": 1.4684951965494157,
+            "feasible": true,
+            "final_source": "final",
+            "metrics": {
+              "makespan": 103132.0,
+              "cost": 245962.69000000003,
+              "di": 0.12417539177510588,
+              "avg_rt": 22391.126666666667,
+              "sla": 0.10086618730049944,
+              "sla_violations": 20,
+              "avg_tardiness": 2283.98152,
+              "penalty": 0.0
+            },
+            "checkpoints": {
+              "10%": 1.4708683877968127,
+              "25%": 1.4708683877968127,
+              "50%": 1.468881986539947,
+              "100%": 1.4684890730323807
+            },
+            "violation": 0.10086618730049944,
+            "stderr": "[CalSA-LS-C6] start=['lpt_mct', 'edd_mct', 'lpt_mct', 'edd_mct'] warm=(5, 1.471, 'sa_half') final=(1500/1500 FE, best=1.468, ls_acc=89, comb=0, cpu=6.3s/15s, wall=8.5s)",
+            "message": ""
+          },
+          {
+            "instance": "P-S-T",
+            "seed": 2,
+            "status": "OK",
+            "fe_used": 1500,
+            "budget": 1500,
+            "wall_s": 8.741,
+            "cpu_limit_s": 15.0,
+            "fitness": 1.4631768545517096,
+            "feasible": true,
+            "final_source": "final",
+            "metrics": {
+              "makespan": 100509.0,
+              "cost": 248171.14999999997,
+              "di": 0.08064281740199132,
+              "avg_rt": 23024.238333333335,
+              "sla": 0.11697373105349261,
+              "sla_violations": 25,
+              "avg_tardiness": 2246.6410433333335,
+              "penalty": 0.0
+            },
+            "checkpoints": {
+              "10%": 1.4685333377723762,
+              "25%": 1.4684630268281151,
+              "50%": 1.466821621607822,
+              "100%": 1.4625093517266818
+            },
+            "violation": 0.11697373105349261,
+            "stderr": "[CalSA-LS-C6] start=['lpt_mct', 'edd_mct', 'lpt_mct', 'edd_mct'] warm=(5, 1.469, 'sa_main') final=(1500/1500 FE, best=1.463, ls_acc=82, comb=0, cpu=6.5s/15s, wall=8.6s)",
+            "message": ""
+          },
+          {
+            "instance": "P-S-T",
+            "seed": 3,
+            "status": "OK",
+            "fe_used": 1500,
+            "budget": 1500,
+            "wall_s": 8.599,
+            "cpu_limit_s": 15.0,
+            "fitness": 1.470398612883185,
+            "feasible": true,
+            "final_source": "final",
+            "metrics": {
+              "makespan": 103456.0,
+              "cost": 245353.62000000008,
+              "di": 0.136080723966,
+              "avg_rt": 23420.393333333333,
+              "sla": 0.10489011683529456,
+              "sla_violations": 22,
+              "avg_tardiness": 2107.488906666667,
+              "penalty": 0.0
+            },
+            "checkpoints": {
+              "10%": 1.4783218446092954,
+              "25%": 1.4780422099181372,
+              "50%": 1.474261455436059,
+              "100%": 1.4695322848721701
+            },
+            "violation": 0.10489011683529456,
+            "stderr": "[CalSA-LS-C6] start=['lpt_mct', 'edd_mct', 'lpt_mct', 'edd_mct'] warm=(5, 1.482, 'sa_half') final=(1500/1500 FE, best=1.47, ls_acc=115, comb=0, cpu=6.2s/15s, wall=8.4s)",
+            "message": ""
+          }
+        ]
+      }
+    ]
+  }
+]
