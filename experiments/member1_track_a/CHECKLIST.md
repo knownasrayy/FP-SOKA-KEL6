@@ -68,9 +68,22 @@
 
 ---
 
-## Hari 5–12 — 04–11 Des 2026 (Graded, Hybridisasi, Compare & Ujian Lisan)
+## Hari 5 — 04 Des 2026 (Lock-In Submission #61 + Paket Lengkap Lokal `v02`/`v03`/`v04`) ✅ *(Lokal Selesai — Belum Push)*
 
-- [ ] Pantau kebersihan branch `main` dan arsip `submissions/vXX_*.py` + `*_strategy.md`
-- [ ] Bantu integrasi modul warm-start Track A ke dalam **Champion Hybrid** (Track D)
-- [ ] Validasi ulang benchmark lokal setiap iterasi Champion Hybrid sebelum upload Graded
-- [ ] Pastikan seluruh 7 poin **Checklist Kesiapan Ujian Lisan** di `SSOT.md` §8 dikuasai penuh oleh Anggota 1 (alur `solve()`, penghematan FE, estimasi vs aktual, rumus fitness & constraint, guard CPU/budget, analisis instance lemah, konsistensi Strategy Card)
+- [x] Submit **Graded Lock-In #1 (`Submission #61`, `MHS-CalHybrid-C6`, `00:50 WIB`)**: lulus **27/27 `OK` & CloudSim `✓ match`** dengan skor resmi **`83 / 100 · AB`** (`Q=83.0 / S=95.9 / E=80.1 / K=75.2`, `CPMK-1=75.2, CPMK-2=80.1, CPMK-3=84.9`); hasil 9 hidden instance (`H-G1..H-S3`) dicatat lengkap di `SSOT.md` §8 & `submissions/README.md`.
+- [x] Diagnosis 4 bottleneck dari Submission #61 (wall-guard gVisor di `n=600..1000`, jebakan *flat minimax ceiling* & `DI` tinggi di `H-G3`, `K=57.3` di `H-S2`, dan `S=77.3` di `H-R2`).
+- [x] Bangun, benchmark 18 run, & stress-test 5 skenario ekstrem untuk **3 solver baru (backup lintas 3 kategori `Compare`) — seluruhnya disimpan lokal (belum `git push`)**:
+  - [x] **`v02` Champion Hybrid (`submissions/v02_oracle_probe_hybrid_c6.py`, `OP-CalHybrid-C6`)**: Per-VM Rank Compression (-40% JSON, diff `0.0`), O(1)-Extrema `FastSurrogate` (~2.4× lebih cepat), **Exact-Slack Batched Oracle Tomography + Simultaneous Multi-VM Ceiling Shave**, Diverse-Elite VM-Cluster Crossover + Lamarckian Memetic Repair, & Anti-Quicksand Tie-Breaking → **`Q=89.6 / S=100.0 / E=85.8 / K=78.7 → Nilai 88 (Grade A)`** (`CPMK-3=91.1`, unggul di 6/6 instance, `S=100.0` sempurna, `5/5` stress-test `OK`, `20K/20K FE` di `S-1000-G`, `DI=0.140` di `S-MipsJit`).
+  - [x] **`v03` Backup Track C Metaheuristic (`submissions/v03_sama_ga_c6.py`, `SAMA-GA-C6`)**: Surrogate-Assisted Memetic GA (`(μ+λ)` elitist, 3 RAM-feasible crossovers, adaptive mutation + hyper-mutation, Lamarckian repair) → **`Q=86.9 / S=98.6 / E=83.1 / K=76.5 → Nilai 86 (Grade A)`** (`5/5` stress-test `OK` & `pen=0.0`).
+  - [x] **`v04` Baseline Pure Heuristic (`submissions/v04_mhs_portfolio_heur_c6.py`, `MHS-Portfolio-Heur-C6`)**: deterministik murni `~52 FE` → **`Q=72.9 / S=100.0 (CV 0.00%) / E=72.9 / K=74.5 → Nilai 76 (Grade AB)`** (`5/5` stress-test `OK`).
+- [x] Perbarui seluruh 3 Strategy Card (`v02`/`v03`/`v04`), `SSOT.md`, `submissions/README.md`, dan `CHECKLIST.md` secara lokal (tanpa `git push`).
+- [ ] *(Siap upload manual di browser)* Jalankan 1× `Test run` (`P-R-N`) untuk `v02`, lalu upload Graded `v02` (Champion `★`), `v03` (`Metaheuristic`), dan `v04` (`Heuristic`) untuk melengkapi portofolio `Compare` Minggu 15.
+
+---
+
+## Hari 6–12 — 05–11 Des 2026 (Evaluasi Server, Integrasi Tim & Ujian Lisan)
+
+- [ ] Catat hasil resmi server Graded `v02`, `v03`, dan `v04` ke `SSOT.md` §8; tandai submission terbaik sebagai **final (`★`)**
+- [ ] Pantau kebersihan branch `main` dan review/integrasikan PR Anggota 2–4 bila masuk (slot `Compare` #5 / `v05`)
+- [ ] Push perubahan lokal ke GitHub hanya setelah mendapat konfirmasi Rayhan
+- [ ] Pastikan seluruh 7 poin **Checklist Kesiapan Ujian Lisan** di `SSOT.md` §8 dikuasai penuh oleh Anggota 1 (termasuk persamaan *Exact-Slack Oracle Tomography*, kompresi rank `prio`, dan perbandingan 3 kategori *Heuristic vs Metaheuristic vs Hybrid*)

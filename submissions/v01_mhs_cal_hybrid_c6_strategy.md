@@ -5,11 +5,11 @@
 > **Berkas Solver:** [`submissions/v01_mhs_cal_hybrid_c6.py`](./v01_mhs_cal_hybrid_c6.py)  
 > **Nama Algoritma (Form Submit):** `MHS-CalHybrid-C6`  
 > **Kategori (Form Submit):** `Hybrid`  
-> **Tujuan Submission:** *Early Graded Lock-In* saat Graded dibuka (**04 Des 2026 00:00 WIB**) untuk mengamankan hak pakai algoritma terhadap **Aturan Top 10** sekaligus memperoleh baseline skor resmi di 9 hidden instance.
+> **Status Server:** **`DONE` · Submission #61 (`04 Des 2026 00:50 WIB`) · `83/100 (AB)` (`Q 83.0 / S 95.9 / E 80.1 / K 75.2`, 27/27 CloudSim `✓ match`)**
 
 ---
 
-## Teks Strategy Card Siap Salin (Ke Form Graded Run SOKA Judge)
+## Teks Strategy Card (Arsip Submission #61)
 
 ### 1. Ide Utama Algoritma
 **`MHS-CalHybrid-C6`** (*Moore-Hodgson & Online-Calibrated Surrogate Hybrid*) adalah algoritma hybrid 3-tahap berbasis Python standard library yang dirancang khusus untuk penjadwalan task heterogen (`SMALL`, `MEDIUM`, `LARGE`, `XLARGE`) di bawah ketidakpastian estimasi durasi:
@@ -39,8 +39,8 @@
 
 ---
 
-## Ringkasan Verifikasi Lokal (`v01_mhs_cal_hybrid_c6.py`)
+## Ringkasan Verifikasi (`v01_mhs_cal_hybrid_c6.py`)
 
-- **Benchmark 6 Public Instances × 3 Seeds (18 Run):** tervalidasi mencapai **Grade A (≥ 86)** dengan **Consistency `S = 100.0`** di semua 6 instance.
-- **Hidden-Instance Stress Test:** lulus `S-1000-N` (`n=1000, m=64, 20.000 FE`), `S-CostCap` (`cost_max` + `deadline_s` + RAM `512–8192 MB`, `penalty = 0.0`, `sla_violations = 0`), dan `S-NoDL` (`deadline=None`, `penalty = 0.0`).
-- **Ukuran Berkas:** `< 45 KB` (batas maksimum `1 MB`), pure Python standard library, log hanya ke `sys.stderr`.
+- **Lokal 18 Run (`6 Public × 3 Seeds`):** `Q=86.6 / S=100.0 / E=84.3 / K=78.8 → Nilai 86 (Grade A)`.
+- **Server Graded (`Submission #61`, `9 Hidden × 3 Seeds = 27 Run`):** `Q=83.0 / S=95.9 / E=80.1 / K=75.2 → Nilai 83 (Grade AB)`, 27/27 `OK` & CloudSim `✓ match`.
+- **Ukuran Berkas:** `68,926 B` (~67 KB << `1 MB`), pure Python standard library, log hanya ke `sys.stderr`.
