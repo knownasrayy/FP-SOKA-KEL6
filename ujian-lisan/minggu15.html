@@ -1,0 +1,1136 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Popularitas Task Scheduling</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,400;0,14..32,500;0,14..32,600;0,14..32,800;0,14..32,900;1,14..32,800;1,14..32,900&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  /* Gaya: kertas off-white hangat, tinta hitam, kuning = "bagian ini, sekarang",
+     oranye menyala = "lebih panas dari seharusnya", hijau = aman. Panggung 16:9 berskala + caption karaoke. */
+  --paper:#f3f3f0;
+  --paper-2:#e9e9e4;
+  --ink:#141414;
+  --muted:#6f6f68;
+  --line:#d6d6cf;
+  --now:#ffd43b;
+  --hot:#ff7a00;
+  --safe:#2f9e44;
+  --bad:#e5484d;
+  --vm1:#2f6fdb; --vm2:#8b5cf6; --vm3:#0e9f9e; --vm4:#64748b;
+  --f-body:"Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --f-mono:"JetBrains Mono", ui-monospace, Menlo, monospace;
+  color-scheme: light;
+}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0}
+body{background:var(--paper-2);color:var(--ink);font-family:var(--f-body);overflow:hidden}
+#viewport{position:fixed;inset:0 0 58px 0;display:grid;place-items:center}
+#stage{width:1280px;height:720px;position:relative;transform-origin:center center;background:var(--paper);border-radius:18px;overflow:hidden;box-shadow:0 1px 0 var(--line),0 20px 60px rgba(20,20,20,.08)}
+.slide{position:absolute;inset:0;padding:44px 64px 118px;display:none;flex-direction:column;gap:18px}
+.slide.active{display:flex;animation:in .35s ease}
+@keyframes in{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.slide.active{animation:none}*{transition:none!important;animation:none!important}}
+
+.sec{display:flex;align-items:baseline;gap:16px;font-family:var(--f-mono);font-size:15px;color:var(--muted);letter-spacing:.04em}
+.sec b{font-size:15px;color:var(--ink);background:var(--now);padding:2px 8px;border-radius:4px}
+h1,h2{margin:0;font-weight:900;letter-spacing:-.035em;text-wrap:balance;line-height:1}
+h1{font-size:96px}
+h2{font-size:54px}
+h1 em,h2 em{font-style:italic;font-weight:900;background:linear-gradient(transparent 62%,var(--now) 62%);padding:0 4px}
+p{margin:0}
+.small{font-size:16px;color:var(--muted)}
+.mono{font-family:var(--f-mono)}
+.row{display:flex;gap:24px}
+.grow{flex:1;min-width:0}
+button{font-family:var(--f-body);cursor:pointer;color:var(--ink)}
+button:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+
+/* caption karaoke */
+#cap{position:absolute;left:64px;right:64px;bottom:26px;min-height:66px;display:flex;align-items:center;gap:16px;z-index:5}
+#cap .who{font-family:var(--f-mono);font-size:13px;color:var(--muted);flex:none;width:72px;line-height:1.2}
+#cap .txt{font-size:25px;font-weight:600;line-height:1.3;letter-spacing:-.01em;text-wrap:balance}
+#cap .w{color:#bdbdb5;transition:color .12s}
+#cap .w.on{color:var(--ink)}
+#cap .w.k.on{background:var(--now);border-radius:3px;padding:0 3px;margin:0 -3px}
+#beats{position:absolute;right:64px;top:44px;display:flex;gap:6px;z-index:5}
+#beats button{width:26px;height:26px;border-radius:50%;border:2px solid var(--ink);background:transparent;font-family:var(--f-mono);font-size:11px;font-weight:700;padding:0}
+#beats button.done{background:var(--ink);color:var(--paper)}
+#beats button.cur{background:var(--now);color:var(--ink)}
+
+/* hero exploded */
+.hero{display:grid;grid-template-columns:1fr 560px;gap:10px;flex:1;align-items:center}
+.hero .t{display:flex;flex-direction:column;gap:22px}
+.iso{position:relative;height:500px}
+.slabw{position:absolute;left:30px;width:320px;height:180px;transition:top .7s cubic-bezier(.2,.8,.2,1)}
+.slab{width:100%;height:100%;transform:rotateX(58deg) rotateZ(-42deg);transform-origin:center;border-radius:18px;border:3px solid var(--ink);display:grid;place-items:center;font-family:var(--f-mono);font-weight:700;font-size:22px;letter-spacing:.06em;box-shadow:0 14px 0 -2px var(--ink)}
+.lab{position:absolute;left:330px;font-size:21px;line-height:1.2;font-weight:600;display:flex;align-items:center;gap:10px;opacity:0;transform:translateX(-10px);transition:opacity .4s, transform .4s, top .7s cubic-bezier(.2,.8,.2,1);width:250px}
+.lab::before{content:"";width:48px;height:2px;background:var(--ink);flex:none}
+.lab small{display:block;margin-top:2px;font-size:14px;color:var(--muted);font-weight:500}
+.lab.show{opacity:1;transform:none}
+
+/* chart */
+svg text{font-family:var(--f-mono)}
+.draw{transition:stroke-dashoffset 2.2s ease-out}
+
+
+/* istilah */
+.terms{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;flex:1}
+.term{border:2px solid var(--ink);border-radius:16px;background:#fff;padding:20px;display:flex;flex-direction:column;gap:12px;transition:opacity .35s, transform .35s, background .35s}
+.term.off{opacity:.18;transform:translateY(8px)}
+.term.now{background:#fff6cc}
+.term .nm{font-size:30px;font-weight:900;letter-spacing:-.02em}
+.term .en{font-family:var(--f-mono);font-size:13px;color:var(--muted);margin-top:-8px}
+.term .df{font-size:18px;line-height:1.4}
+.term svg{width:100%;height:110px;background:var(--paper);border-radius:10px}
+.term .ex{font-family:var(--f-mono);font-size:14px;border-top:1px dashed var(--line);padding-top:10px;margin-top:auto}
+.hyb{font-size:20px;border-left:6px solid var(--now);padding:4px 0 4px 16px;transition:opacity .35s}
+.hyb.off{opacity:0}
+/* perbandingan */
+table.cmp{width:100%;border-collapse:separate;border-spacing:0;font-size:16.5px;background:#fff;border:2px solid var(--ink);border-radius:14px;overflow:hidden}
+.cmp th,.cmp td{padding:9px 12px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top;line-height:1.3;transition:background .3s, opacity .3s}
+.cmp thead th{font-size:19px;font-weight:900;letter-spacing:-.01em;background:var(--paper);border-bottom:2px solid var(--ink)}
+.cmp tbody th{font-family:var(--f-mono);font-size:13px;color:var(--muted);font-weight:700;width:150px;background:var(--paper)}
+.cmp tr:last-child td,.cmp tr:last-child th{border-bottom:none}
+.cmp .dots{font-family:var(--f-mono);letter-spacing:2px}
+.cmp.focus td,.cmp.focus thead th:not(:first-child){opacity:.35}
+.cmp.focus .hl{opacity:1!important;background:#fff6cc}
+.slide[data-k="tugas"] .psteps{gap:16px;margin-top:6px}.slide[data-k="tugas"] .psteps li{font-size:22px;grid-template-columns:34px 1fr}.slide[data-k="tugas"] .psteps li::before{width:30px;height:30px;font-size:14px}
+
+/* hyper-heuristic */
+.hh{display:grid;grid-template-columns:440px 1fr;gap:18px;flex:1;min-height:0}
+.loop{background:#fff;border:2px solid var(--ink);border-radius:14px;padding:6px}
+.loop svg{width:100%;height:100%}
+.loop .nd rect{fill:var(--paper);stroke:#141414;stroke-width:2.5;transition:fill .3s}
+.loop .nd.on rect{fill:var(--now)}
+.loop .ar{stroke:#141414;stroke-width:2.5;fill:none;transition:stroke .3s, opacity .3s}
+.loop.dim .ar{opacity:.25}
+.loop text{font-family:var(--f-body);font-size:15px;font-weight:700}
+.loop text.s{font-family:var(--f-mono);font-size:12px;font-weight:500;fill:#6f6f68}
+.hpanel{background:#fff;border:2px solid var(--ink);border-radius:14px;padding:16px 20px;display:flex;flex-direction:column;gap:10px;min-height:0}
+.hpanel h3{margin:0;font-size:24px;font-weight:900;letter-spacing:-.02em}
+.hpanel p,.hpanel li{font-size:17.5px;line-height:1.4}
+.hpanel ul{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:6px}
+.chipset{display:flex;gap:8px;flex-wrap:wrap}
+.chipset span{border:2px solid var(--ink);border-radius:8px;padding:6px 10px;font-weight:700;font-size:15px;background:#dbe7fb}
+table.qt{border-collapse:separate;border-spacing:4px;font-family:var(--f-mono);font-size:16px}
+.qt th{font-size:13px;color:var(--muted);font-weight:700;padding:2px 8px;text-align:center}
+.qt th.r{text-align:right}
+.qt td{width:96px;height:38px;text-align:center;border-radius:8px;border:2px solid var(--line);background:var(--paper);transition:background .4s,border-color .4s}
+.qt td.best{border-color:var(--ink);font-weight:700}
+.qt td.upd{background:var(--now);border-color:var(--ink)}
+.eq{font-family:var(--f-mono);font-size:16px;background:var(--paper);border-radius:8px;padding:10px 12px;line-height:1.6}
+.eq b{background:var(--now);padding:0 3px}
+.eps{display:flex;height:34px;border:2px solid var(--ink);border-radius:8px;overflow:hidden;font-family:var(--f-mono);font-size:13px;font-weight:700}
+.eps div{display:grid;place-items:center}
+
+/* tren */
+.trend{display:grid;grid-template-columns:1fr 290px;gap:16px;flex:1;min-height:0}
+.tchart{position:relative;background:#fff;border:2px solid var(--ink);border-radius:14px;padding:8px 10px 4px}
+.tchart svg{width:100%;height:100%;display:block}
+.tchart text{font-family:var(--f-mono);font-size:11px;fill:#6f6f68}
+.tchart .lbl{font-family:var(--f-body);font-size:12.5px;font-weight:700;fill:#141414}
+.tleg{position:absolute;left:62px;top:10px;display:flex;gap:12px;flex-wrap:wrap;font-size:12.5px;font-weight:600}
+.tleg i{display:inline-block;width:14px;height:3px;border-radius:2px;margin-right:5px;vertical-align:middle}
+.ttip{position:absolute;pointer-events:none;background:#141414;color:#f3f3f0;font-family:var(--f-mono);font-size:12px;padding:8px 10px;border-radius:8px;line-height:1.5;display:none;z-index:3;white-space:nowrap}
+.ttip i{display:inline-block;width:8px;height:8px;border-radius:2px;margin-right:6px}
+.srcs{font-family:var(--f-mono);font-size:11.5px;color:var(--muted);line-height:1.4}
+.gtab{width:100%;border-collapse:collapse;font-size:14px}
+.gtab td,.gtab th{padding:5px 4px;border-bottom:1px solid var(--line);text-align:right;font-variant-numeric:tabular-nums}
+.gtab th{font-family:var(--f-mono);font-size:11px;color:var(--muted);font-weight:700}
+.gtab td:first-child,.gtab th:first-child{text-align:left}
+.gtab tr.hl td{background:#fff6cc;font-weight:800}
+.ind{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;flex:1;min-height:0}
+.icard{background:#fff;border:2px solid var(--ink);border-radius:14px;padding:10px 16px;display:flex;flex-direction:column;gap:4px;transition:opacity .35s}
+.icard.off{opacity:.15}
+.icard .tg{align-self:flex-start;font-family:var(--f-mono);font-size:11px;font-weight:700;padding:2px 8px;border-radius:4px;border:1.5px solid var(--ink)}
+.icard .big{font-size:36px;font-weight:900;letter-spacing:-.04em;line-height:1}
+.icard .t{font-size:15px;font-weight:700;line-height:1.3}
+.icard .d{font-size:13.5px;color:var(--muted);line-height:1.4}
+/* kuis */
+.kc{display:inline-flex;align-self:flex-start;font-family:var(--f-mono);font-size:14px;font-weight:700;background:var(--ink);color:var(--paper);padding:6px 12px;border-radius:6px}
+.q{font-size:44px;font-weight:900;letter-spacing:-.03em;line-height:1.08;text-wrap:balance;max-width:1050px}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.opt{text-align:left;font-size:20px;font-weight:500;padding:16px 18px;border-radius:12px;border:2px solid var(--ink);background:#fff;display:flex;gap:14px;align-items:flex-start;transition:transform .12s, box-shadow .12s}
+.opt:hover{transform:translate(-2px,-2px);box-shadow:4px 4px 0 var(--ink)}
+.opt b{font-family:var(--f-mono)}
+.opt.correct{background:#dcf3e1;border-color:var(--safe)}
+.opt.wrong{background:#fde2e2;border-color:var(--bad)}
+.fb{font-size:19px;line-height:1.4;min-height:30px;color:var(--muted)}
+.fb b{color:var(--ink)}
+
+/* tabel ETC */
+table.etc{border-collapse:separate;border-spacing:4px;font-family:var(--f-mono);font-size:19px}
+.etc th{font-size:13px;color:var(--muted);font-weight:500;padding:4px 10px;text-align:center}
+.etc td{width:74px;height:46px;text-align:center;border-radius:8px;background:#fff;border:2px solid var(--line);transition:background .25s,border-color .25s,opacity .25s}
+.etc td.tn{background:transparent;border:none;font-weight:700;width:46px}
+.etc tr.done td{opacity:.32}
+.etc tr.focus td.tn{background:var(--now)}
+.etc td.pick{background:var(--now);border-color:var(--ink);opacity:1}
+.log{font-family:var(--f-mono);font-size:16px;display:flex;flex-direction:column;gap:6px}
+.log div{opacity:.45}
+.log div.last{opacity:1;font-weight:700}
+
+/* gantt kecil */
+.gantt{position:relative;background:#fff;border:2px solid var(--ink);border-radius:14px;padding:18px 20px 34px 70px}
+.grow-row{position:relative;height:58px;border-radius:10px;margin-bottom:10px;background:var(--paper);transition:background .4s, box-shadow .4s}
+.grow-row:last-child{margin-bottom:0}
+.grow-row .nm{position:absolute;left:-56px;top:18px;font-family:var(--f-mono);font-weight:700;font-size:15px}
+.grow-row.hot{background:#ffe6cc;box-shadow:0 0 0 3px var(--hot),0 0 26px rgba(255,122,0,.55)}
+.grow-row.cool{background:#dcf3e1;box-shadow:0 0 0 3px var(--safe)}
+.blk{position:absolute;top:8px;height:42px;border-radius:7px;color:#fff;font-family:var(--f-mono);font-weight:700;font-size:15px;display:grid;place-items:center;border:2px solid var(--ink);transition:left .8s cubic-bezier(.2,.8,.2,1), top .8s cubic-bezier(.2,.8,.2,1), background .3s;animation:pop .35s ease}
+@keyframes pop{from{transform:scale(.6);opacity:0}to{transform:none;opacity:1}}
+.blk.now{background:var(--now)!important;color:var(--ink)}
+.mkline{position:absolute;top:10px;bottom:24px;width:0;border-left:3px dashed var(--ink);transition:left .8s cubic-bezier(.2,.8,.2,1)}
+.mkline span{position:absolute;bottom:-24px;left:-40px;width:80px;text-align:center;font-family:var(--f-mono);font-size:14px;font-weight:700}
+.axis{position:absolute;left:70px;right:20px;bottom:8px;height:14px;font-family:var(--f-mono);font-size:11px;color:var(--muted)}
+.axis i{position:absolute;font-style:normal;transform:translateX(-50%)}
+
+/* populasi */
+.pop{display:flex;flex-direction:column;gap:10px}
+.chr{display:grid;grid-template-columns:150px repeat(6,56px) 110px;gap:6px;align-items:center;padding:8px 10px;border-radius:12px;border:2px solid transparent;transition:border-color .3s, background .3s, opacity .4s, transform .4s}
+.chr .who{font-size:16px;font-weight:700}
+.chr .who small{display:block;font-size:12px;font-weight:500;color:var(--muted)}
+.chr .g{height:48px;border-radius:8px;display:grid;place-items:center;color:#fff;font-family:var(--f-mono);font-weight:700;font-size:15px;border:2px solid var(--ink)}
+.chr .g.mut{outline:4px solid var(--now);outline-offset:2px}
+.chr .ms{font-family:var(--f-mono);font-size:18px;font-weight:700;text-align:right}
+.chr.sel{border-color:var(--ink);background:#fff}
+.chr.hide{opacity:0;transform:translateX(-20px)}
+.chr .tag{display:inline-block;background:var(--now);font-size:11px;font-family:var(--f-mono);padding:1px 6px;border-radius:3px;margin-top:2px}
+.hdr{display:grid;grid-template-columns:150px repeat(6,56px) 110px;gap:6px;padding:0 12px;font-family:var(--f-mono);font-size:13px;color:var(--muted);text-align:center}
+
+/* taksonomi */
+.tax{display:grid;grid-template-columns:150px 1fr 1fr;grid-template-rows:40px 1fr 1fr;gap:12px;flex:1}
+.ax{font-family:var(--f-mono);font-size:14px;font-weight:700;display:grid;place-items:center;text-align:center;color:var(--muted)}
+.qd{border:2px dashed var(--line);border-radius:14px;padding:18px 20px;display:flex;flex-direction:column;gap:8px;transition:all .4s}
+.qd .c{font-family:var(--f-mono);font-weight:700;font-size:14px}
+.qd .n{font-size:28px;font-weight:900;letter-spacing:-.02em}
+.qd .e{font-size:18px;line-height:1.35;color:var(--muted)}
+.qd>*{opacity:.0;transition:opacity .4s}
+.qd.show{border:2px solid var(--ink);background:#fff}
+.qd.show>*{opacity:1}
+.qd.now{background:#fff6cc}
+
+/* pola detail */
+.ptabs{display:flex;gap:8px}
+.ptab{display:flex;align-items:center;gap:8px;padding:8px 14px;border-radius:10px;border:2px solid var(--ink);background:#fff;font-size:15px;font-weight:700}
+.ptab b{font-size:20px;font-weight:900}
+.ptab.on{background:var(--ink);color:var(--paper)}
+.pbody{display:grid;grid-template-columns:1.25fr 1fr;gap:16px;flex:1;min-height:0}
+.pcol{background:#fff;border:2px solid var(--ink);border-radius:14px;padding:16px 18px;display:flex;flex-direction:column;gap:10px;min-height:0}
+.pidea{font-size:21px;font-weight:600;line-height:1.35}
+.pflow{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:15px;font-weight:700}
+.pflow .n{border:2px solid var(--ink);border-radius:8px;padding:5px 9px;background:var(--paper)}
+.pflow .n.h{background:#dbe7fb}.pflow .n.m{background:#ece4fe}.pflow .n.l{background:#d6f1f1}.pflow .n.x{background:#fff6cc}
+.pflow .a{font-family:var(--f-mono);color:var(--muted)}
+.psteps{margin:0;padding:0;list-style:none;counter-reset:s;display:flex;flex-direction:column;gap:7px}
+.psteps li{counter-increment:s;display:grid;grid-template-columns:26px 1fr;gap:10px;font-size:18px;line-height:1.4}
+.psteps li::before{content:counter(s);width:24px;height:24px;border-radius:50%;background:var(--ink);color:var(--paper);font-family:var(--f-mono);font-size:12px;font-weight:700;display:grid;place-items:center}
+.plbl{font-family:var(--f-mono);font-size:12px;font-weight:700;color:var(--muted);letter-spacing:.06em;text-transform:uppercase}
+.pro,.con{font-size:17.5px;line-height:1.35;padding-left:12px;border-left:4px solid var(--safe)}
+.con{border-left-color:var(--hot)}
+.pex{font-family:var(--f-mono);font-size:15px;line-height:1.5}
+/* pola: swipe (lama) */
+.swipe{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 4px 14px;flex:1}
+.pcard{flex:0 0 380px;scroll-snap-align:start;background:#fff;border:2px solid var(--ink);border-radius:16px;padding:20px;display:flex;flex-direction:column;gap:12px}
+.pcard .L{font-size:64px;font-weight:900;line-height:.9;letter-spacing:-.04em}
+.pcard .N{font-size:24px;font-weight:800;letter-spacing:-.02em}
+.flow{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:14px;font-weight:600}
+.flow span.n{border:2px solid var(--ink);border-radius:8px;padding:5px 8px;background:var(--paper)}
+.flow span.a{font-family:var(--f-mono);color:var(--muted)}
+.pcard ul{margin:0;padding-left:18px;font-size:16px;display:flex;flex-direction:column;gap:4px;line-height:1.3}
+.pcard .w{font-size:15px;color:var(--muted);line-height:1.4}
+.hint{font-family:var(--f-mono);font-size:14px;color:var(--muted)}
+
+/* lab */
+.sim{display:grid;grid-template-columns:300px 1fr;gap:18px;flex:1;min-height:0}
+.ctrl{display:flex;flex-direction:column;gap:5px}
+.mbtn{display:grid;grid-template-columns:14px 1fr auto;gap:10px;align-items:center;padding:5px 12px;border-radius:10px;border:2px solid var(--ink);background:#fff;font-size:15px;font-weight:600;text-align:left}
+.mbtn .sw{width:14px;height:14px;border-radius:3px;border:1.5px solid var(--ink)}
+.mbtn .ms{font-family:var(--f-mono);font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums}
+.mbtn.sel{background:var(--now)}
+.runall{background:var(--ink);color:var(--paper);border:none;padding:8px;border-radius:10px;font-size:15px;font-weight:700}
+.reseed{background:transparent;border:2px dashed var(--ink);padding:5px;border-radius:10px;font-size:14px;font-weight:600}
+.viz{display:flex;flex-direction:column;gap:10px;min-height:0}
+.panel{background:#fff;border:2px solid var(--ink);border-radius:14px;padding:10px 14px}
+.panel h3{margin:0 0 6px;font-size:12px;font-family:var(--f-mono);color:var(--muted);font-weight:700;letter-spacing:.04em;text-transform:uppercase;display:flex;justify-content:space-between;gap:10px}
+canvas{display:block;width:100%}
+
+/* before/after */
+.ba{position:relative;border:2px solid var(--ink);border-radius:16px;background:#fff;overflow:hidden;flex:1}
+.ba canvas{position:absolute;inset:0;width:100%;height:100%}
+.ba #baTop{clip-path:inset(0 50% 0 0)}
+.ba .handle{position:absolute;top:0;bottom:0;width:4px;background:var(--ink);left:50%;transform:translateX(-2px);pointer-events:none}
+.ba .handle::after{content:"⇆";position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:44px;height:44px;border-radius:50%;background:var(--now);border:3px solid var(--ink);display:grid;place-items:center;font-weight:900;font-size:20px}
+.ba input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;margin:0}
+.ba .l,.ba .r{position:absolute;top:12px;font-family:var(--f-mono);font-weight:700;font-size:15px;padding:4px 10px;border-radius:6px;pointer-events:none;z-index:2}
+.ba .l{left:12px;background:var(--ink);color:var(--paper)}
+.ba .r{right:12px;background:var(--now)}
+
+/* jujur aja */
+.stat{display:flex;flex-direction:column;gap:4px}
+.stat .big{font-size:84px;font-weight:900;letter-spacing:-.04em;line-height:1;font-variant-numeric:tabular-nums}
+.stat .lbl{font-family:var(--f-mono);font-size:14px;color:var(--muted)}
+.checks{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.ck{display:flex;gap:12px;align-items:flex-start;text-align:left;padding:14px 16px;border-radius:12px;border:2px solid var(--ink);background:#fff}
+.ck .box{width:26px;height:26px;border-radius:6px;border:2px solid var(--ink);flex:none;display:grid;place-items:center;font-weight:900;font-size:15px;color:transparent}
+.ck.on .box{background:var(--now);color:var(--ink)}
+.ck .t{font-size:20px;font-weight:800;letter-spacing:-.01em}
+.ck .d{font-size:15px;color:var(--muted);line-height:1.35;margin-top:2px}
+
+/* tugas */
+.tl{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.wk{border:2px solid var(--ink);border-radius:14px;padding:16px;display:flex;flex-direction:column;gap:6px;background:#fff}
+.wk.now{background:var(--now)}
+.wk .n{font-family:var(--f-mono);font-size:13px;font-weight:700}
+.wk .t{font-size:24px;font-weight:900;letter-spacing:-.02em;line-height:1.05}
+.wk .d{font-size:16px;line-height:1.35}
+.rule{border-left:6px solid var(--ink);padding:6px 0 6px 18px;font-size:22px;line-height:1.4;max-width:1000px}
+
+/* skor */
+.score{font-size:180px;font-weight:900;letter-spacing:-.05em;line-height:.9}
+.recap{display:flex;flex-direction:column;gap:10px}
+.recap div{font-size:24px;font-weight:600;padding:12px 16px;border:2px solid var(--ink);border-radius:12px;background:#fff}
+.recap b{background:var(--now);padding:0 4px}
+
+/* nav */
+#nav{position:fixed;left:0;right:0;bottom:0;height:58px;display:flex;align-items:center;gap:14px;padding:0 18px;font-family:var(--f-mono);font-size:13px;color:var(--muted)}
+#nav button{background:var(--ink);color:var(--paper);border:none;border-radius:8px;padding:9px 14px;font-family:var(--f-mono);font-size:13px;font-weight:700}
+#nav button:disabled{opacity:.3;cursor:default}
+#prog{flex:1;height:4px;background:var(--line);border-radius:2px;overflow:hidden}
+#prog i{display:block;height:100%;background:var(--ink);width:0;transition:width .25s}
+#stitle{color:var(--ink);font-weight:700}
+</style>
+</head>
+<body>
+<div id="viewport"><div id="stage">
+
+<div id="beats" aria-label="Langkah dalam slide"></div>
+
+<!-- 1 HERO -->
+<section class="slide" data-off data-k="hero">
+  <div class="hero">
+    <div class="t">
+      <div class="sec"><b>SOKA</b> Minggu 12 · Hybrid Task Scheduling</div>
+      <h1>Anatomi <em>hybrid</em> task scheduling.</h1>
+      <p class="small mono">Tekan → untuk membuka setiap komponen.</p>
+    </div>
+    <div class="iso" id="iso">
+      <div class="slabw" data-i="0"><div class="slab" style="background:var(--vm3);color:#fff">LOCAL SEARCH</div></div>
+      <div class="slabw" data-i="1"><div class="slab" style="background:var(--now)">METAHEURISTIK</div></div>
+      <div class="slabw" data-i="2"><div class="slab" style="background:var(--vm1);color:#fff">HEURISTIK</div></div>
+      <div class="lab" data-i="2"><span>Heuristik<small>solusi awal dalam hitungan milidetik</small></span></div>
+      <div class="lab" data-i="1"><span>Metaheuristik<small>eksplorasi di luar pola greedy</small></span></div>
+      <div class="lab" data-i="0"><span>Local search<small>eksploitasi: perbaiki solusi di sekitarnya</small></span></div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ISTILAH -->
+<section class="slide" data-off data-k="terms">
+  <div class="sec"><b>01</b> Istilah dasar</div>
+  <h2>Tiga <em>istilah</em> yang perlu dipahami dulu.</h2>
+  <div class="terms">
+    <div class="term" data-t="1">
+      <div class="nm">Heuristik</div><div class="en">heuristic</div>
+      <svg viewBox="0 0 300 110" aria-hidden="true"><circle cx="30" cy="80" r="9" fill="#2f6fdb"/><path d="M30 80 L110 60 L190 45 L270 30" fill="none" stroke="#141414" stroke-width="3" stroke-dasharray="2 0"/><circle cx="110" cy="60" r="6" fill="#141414"/><circle cx="190" cy="45" r="6" fill="#141414"/><circle cx="270" cy="30" r="10" fill="#ffd43b" stroke="#141414" stroke-width="3"/><text x="18" y="104" font-size="12" fill="#6f6f68">satu jalur, langsung jadi</text></svg>
+      <p class="df">Aturan praktis (<i>rule of thumb</i>) yang langsung menyusun <b>satu solusi</b>. Setiap keputusan diambil sekali dan tidak direvisi.</p>
+      <div class="ex">Min-Min · Max-Min · MCT · Sufferage</div>
+    </div>
+    <div class="term" data-t="2">
+      <div class="nm">Metaheuristik</div><div class="en">metaheuristic</div>
+      <svg viewBox="0 0 300 110" aria-hidden="true"><g fill="#8b5cf6"><circle cx="40" cy="30" r="6"/><circle cx="90" cy="80" r="6"/><circle cx="140" cy="25" r="6"/><circle cx="200" cy="70" r="6"/><circle cx="250" cy="35" r="6"/><circle cx="70" cy="55" r="6"/><circle cx="170" cy="50" r="6"/><circle cx="230" cy="88" r="6"/></g><circle cx="170" cy="50" r="12" fill="none" stroke="#141414" stroke-width="3"/><text x="18" y="104" font-size="12" fill="#6f6f68">banyak kandidat, iteratif</text></svg>
+      <p class="df">Strategi pencarian umum yang mengeksplorasi <b>banyak kandidat solusi</b> secara iteratif, biasanya dengan unsur acak.</p>
+      <div class="ex">GA · PSO · ACO · SA · GWO · WOA</div>
+    </div>
+    <div class="term" data-t="3">
+      <div class="nm">Local search</div><div class="en">pencarian lokal</div>
+      <svg viewBox="0 0 300 110" aria-hidden="true"><path d="M10 40 Q60 95 110 70 T200 60 T290 30" fill="none" stroke="#c9c9c1" stroke-width="3"/><circle cx="70" cy="76" r="6" fill="#0e9f9e"/><circle cx="95" cy="73" r="6" fill="#0e9f9e"/><circle cx="118" cy="69" r="9" fill="#ffd43b" stroke="#141414" stroke-width="3"/><path d="M75 66 l14 0 M100 63 l12 0" stroke="#141414" stroke-width="2"/><text x="18" y="104" font-size="12" fill="#6f6f68">langkah kecil, berhenti di local optimum</text></svg>
+      <p class="df">Memperbaiki <b>satu solusi yang sudah ada</b> dengan perubahan kecil (<i>neighborhood</i>), misalnya memindah atau menukar task antar-VM.</p>
+      <div class="ex">Hill climbing · move · swap</div>
+    </div>
+  </div>
+  <p class="hyb off" id="hybdef"><b>Hybrid</b> = gabungan dua atau lebih pendekatan di atas, supaya kelebihan satu pendekatan menutup kelemahan yang lain.</p>
+</section>
+
+<!-- PERBANDINGAN -->
+<section class="slide" data-off data-k="cmp">
+  <div class="sec"><b>02</b> Perbandingan</div>
+  <h2>Apa <em>bedanya</em>?</h2>
+  <table class="cmp" id="cmp">
+    <thead><tr><th></th><th data-c="1">Heuristik</th><th data-c="2">Metaheuristik</th><th data-c="3">Local search</th><th data-c="4">Hybrid</th></tr></thead>
+    <tbody>
+      <tr><th>Titik awal</th><td data-c="1">Dibangun dari nol</td><td data-c="2">Populasi / solusi acak</td><td data-c="3">Satu solusi yang sudah ada</td><td data-c="4">Solusi dari heuristik</td></tr>
+      <tr><th>Cara mencari</th><td data-c="1">Aturan greedy, satu jalur</td><td data-c="2">Eksplorasi global, iteratif</td><td data-c="3">Perubahan kecil di sekitar solusi</td><td data-c="4">Eksplorasi + perbaikan lokal</td></tr>
+      <tr><th>Kecepatan</th><td data-c="1" class="dots">●●●●</td><td data-c="2" class="dots">●○○○</td><td data-c="3" class="dots">●●●○</td><td data-c="4" class="dots">●●○○</td></tr>
+      <tr><th>Kualitas solusi</th><td data-c="1" class="dots">●●○○</td><td data-c="2" class="dots">●●●○</td><td data-c="3">Tergantung titik awal</td><td data-c="4" class="dots">●●●●</td></tr>
+      <tr><th>Hasil antar-run</th><td data-c="1">Selalu sama (deterministik)</td><td data-c="2">Bervariasi (stokastik)</td><td data-c="3">Sama jika titik awal sama</td><td data-c="4">Bervariasi</td></tr>
+      <tr><th>Kelemahan</th><td data-c="1">Tidak bisa merevisi keputusan</td><td data-c="2">Lambat, bisa konvergensi prematur</td><td data-c="3">Terjebak di local optimum</td><td data-c="4">Lebih kompleks, overhead tinggi</td></tr>
+      <tr><th>Contoh</th><td data-c="1">Min-Min, Max-Min</td><td data-c="2">GA, PSO, ACO</td><td data-c="3">Hill climbing</td><td data-c="4">Min-Min + GA + local search</td></tr>
+    </tbody>
+  </table>
+</section>
+<!-- 2 KOK KALAH -->
+<section class="slide" data-off data-k="race">
+  <div class="sec"><b>03</b> Permasalahan</div>
+  <h2>Mengapa GA <em>kalah</em> dari Min-Min?</h2>
+  <div class="grow" style="background:#fff;border:2px solid var(--ink);border-radius:16px;padding:10px 14px">
+    <svg id="raceSvg" viewBox="0 0 1120 330" width="100%" height="100%" preserveAspectRatio="xMidYMid meet"></svg>
+  </div>
+</section>
+
+<!-- 3 KC1 -->
+<section class="slide" data-off data-k="kc">
+  <span class="kc">KNOWLEDGE CHECK 1/4</span>
+  <div class="quiz" data-kc="1" style="display:flex;flex-direction:column;gap:16px">
+    <div class="q">Apa penyebab paling mungkin GA kalah dari Min-Min?</div>
+    <div class="opts">
+      <button class="opt" data-ok="0" data-fb="Tidak selalu. Dengan budget yang cukup, GA bisa lebih baik. Masalahnya ada pada solusi awal dan budget pencarian."><b>A</b>GA selalu lebih buruk daripada heuristik</button>
+      <button class="opt" data-ok="1" data-fb="Populasi awal acak dengan jumlah generasi terbatas membuat GA belum mencapai kualitas solusi greedy. Kekurangan inilah yang diatasi pendekatan hybrid."><b>B</b>Populasi awal acak dan jumlah generasi terbatas</button>
+      <button class="opt" data-ok="0" data-fb="Kedua algoritma memakai dataset yang sama, jadi bukan itu penyebabnya."><b>C</b>Dataset tidak cocok untuk GA</button>
+      <button class="opt" data-ok="0" data-fb="Jumlah VM berpengaruh sama terhadap kedua algoritma."><b>D</b>Jumlah VM terlalu sedikit</button>
+    </div>
+    <div class="fb">Pilih satu jawaban.</div>
+  </div>
+</section>
+
+<!-- 4 MIN-MIN -->
+<section class="slide" data-off data-k="minmin">
+  <div class="sec"><b>04</b> Komponen 1 · Heuristik</div>
+  <h2>Min-Min: satu <em>task</em> per langkah.</h2>
+  <div class="row" style="flex:1;align-items:flex-start;gap:28px">
+    <div style="display:flex;flex-direction:column;gap:12px">
+      <table class="etc" id="etc"></table>
+      <p class="small mono">Angka = waktu eksekusi (detik) task pada VM tersebut</p>
+    </div>
+    <div class="grow" style="display:flex;flex-direction:column;gap:14px">
+      <div class="gantt" id="g1"></div>
+      <div class="log" id="mmlog"></div>
+    </div>
+  </div>
+</section>
+
+<!-- 5 GA -->
+<section class="slide" data-off data-k="ga">
+  <div class="sec"><b>05</b> Komponen 2 · Metaheuristik</div>
+  <h2>GA dengan <em>seeding</em> dari Min-Min.</h2>
+  <div class="hdr"><span></span><span>T1</span><span>T2</span><span>T3</span><span>T4</span><span>T5</span><span>T6</span><span style="text-align:right">makespan</span></div>
+  <div class="pop" id="pop"></div>
+</section>
+
+<!-- 6 LS -->
+<section class="slide" data-off data-k="ls">
+  <div class="sec"><b>06</b> Komponen 3 · Local search</div>
+  <h2>Local search: kurangi beban VM <em>bottleneck</em>.</h2>
+  <div class="gantt" id="g2" style="margin-top:6px"></div>
+  <p class="small mono" id="lsnote" style="font-size:17px"></p>
+</section>
+
+<!-- 7 TAKSONOMI -->
+<section class="slide" data-off data-k="tax">
+  <div class="sec"><b>07</b> Taksonomi hybrid (Talbi, disederhanakan)</div>
+  <h2>Bagaimana algoritma <em>digabungkan</em>?</h2>
+  <div class="tax">
+    <div></div><div class="ax">RELAY · berurutan</div><div class="ax">TEAMWORK · paralel</div>
+    <div class="ax">HIGH-LEVEL<br>algoritma utuh</div>
+    <div class="qd" data-q="1"><span class="c">HRH</span><span class="n">High-level relay</span><span class="e">Algoritma dijalankan berurutan; output A menjadi input B. Contoh yang baru dibahas: Min-Min → initial population GA.</span></div>
+    <div class="qd" data-q="2"><span class="c">HTH</span><span class="n">High-level teamwork</span><span class="e">Beberapa algoritma berjalan paralel dan saling bertukar solusi terbaik. Contoh: island model GA + PSO.</span></div>
+    <div class="ax">LOW-LEVEL<br>komponen disisipkan</div>
+    <div class="qd" data-q="3"><span class="c">LRH</span><span class="n">Low-level relay</span><span class="e">Satu algoritma memanggil prosedur lain di setiap langkahnya. Contoh: setiap iterasi SA diikuti hill climbing.</span></div>
+    <div class="qd" data-q="4"><span class="c">LTH</span><span class="n">Low-level teamwork</span><span class="e">Operator algoritma lain menjadi bagian dari populasi. Contoh: memetic algorithm (GA + local search pada setiap offspring).</span></div>
+  </div>
+</section>
+
+<!-- 8 KC2 -->
+<section class="slide" data-off data-k="kc">
+  <span class="kc">KNOWLEDGE CHECK 2/4</span>
+  <div class="quiz" data-kc="2" style="display:flex;flex-direction:column;gap:16px">
+    <div class="q">Local search diterapkan pada <u>setiap offspring</u> GA sebelum selection. Termasuk kuadran mana?</div>
+    <div class="opts">
+      <button class="opt" data-ok="0" data-fb="HRH menjalankan dua algoritma utuh secara berurutan, seperti Min-Min → GA. Di sini local search menjadi operator di dalam GA."><b>A</b>HRH · high-level relay</button>
+      <button class="opt" data-ok="0" data-fb="HTH berarti dua algoritma utuh berjalan paralel dan saling bertukar solusi."><b>B</b>HTH · high-level teamwork</button>
+      <button class="opt" data-ok="0" data-fb="Hampir. Namun local search di sini bekerja pada seluruh populasi bersama operator GA lainnya, bukan dipanggil berurutan pada satu solusi."><b>C</b>LRH · low-level relay</button>
+      <button class="opt" data-ok="1" data-fb="Ini memetic algorithm: local search menjadi operator di dalam populasi GA."><b>D</b>LTH · low-level teamwork</button>
+    </div>
+    <div class="fb">Pilih satu jawaban.</div>
+  </div>
+</section>
+
+<!-- 9 POLA -->
+<section class="slide" data-off data-k="pola">
+  <div class="sec"><b>08</b> Pola hybrid</div>
+  <h2 style="font-size:44px">Lima <em>pola</em> hybrid yang umum.</h2>
+  <div class="ptabs" id="ptabs"></div>
+  <div class="pbody">
+    <div class="pcol">
+      <p class="pidea" id="pIdea"></p>
+      <div class="pflow" id="pFlow"></div>
+      <span class="plbl">Cara kerja</span>
+      <ol class="psteps" id="pSteps"></ol>
+    </div>
+    <div class="pcol">
+      <span class="plbl">Kelebihan</span><p class="pro" id="pPro"></p>
+      <span class="plbl">Kekurangan</span><p class="con" id="pCon"></p>
+      <span class="plbl">Contoh algoritma</span><p class="pex" id="pEx"></p>
+    </div>
+  </div>
+</section>
+
+
+<!-- HYPER-HEURISTIC -->
+<section class="slide" data-off data-k="hh">
+  <div class="sec"><b>09</b> Pola E lebih dekat</div>
+  <h2 style="font-size:44px">Hyper-heuristic dengan <em>Q-learning</em>.</h2>
+  <div class="hh">
+    <div class="loop" id="loop">
+      <svg viewBox="0 0 430 400" aria-hidden="true">
+        <defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#141414"/></marker></defs>
+        <g class="nd" id="nAgent"><rect x="115" y="20" width="200" height="74" rx="12"/><text x="215" y="52" text-anchor="middle">Agen (Q-learning)</text><text class="s" x="215" y="74" text-anchor="middle">menyimpan Q-table</text></g>
+        <g class="nd" id="nHeu"><rect x="270" y="160" width="150" height="80" rx="12"/><text x="345" y="192" text-anchor="middle">Heuristik</text><text class="s" x="345" y="214" text-anchor="middle">Min-Min / Max-Min</text><text class="s" x="345" y="230" text-anchor="middle">/ MCT</text></g>
+        <g class="nd" id="nEnv"><rect x="115" y="306" width="200" height="74" rx="12"/><text x="215" y="338" text-anchor="middle">Cloud (environment)</text><text class="s" x="215" y="360" text-anchor="middle">task dijadwalkan ke VM</text></g>
+        <path class="ar" d="M315 70 Q360 90 350 155" marker-end="url(#ah)"/><text class="s" x="360" y="105">action</text>
+        <path class="ar" d="M345 242 Q340 300 320 330" marker-end="url(#ah)"/><text class="s" x="350" y="290">jadwal</text>
+        <path class="ar" d="M115 343 Q30 300 35 200 Q40 110 110 70" marker-end="url(#ah)"/>
+        <text class="s" x="44" y="190">state baru</text><text class="s" x="44" y="208">+ reward</text>
+      </svg>
+    </div>
+    <div class="hpanel" id="hpanel"></div>
+  </div>
+</section>
+<!-- 10 LAB -->
+<section class="slide" data-off data-k="lab" style="gap:12px">
+  <div class="row" style="align-items:flex-end;justify-content:space-between">
+    <div style="display:flex;flex-direction:column;gap:10px">
+      <div class="sec"><b>10</b> Skala lebih besar: 50 task, 4 VM heterogen</div>
+      <h2 style="font-size:46px">Simulasi lima jenis <em>hybrid</em>.</h2>
+    </div>
+    <span class="hint" id="seedlbl">seed 1</span>
+  </div>
+  <div class="sim">
+    <div class="ctrl" id="ctrl"><button class="runall" id="runall">▶ Jalankan semua</button></div>
+    <div class="viz">
+      <div class="panel"><h3><span>Gantt per VM</span><span id="gtitle">pilih metode</span></h3><canvas id="gantt" height="150"></canvas></div>
+      <div class="panel"><h3><span>Konvergensi (GA, B, C, D)</span><span id="evals"></span></h3><canvas id="conv" height="200"></canvas></div>
+    </div>
+  </div>
+</section>
+
+<!-- 11 HASIL -->
+<section class="slide" data-off data-k="ba">
+  <div class="sec"><b>11</b> GA murni vs hybrid</div>
+  <h2 style="font-size:44px">Hasil jadwal dari <em>simulator</em>.</h2>
+  <div class="row" style="flex:1;gap:16px;min-height:0">
+    <div class="grow" style="display:flex;flex-direction:column;gap:10px">
+      <div class="panel" id="baP1"><h3><span>GA murni</span><span id="baM1"></span></h3><canvas id="baC1" height="150"></canvas></div>
+      <div class="panel" id="baP2"><h3><span>Hybrid B: GA + seed Min-Min/Max-Min</span><span id="baM2"></span></h3><canvas id="baC2" height="150"></canvas></div>
+    </div>
+    <div class="pcol" style="width:300px;flex:none;gap:8px" id="baSide"></div>
+  </div>
+</section>
+
+<!-- 12 KC3 -->
+<section class="slide" data-off data-k="kc">
+  <span class="kc">KNOWLEDGE CHECK 3/4</span>
+  <div class="quiz" data-kc="3" style="display:flex;flex-direction:column;gap:16px">
+    <div class="q">Di simulator, Memetic (D) mengalahkan GA murni. Apakah perbandingan tersebut sudah adil?</div>
+    <div class="opts">
+      <button class="opt" data-ok="0" data-fb="Jumlah generasi yang sama belum tentu adil. Perhatikan jumlah fitness evaluation D dibanding GA murni di simulator."><b>A</b>Sudah, jumlah generasinya sama-sama 30</button>
+      <button class="opt" data-ok="1" data-fb="Local search menambah fitness evaluation berkali-kali lipat. Samakan budget evaluasi, atau tambah jumlah generasi GA murni."><b>B</b>Belum, jumlah fitness evaluation-nya berbeda jauh</button>
+      <button class="opt" data-ok="0" data-fb="Random seed yang berbeda justru wajib. Yang penting, eksperimen dijalankan berkali-kali lalu dirata-rata."><b>C</b>Belum, karena random seed-nya berbeda</button>
+      <button class="opt" data-ok="0" data-fb="Semua metode memakai dataset yang sama."><b>D</b>Belum, karena dataset-nya berbeda</button>
+    </div>
+    <div class="fb">Pilih satu jawaban.</div>
+  </div>
+</section>
+
+<!-- 13 JUJUR AJA -->
+<section class="slide" data-off data-k="jujur">
+  <div class="sec"><b>12</b> Checklist eksperimen</div>
+  <h2>Hybrid <em>tidak selalu</em> lebih baik.</h2>
+  <div class="row" style="flex:1;gap:36px;align-items:flex-start">
+    <div style="display:flex;flex-direction:column;gap:20px;width:300px">
+      <div class="stat"><span class="big" id="evA">372</span><span class="lbl">fitness evaluation · B: GA + seed</span></div>
+      <div class="stat"><span class="big" style="color:var(--hot)" id="evB">12.929</span><span class="lbl">fitness evaluation · D: Memetic (GA + LS)</span></div>
+    </div>
+    <div class="checks grow">
+      <button class="ck"><span class="box">✓</span><span><div class="t">Ablation</div><div class="d">Bandingkan dengan kedua algoritma penyusunnya.</div></span></button>
+      <button class="ck"><span class="box">✓</span><span><div class="t">Budget setara</div><div class="d">Jumlah fitness evaluation sama.</div></span></button>
+      <button class="ck"><span class="box">✓</span><span><div class="t">≥ 10 run</div><div class="d">Random seed berbeda, laporkan mean ± std.</div></span></button>
+      <button class="ck"><span class="box">✓</span><span><div class="t">Dataset minggu 3</div><div class="d">Sama dengan yang dipakai algoritma sebelumnya.</div></span></button>
+      <button class="ck"><span class="box">✓</span><span><div class="t">Metrik lengkap</div><div class="d">Makespan, waiting time, degree of imbalance, utilization, cost.</div></span></button>
+      <button class="ck"><span class="box">✓</span><span><div class="t">Waktu scheduler</div><div class="d">Scheduling overhead ikut diperhitungkan di real world.</div></span></button>
+    </div>
+  </div>
+</section>
+
+
+<!-- W15 HERO -->
+<section class="slide" data-k="w15">
+  <div class="title-wrap" style="margin:auto 0;display:flex;flex-direction:column;gap:24px">
+    <div class="sec"><b>SOKA</b> Minggu 15 · Pengayaan</div>
+    <h1 style="font-size:84px">Heuristik, metaheuristik, ML: <em>siapa</em> yang dipakai?</h1>
+    <p class="small mono" style="font-size:18px">Popularitas di riset dan di industri, dengan data.</p>
+  </div>
+</section>
+<!-- TREN RISET -->
+<section class="slide" data-k="trend">
+  <div class="sec"><b>01</b> Popularitas di riset</div>
+  <h2 style="font-size:44px">Paper task scheduling cloud, <em>per kelompok</em>.</h2>
+  <div class="trend">
+    <div class="tchart" id="tchart">
+      <div class="tleg" id="tleg"></div>
+      <svg id="tsvg" viewBox="0 0 860 380" preserveAspectRatio="none" aria-label="Grafik jumlah paper per tahun per kata kunci"></svg>
+      <div class="ttip" id="ttip"></div>
+    </div>
+    <div class="pcol" style="gap:8px">
+      <span class="plbl">Pertumbuhan 2020 → 2025 dan total</span>
+      <table class="gtab" id="gtab"></table>
+      <p style="font-size:14.5px;line-height:1.4" id="tnote"></p>
+    </div>
+  </div>
+  <p class="srcs">Sumber: OpenAlex, judul + abstrak: "task scheduling" AND cloud AND (heuristic OR greedy) / (metaheuristic OR genetic OR swarm) / (learning OR neural OR reinforcement), diambil 18 Nov 2026. Tiap kelompok dihitung tanpa duplikat di dalamnya, tetapi satu paper bisa masuk lebih dari satu kelompok (mis. hybrid). 2026 belum lengkap.</p>
+</section>
+
+<!-- INDUSTRI -->
+<section class="slide" data-k="ind" style="gap:12px">
+  <div class="sec"><b>02</b> Di production / industri</div>
+  <h2 style="font-size:40px">Di industri, <em>heuristik</em> yang berjalan.</h2>
+  <div class="ind">
+    <div class="icard" data-i="1"><span class="tg" style="background:#dbe7fb">HEURISTIK · PRODUCTION</span><span class="big">82%</span><span class="t">pengguna container menjalankan Kubernetes di production (CNCF Annual Survey 2025, naik dari 66% di 2023).</span><span class="d">Scheduler bawaannya, kube-scheduler, bekerja dengan heuristik: filter node yang tidak layak, lalu beri skor tiap node dengan bobot per plugin dan pilih yang tertinggi.</span></div>
+    <div class="icard" data-i="2"><span class="tg" style="background:#fff6cc">ML · PRODUCTION</span><span class="big">46% → 23%</span><span class="t">slack resource di Google setelah memakai Autopilot (EuroSys 2020); job yang terdampak OOM berkurang 10×.</span><span class="d">ML menyetel batas CPU/RAM berdasarkan histori job, sedangkan penempatan tetap dilakukan scheduler Borg. Autopilot mencakup lebih dari 48% pemakaian resource Google.</span></div>
+    <div class="icard" data-i="3"><span class="tg" style="background:#fff6cc">ML · PRODUCTION</span><span class="big">Azure</span><span class="t">Resource Central (SOSP 2017): ML memprediksi perilaku VM, lalu prediksinya dipakai VM scheduler Azure.</span><span class="d">Dipakai untuk oversubscription server: utilisasi naik tanpa kehabisan resource fisik. ML sebagai prediktor, bukan penentu penempatan.</span></div>
+    <div class="icard" data-i="4"><span class="tg" style="background:#ffe3d1">DRL · RISET</span><span class="big">≥ 21%</span><span class="t">job completion time rata-rata lebih baik daripada heuristik yang di-tuning manual, hingga 2× saat beban tinggi (Decima, SIGCOMM 2019).</span><span class="d">Prototipe riset pada Spark. Menunjukkan potensi DRL, tetapi belum menjadi scheduler bawaan platform besar.</span></div>
+  </div>
+  <p class="srcs">Metaheuristik: tidak ditemukan laporan publik pemakaiannya sebagai scheduler production skala besar. Sumber: CNCF Annual Survey 2025; kubernetes.io Scheduling Framework; Rzadca dkk., EuroSys 2020; Cortez dkk., SOSP 2017; Mao dkk., SIGCOMM 2019.</p>
+</section>
+<!-- 14 KC4 -->
+<section class="slide" data-off data-k="kc">
+  <span class="kc">KNOWLEDGE CHECK 4/4</span>
+  <div class="quiz" data-kc="4" style="display:flex;flex-direction:column;gap:16px">
+    <div class="q">Makespan turun 1%, tetapi waktu scheduling 8× lebih lama. Apa kesimpulan yang tepat?</div>
+    <div class="opts">
+      <button class="opt" data-ok="0" data-fb="Makespan yang lebih kecil tidak otomatis lebih baik jika scheduler-nya sendiri menjadi bottleneck."><b>A</b>Hybrid lebih baik karena makespan lebih kecil</button>
+      <button class="opt" data-ok="0" data-fb="Terlalu cepat menyimpulkan. Hasil ini tetap informatif jika trade-off-nya dianalisis."><b>B</b>Hybrid gagal dan tidak perlu dilaporkan</button>
+      <button class="opt" data-ok="1" data-fb="Hitung trade-off, lakukan uji signifikansi pada 10+ run, lalu tentukan konteks yang sesuai: batch besar atau real-time."><b>C</b>Tergantung: analisis trade-off dan uji signifikansinya</button>
+      <button class="opt" data-ok="0" data-fb="Selisih kecil bisa saja hanya noise. Diperlukan beberapa run dan uji statistik."><b>D</b>Selisih 1% pasti signifikan</button>
+    </div>
+    <div class="fb">Pilih satu jawaban.</div>
+  </div>
+</section>
+
+<!-- 15 TUGAS -->
+<section class="slide" data-off data-k="tugas" style="gap:14px">
+  <div class="sec"><b>15</b> Tugas minggu 13–14</div>
+  <h2 style="font-size:46px">Pilih <em>dua</em> hybrid, presentasikan <em>satu</em>.</h2>
+  <div class="row" style="gap:16px;flex:1;min-height:0">
+    <div class="pcol grow" style="gap:6px">
+      <span class="plbl">Ketentuan</span>
+      <ol class="psteps">
+        <li><span>Pilih <b>2 algoritma hybrid</b> dari <b>pola B–E</b>, minimal kombinasi heuristik + metaheuristik. Pola A (heuristik + heuristik) tidak memenuhi syarat.</span></li>
+        <li><span>Sumber <b>wajib dari paper / jurnal ilmiah</b>. Cantumkan referensinya di slide.</span></li>
+        <li><span>Tidak boleh sama untuk ketiga kelas.</span></li>
+        <li><span>Implementasikan keduanya di simulator dan uji dengan dataset minggu 3.</span></li>
+        <li><span>Presentasikan cara kerja <b>1 hybrid yang lebih unggul</b>.</span></li>
+        <li><span><b>Bandingkan</b> hybrid tersebut dengan <b>2 metode yang dipilih sebelumnya</b>.</span></li>
+      </ol>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:12px;width:330px;flex:none">
+      <div class="wk now"><span class="n">MINGGU 13</span><span class="t">Demo 1</span><span class="d">Cara kerja hybrid terpilih, simulasi, dan perbandingan dengan 2 metode sebelumnya.</span></div>
+      <div class="wk"><span class="n">MINGGU 14</span><span class="t">Demo 2</span><span class="d">Presentasi algoritma hybrid di real world.</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- 16 SKOR -->
+<section class="slide" data-off data-k="skor">
+  <div class="sec"><b>✓</b> Ringkasan</div>
+  <div class="row" style="flex:1;align-items:center;gap:60px">
+    <div><div class="score" id="score">0/4</div><p class="small mono" style="margin-top:10px">knowledge check benar (percobaan pertama)</p></div>
+    <div class="recap grow">
+      <div><b>Heuristik</b> memberi solusi awal dengan cepat.</div>
+      <div><b>Metaheuristik</b> melakukan eksplorasi.</div>
+      <div><b>Local search</b> memperbaiki bottleneck.</div>
+      <div><b>Evaluasi yang adil:</b> budget evaluasi, ≥10 run, waktu scheduler.</div>
+    </div>
+  </div>
+</section>
+
+<div id="cap"><span class="who" id="capwho">01 / 16</span><span class="txt" id="captxt"></span></div>
+</div></div>
+
+<nav id="nav" aria-label="Navigasi">
+  <button id="prev">← Prev</button>
+  <span id="stitle"></span>
+  <div id="prog"><i></i></div>
+  <span>← → atau Spasi</span>
+  <button id="next">Next →</button>
+</nav>
+
+<script>
+(function(){
+const RM=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+const $=s=>document.querySelector(s);
+
+/* ================= SIMULATOR INTI (50 task) ================= */
+const N=50, VMC=['#2f6fdb','#8b5cf6','#0e9f9e','#64748b'], MIPS=[500,1000,1500,2500];
+function rng(s){return function(){s|=0;s=s+0x6D2B79F5|0;let t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+const drng=rng(2026);
+const LEN=Array.from({length:N},()=>Math.round(1000+drng()*19000));
+const ETC=LEN.map(l=>MIPS.map(m=>l/m*(0.4+drng()*1.2)));
+let evals=0;
+function loads(a){const ld=[0,0,0,0];for(let i=0;i<N;i++)ld[a[i]]+=ETC[i][a[i]];return ld}
+function makespan(a){evals++;return Math.max(...loads(a))}
+const ALL=[...Array(N).keys()];
+// heuristik batch: mode 'min' (Min-Min), 'max' (Max-Min), 'alt' (RASA: bergantian)
+function batch(tasks,ready,a,mode){
+  const left=new Set(tasks);let step=0;
+  while(left.size){const isMax=mode==='max'||(mode==='alt'&&step%2===1);let bt=-1,bv=-1,bc=isMax?-1:Infinity;
+    for(const t of left){let mv=0,mc=Infinity;for(let v=0;v<4;v++){const c=ready[v]+ETC[t][v];if(c<mc){mc=c;mv=v}}
+      if(isMax?mc>bc:mc<bc){bc=mc;bt=t;bv=mv}}
+    a[bt]=bv;ready[bv]=bc;left.delete(bt);step++}
+}
+function mct(tasks,ready,a){for(const t of tasks){let mv=0,mc=Infinity;for(let v=0;v<4;v++){const c=ready[v]+ETC[t][v];if(c<mc){mc=c;mv=v}}a[t]=mv;ready[mv]=mc}}
+function heur(mode){const a=Array(N).fill(0),r=[0,0,0,0];batch(ALL,r,a,mode);return a}
+function minmax(isMax){return heur(isMax?'max':'min')}
+function localSearch(a,iters){
+  a=a.slice();let best=makespan(a);
+  for(let k=0;k<iters;k++){const ld=loads(a);const busy=ld.indexOf(Math.max(...ld));let imp=false;
+    for(let i=0;i<N&&!imp;i++){if(a[i]!==busy)continue;
+      for(let v=0;v<4;v++){if(v===busy)continue;const o=a[i];a[i]=v;const m=makespan(a);if(m<best){best=m;imp=true;break}a[i]=o}}
+    if(!imp)break}
+  return a;
+}
+const POP=12,GEN=30;
+function ga(r,seed,ls){
+  let pop=Array.from({length:POP},()=>Array.from({length:N},()=>Math.floor(r()*4)));
+  if(seed){pop[0]=heur('min');pop[1]=heur('max')}
+  let fit=pop.map(makespan);const curve=[];
+  for(let g=0;g<GEN;g++){const kids=[];
+    while(kids.length<POP){
+      const pick=()=>{let b=Math.floor(r()*POP);for(let j=0;j<2;j++){const c=Math.floor(r()*POP);if(fit[c]<fit[b])b=c}return pop[b]};
+      const p1=pick(),p2=pick();let c=p1.map((x,i)=>r()<.5?x:p2[i]);
+      c=c.map(x=>r()<1/N?Math.floor(r()*4):x);if(ls)c=localSearch(c,2);kids.push(c)}
+    const all=pop.concat(kids),af=fit.concat(kids.map(makespan));
+    const idx=[...all.keys()].sort((x,y)=>af[x]-af[y]).slice(0,POP);
+    pop=idx.map(i=>all[i]);fit=idx.map(i=>af[i]);curve.push(fit[0])}
+  return {a:pop[0],curve};
+}
+// C · GA-PSO: separuh populasi PSO, separuh GA, berbagi gbest
+function gapso(r){
+  const H=POP/2,dec=x=>x.map(v=>Math.min(3,Math.max(0,Math.floor(v))));
+  let P=Array.from({length:H},()=>Array.from({length:N},()=>r()*4)),V=P.map(p=>p.map(()=>0));
+  let pb=P.map(p=>p.slice()),pbf=P.map(p=>makespan(dec(p)));
+  let G=Array.from({length:H},()=>Array.from({length:N},()=>Math.floor(r()*4))),gf=G.map(makespan);
+  let best=null,bf=Infinity;const upd=(a,f)=>{if(f<bf){bf=f;best=a.slice()}};
+  pb.forEach((p,i)=>upd(dec(p),pbf[i]));G.forEach((g,i)=>upd(g,gf[i]));
+  const curve=[];
+  for(let g=0;g<GEN;g++){
+    for(let i=0;i<H;i++){for(let d=0;d<N;d++){V[i][d]=0.6*V[i][d]+1.5*r()*(pb[i][d]-P[i][d])+1.5*r()*(best[d]+0.5-P[i][d]);V[i][d]=Math.max(-2,Math.min(2,V[i][d]));P[i][d]=Math.max(0,Math.min(3.999,P[i][d]+V[i][d]))}
+      const f=makespan(dec(P[i]));if(f<pbf[i]){pbf[i]=f;pb[i]=P[i].slice()}upd(dec(P[i]),f)}
+    const kids=[];while(kids.length<H){const pick=()=>{const b=Math.floor(r()*H),c=Math.floor(r()*H);return gf[c]<gf[b]?G[c]:G[b]};
+      const p1=pick(),p2=r()<.3?best:pick();let c=p1.map((x,i)=>r()<.5?x:p2[i]);c=c.map(x=>r()<1/N?Math.floor(r()*4):x);kids.push(c)}
+    const kf=kids.map(makespan),all=G.concat(kids),af=gf.concat(kf),idx=[...all.keys()].sort((x,y)=>af[x]-af[y]).slice(0,H);
+    G=idx.map(i=>all[i]);gf=idx.map(i=>af[i]);upd(G[0],gf[0]);
+    const w=pbf.indexOf(Math.max(...pbf));P[w]=G[0].map(v=>v+0.5);pb[w]=P[w].slice();pbf[w]=gf[0];
+    curve.push(bf)}
+  return {a:best,curve};
+}
+// E · Q-learning hyper-heuristic: batch 5 task; state = tingkat ketidakseimbangan beban; action = Min-Min / Max-Min / MCT
+function qhh(r){
+  const B=5,acts=['min','max','mct'],Q=[[0,0,0],[0,0,0],[0,0,0]],EP=40;
+  const st=ready=>{const mx=Math.max(...ready),mn=Math.min(...ready),av=ready.reduce((x,y)=>x+y)/4;if(av===0)return 0;const d=(mx-mn)/av;return d<0.2?0:d<0.6?1:2};
+  const episode=(eps,learn)=>{const a=Array(N).fill(0),ready=[0,0,0,0];let s=0;
+    for(let k=0;k<N;k+=B){const tasks=ALL.slice(k,k+B);const act=r()<eps?Math.floor(r()*3):Q[s].indexOf(Math.max(...Q[s]));
+      const before=Math.max(...ready),work=tasks.reduce((x,t)=>x+Math.min(...ETC[t]),0)/4;
+      if(acts[act]==='mct')mct(tasks,ready,a);else batch(tasks,ready,a,acts[act]);
+      const rew=-(Math.max(...ready)-before)/work,s2=st(ready);
+      if(learn)Q[s][act]+=0.5*(rew+0.9*Math.max(...Q[s2])-Q[s][act]);s=s2}
+    return a};
+  let best=Infinity,ba=null;
+  for(let e=0;e<EP;e++){const a=episode(Math.max(0.05,0.5*(1-e/EP)),true),m=makespan(a);if(m<best){best=m;ba=a}}
+  const fa=episode(0,false),fm=makespan(fa);if(fm<best){ba=fa}
+  return {a:ba};
+}
+const M=[
+  {id:'rand',n:'Random',c:'#b5b5ad',g:'Baseline',run:r=>({a:Array.from({length:N},()=>Math.floor(r()*4))})},
+  {id:'minmin',n:'Min-Min',c:'#2f6fdb',g:'Baseline',run:()=>({a:heur('min')})},
+  {id:'maxmin',n:'Max-Min',c:'#8fb0ee',g:'Baseline',run:()=>({a:heur('max')})},
+  {id:'ga',n:'GA murni',c:'#141414',g:'Baseline',run:r=>ga(r,false,false)},
+  {id:'rasa',n:'A · RASA',c:'#0e9f9e',g:'Hybrid',run:()=>({a:heur('alt')})},
+  {id:'gas',n:'B · GA + seed',c:'#8b5cf6',g:'Hybrid',run:r=>ga(r,true,false)},
+  {id:'gapso',n:'C · GA-PSO',c:'#e5484d',g:'Hybrid',run:r=>gapso(r)},
+  {id:'mem',n:'D · Memetic',c:'#ff7a00',g:'Hybrid',run:r=>ga(r,false,true)},
+  {id:'qhh',n:'E · Q-learning HH',c:'#b8860b',g:'Hybrid',run:r=>qhh(r)}
+];
+function runM(m,seed){evals=0;const r=rng(seed*97+m.id.length*13);const t0=performance.now();const o=m.run(r);
+  return {a:o.a,curve:o.curve,mk:Math.max(...loads(o.a)),ev:evals,ms:performance.now()-t0}}
+const base={};M.forEach(m=>base[m.id]=runM(m,1));
+const fmt=n=>n.toLocaleString('id-ID');
+
+/* ================= CONTOH KECIL (6 task, 3 VM) ================= */
+const E=[[3,10,2],[5,5,6],[2,3,10],[9,10,2],[3,9,7],[11,10,11]];
+const SEED=[2,1,0,2,0,1];                 // hasil Min-Min
+function steps(){const a=Array(6).fill(-1),ready=[0,0,0],left=new Set([0,1,2,3,4,5]),st=[];
+  while(left.size){let best=null;for(const t of [...left].sort()){const c=[0,1,2].map(v=>ready[v]+E[t][v]);const v=c.indexOf(Math.min(...c));if(!best||c[v]<best.c)best={t,v,c:c[v],s:ready[v]}}
+    a[best.t]=best.v;ready[best.v]=best.c;left.delete(best.t);st.push(best)}return st}
+const MM=steps();
+const smk=a=>{const ld=[0,0,0];a.forEach((v,i)=>ld[v]+=E[i][v]);return Math.max(...ld)};
+
+/* ================= CAPTION ================= */
+// *kata* = kata kunci (kuning)
+const CAP={
+ hero:["Hari ini kita pelajari satu hybrid scheduler, komponen demi komponen.","Komponen pertama: *heuristik*. Cepat dan memberi solusi awal yang cukup baik.","Komponen kedua: *metaheuristik*. Melakukan eksplorasi ke area yang tidak tersentuh algoritma greedy.","Komponen ketiga: *local* *search*. Memperbaiki solusi yang sudah mendekati optimal."],
+ race:["Data dari simulator: 50 task dan 4 VM.","Min-Min langsung menghasilkan makespan *"+base.minmin.mk.toFixed(1)+"* *detik* dalam hitungan milidetik.","GA murni dimulai dari populasi acak, turun perlahan, lalu berhenti di "+base.ga.mk.toFixed(1)+" detik. Hasilnya *kalah* dari Min-Min."],
+ minmin:["Contoh kecil: 6 task dan 3 VM. Min-Min memilih task dengan *completion* *time* paling kecil.","T1 di VM3 selesai pada t = 2, paling cepat di antara semua task. T1 *dipilih*.","Berikutnya T3 ke VM1. Task kecil didahulukan.","T4 ke VM3, setelah T1.","T2 ke VM2.","T5 ke VM1.","Terakhir, task terbesar T6. Semua VM sudah terisi, sehingga T6 masuk ke VM2 setelah T2.","VM2 menjadi *bottleneck* dengan makespan 15. Algoritma greedy tidak bisa merevisi keputusan sebelumnya."],
+ ga:["Initial population GA: tiga kromosom acak, semuanya dengan makespan yang buruk.","Hasil Min-Min dimasukkan ke populasi sebagai *seed*. Satu individu sudah dimulai dari solusi yang baik.","Tournament selection memilih dua individu terbaik sebagai *parent*.","Crossover menggabungkan gen kedua parent. Gen bergaris kuning berasal dari parent acak.","Dengan *elitism*, solusi terbaik tetap 15. GA membutuhkan banyak generasi untuk menemukan perbaikan kecil."],
+ ls:["Ambil solusi terbaik. VM2 adalah *bottleneck* yang menentukan makespan 15.","Coba pindahkan satu task dari VM dengan beban tertinggi. Kandidatnya: *T2*.","T2 dipindah ke VM1 dan makespan turun menjadi *10*. Nilai ini optimal, sudah diverifikasi terhadap seluruh 729 kemungkinan."],
+ tax:["Ketiga komponen tadi bisa digabungkan dengan beberapa cara. Ini taksonominya.","*High-level* *relay*: Min-Min selesai dulu, hasilnya diteruskan ke GA.","*High-level* *teamwork*: beberapa algoritma berjalan paralel dan bertukar solusi.","*Low-level* *relay*: prosedur lain dipanggil di setiap langkah.","*Low-level* *teamwork*: local search menjadi operator di dalam GA. Inilah memetic algorithm."],
+ pola:["*Pola* *A*: menggabungkan beberapa heuristik. Paling ringan, tanpa populasi.","*Pola* *B*: seeding. Hasil heuristik menjadi bagian dari initial population.","*Pola* *C*: dua metaheuristik bekerja bersama. Contoh *GA-PSO*: PSO cepat menuju solusi terbaik, GA menjaga keragaman.","*Pola* *D*: memetic. Setiap offspring diperbaiki dengan local search.","*Pola* *E*: hyper-heuristic. Agen belajar memilih heuristik yang tepat untuk setiap kondisi. Detailnya di slide berikutnya."],
+ lab:["Bandingkan *baseline* dengan kelima jenis *hybrid* A–E. Perhatikan juga jumlah fitness evaluation di kanan atas."],
+ ba:["Dua jadwal untuk 50 task yang sama. Atas GA murni, bawah *hybrid*. Baris adalah VM, blok adalah task.","Lihat garis putus-putus: makespan hybrid *lebih* *pendek*.","Kenapa bisa lebih pendek? Beban GA murni sudah merata, tetapi task sering ditempatkan di VM yang lambat. Hybrid menempatkan task di VM yang lebih *cocok*."],
+ jujur:[""],
+ tugas:["Pilih *dua* hybrid dari paper, implementasikan keduanya, lalu presentasikan *satu* yang lebih unggul beserta perbandingannya."],
+ skor:["Kesimpulannya: solusi awal yang cepat, eksplorasi, perbaikan lokal, lalu evaluasi yang *adil*."],
+ terms:["Sebelum masuk ke hybrid, kita samakan dulu tiga istilah dasarnya.","*Heuristik*: aturan praktis yang langsung menyusun satu solusi. Cepat, tetapi tidak bisa merevisi keputusan.","*Metaheuristik*: mencari di antara banyak kandidat solusi secara iteratif. Lebih lambat, tetapi jangkauannya luas.","*Local* *search*: memperbaiki satu solusi dengan perubahan kecil, sampai tidak ada lagi perbaikan.","*Hybrid* menggabungkan pendekatan-pendekatan tersebut agar saling menutupi kelemahan."],
+ cmp:["Ini perbandingan keempatnya secara ringkas.","*Heuristik*: paling cepat dan hasilnya selalu sama, tetapi kualitasnya terbatas.","*Metaheuristik*: kualitas bisa lebih baik, tetapi lambat dan hasilnya bervariasi antar-run.","*Local* *search*: cepat, tetapi kualitasnya bergantung pada titik awal dan bisa terjebak di local optimum.","*Hybrid*: kualitas umumnya terbaik, dengan konsekuensi overhead yang lebih tinggi."],
+ hh:["Pola E memakai konsep yang belum dibahas, jadi kita lihat dasarnya saja. Mulai dari *hyper-heuristic*.","Pemilihnya bisa agen *reinforcement* *learning*: amati kondisi, pilih heuristik, lihat hasilnya.","Hasil belajarnya disimpan di *Q-table*: pilihan terbaik untuk setiap kondisi."],
+ trend:["Jumlah paper per tahun dari OpenAlex, per kelompok pendekatan. Mulai dari *heuristik* dan *metaheuristik*.","Sekarang tambahkan *machine* *learning*. Kurvanya jauh lebih curam dan melewati metaheuristik sejak 2024.","Per tahun, ML sudah *terbanyak*. Tetapi secara kumulatif, metaheuristik masih memimpin."],
+ ind:["Di industri ceritanya berbeda. Kubernetes dipakai *82%* pengguna container, dan scheduler-nya berbasis heuristik.","Google memakai ML untuk *menyetel* batas resource, bukan untuk menempatkan task.","Azure juga memakai ML sebagai *prediktor* untuk VM scheduler-nya.","DRL seperti Decima unggul di riset, tetapi belum menjadi scheduler *bawaan* platform besar."],
+ w15:["Minggu ini kita lihat *popularitas* ketiga pendekatan: di riset, lalu di industri."],
+ kc:["Jawab terlebih dahulu sebelum lanjut."]
+};
+let capTimer=null;
+function caption(text){
+  clearInterval(capTimer);
+  const el=$('#captxt');
+  el.innerHTML=text.split(' ').map(w=>{const k=/^\*.*\*[.,:…]?$/.test(w);const clean=w.replace(/\*/g,'');return '<span class="w'+(k?' k':'')+'">'+clean+'</span>'}).join(' ');
+  const ws=[...el.querySelectorAll('.w')];
+  if(RM){ws.forEach(w=>w.classList.add('on'));return}
+  let i=0;capTimer=setInterval(()=>{if(i>=ws.length){clearInterval(capTimer);return}ws[i++].classList.add('on')},110);
+}
+
+/* ================= SCENE: HERO ================= */
+const slabTops={c:[150,170,190],e:[20,170,320]};
+function hero(b){
+  const ex=b>=1;
+  document.querySelectorAll('#iso .slabw').forEach(s=>{const i=+s.dataset.i;s.style.top=(ex?slabTops.e[i]:slabTops.c[i])+'px'});
+  document.querySelectorAll('#iso .lab').forEach(l=>{const i=+l.dataset.i;l.style.top=(ex?slabTops.e[i]:slabTops.c[i])+70+'px';
+    const show=(i===2&&b>=1)||(i===1&&b>=2)||(i===0&&b>=3);l.classList.toggle('show',show)});
+}
+
+/* ================= SCENE: RACE ================= */
+function race(b){
+  const svg=$('#raceSvg');const W=1120,H=330,L=70,R=180,T=20,B=40;
+  const g=base.ga.curve, mm=base.minmin.mk, hi=Math.max(...g)*1.05, lo=Math.min(mm,...g)*0.85;
+  const X=i=>L+i/(g.length-1)*(W-L-R), Y=v=>T+(hi-v)/(hi-lo)*(H-T-B);
+  let s='';
+  for(let k=0;k<=4;k++){const v=lo+(hi-lo)*k/4;s+=`<line x1="${L}" x2="${W-R}" y1="${Y(v)}" y2="${Y(v)}" stroke="#e4e4de"/><text x="${L-10}" y="${Y(v)+4}" text-anchor="end" font-size="13" fill="#6f6f68">${v.toFixed(0)} s</text>`}
+  s+=`<text x="${L}" y="${H-10}" font-size="13" fill="#6f6f68">generasi 1</text><text x="${W-R}" y="${H-10}" font-size="13" fill="#6f6f68" text-anchor="end">generasi 30</text>`;
+  if(b>=1){s+=`<line x1="${L}" x2="${W-R}" y1="${Y(mm)}" y2="${Y(mm)}" stroke="#2f6fdb" stroke-width="4" stroke-dasharray="10 7"/><text x="${W-R+12}" y="${Y(mm)+5}" font-size="16" font-weight="700" fill="#2f6fdb">Min-Min ${mm.toFixed(1)}</text>`}
+  if(b>=2){const d=g.map((v,i)=>(i?'L':'M')+X(i)+' '+Y(v)).join(' ');
+    s+=`<path id="gaPath" d="${d}" fill="none" stroke="#141414" stroke-width="5" stroke-linejoin="round"/><circle cx="${X(g.length-1)}" cy="${Y(g[g.length-1])}" r="8" fill="#ff7a00" stroke="#141414" stroke-width="3"/><text x="${W-R+12}" y="${Y(g[g.length-1])+5}" font-size="16" font-weight="700">GA ${g[g.length-1].toFixed(1)}</text>`}
+  svg.innerHTML=s;
+  const p=$('#gaPath');if(p&&!RM){const len=p.getTotalLength();p.style.strokeDasharray=len;p.style.strokeDashoffset=len;p.getBoundingClientRect();p.classList.add('draw');p.style.strokeDashoffset=0}
+}
+
+/* ================= SCENE: MIN-MIN ================= */
+function ganttHTML(el,blocks,mk,opt){
+  const SC=(el.clientWidth-90)/16;
+  let h='';for(let v=0;v<3;v++){h+=`<div class="grow-row ${opt.hot===v?'hot':''} ${opt.cool?'cool':''}"><span class="nm">VM${v+1}</span></div>`}
+  el.innerHTML=h+`<div class="axis">${[0,4,8,12,16].map(t=>`<i style="left:${t*SC}px">${t}</i>`).join('')}</div>`;
+  const rows=el.querySelectorAll('.grow-row');
+  blocks.forEach(bk=>{const d=document.createElement('div');d.className='blk'+(bk.now?' now':'');d.dataset.t=bk.t;d.style.left=bk.s*SC+'px';d.style.width=(E[bk.t][bk.v]*SC-3)+'px';d.style.background=VMC[bk.v];d.textContent='T'+(bk.t+1);rows[bk.v].appendChild(d)});
+  if(mk!=null){const m=document.createElement('div');m.className='mkline';m.style.left=(70+mk*SC)+'px';m.innerHTML='<span>'+mk+' s</span>';el.appendChild(m)}
+}
+function minmin(b){
+  const done=MM.slice(0,Math.min(b,6));
+  let h='<tr><th></th><th>VM1</th><th>VM2</th><th>VM3</th></tr>';
+  E.forEach((r,t)=>{const di=done.findIndex(d=>d.t===t);const isNow=b>=1&&b<=6&&di===b-1;
+    h+=`<tr class="${di>=0&&!isNow?'done':''} ${isNow?'focus':''}"><td class="tn">T${t+1}</td>${r.map((x,v)=>`<td class="${isNow&&MM[di].v===v?'pick':''}">${x}</td>`).join('')}</tr>`});
+  $('#etc').innerHTML=h;
+  ganttHTML($('#g1'),done.map((d,i)=>({...d,now:i===b-1&&b<=6})),b>=7?15:null,{hot:b>=7?1:-1});
+  $('#mmlog').innerHTML=done.map((d,i)=>`<div class="${i===done.length-1?'last':''}">${i+1}. T${d.t+1} → VM${d.v+1} · selesai pada t = ${d.c}</div>`).join('');
+}
+
+/* ================= SCENE: GA ================= */
+const R=[[0,0,1,1,2,2],[1,2,0,0,1,2],[2,1,1,0,0,0]];
+const CHILD=SEED.slice();CHILD[5]=R[0][5];
+function chrHTML(name,sub,a,o={}){
+  return `<div class="chr ${o.cls||''}"><div class="who">${name}<small>${sub}</small>${o.tag?'<span class="tag">'+o.tag+'</span>':''}</div>${a.map((v,i)=>`<div class="g ${o.mut&&o.mut.includes(i)?'mut':''}" style="background:${VMC[v]}">${v+1}</div>`).join('')}<div class="ms">${smk(a)} s</div></div>`;
+}
+function gaScene(b){
+  let h='';
+  h+=chrHTML('Individu 1','acak',R[0],{cls:b>=2&&b<4?'sel':''});
+  h+=chrHTML('Individu 2','acak',R[1],{});
+  h+=chrHTML('Individu 3','acak',R[2]);
+  h+=chrHTML('Individu 4','hasil Min-Min',SEED,{cls:(b<1?'hide':'')+(b>=2&&b<4?' sel':''),tag:'seed'});
+  h+=chrHTML('Offspring','hasil crossover',CHILD,{cls:b<3?'hide':'sel',mut:[5]});
+  $('#pop').innerHTML=h;
+  if(b>=4){$('#pop').insertAdjacentHTML('beforeend',`<p class="small mono" style="padding-left:12px;font-size:17px">Fitness terbaik di populasi: <b style="color:var(--ink)">${Math.min(...[...R,SEED,CHILD].map(smk))} s</b> · VM2 masih menjadi bottleneck</p>`)}
+}
+
+/* ================= SCENE: LS ================= */
+function lsScene(b){
+  // urutan per VM dari Min-Min: VM1: T3,T5 · VM2: T2,T6 · VM3: T1,T4
+  let blocks=MM.map(d=>({t:d.t,v:d.v,s:d.s}));
+  if(b>=2){blocks=[{t:2,v:0,s:0},{t:4,v:0,s:2},{t:1,v:0,s:5},{t:5,v:1,s:0},{t:0,v:2,s:0},{t:3,v:2,s:2}]}
+  blocks.forEach(x=>x.now=(b===1&&x.t===1));
+  const el=$('#g2');
+  if(b===2&&!RM&&el.querySelector('[data-t="1"]')){ // animasi geser dari keadaan sebelumnya
+    const SC=(el.clientWidth-90)/16;const rows=el.querySelectorAll('.grow-row');
+    const t2=el.querySelector('[data-t="1"]');const t6=el.querySelector('[data-t="5"]');
+    t2.classList.remove('now');t2.style.top=(8-68)+'px';t2.style.left=5*SC+'px';t2.style.background=VMC[0];
+    t6.style.left='0px';
+    el.querySelector('.mkline').style.left=(70+10*SC)+'px';el.querySelector('.mkline span').textContent='10 s';
+    rows[1].classList.remove('hot');
+    setTimeout(()=>{if(cur===idx('ls')&&beat===2){ganttHTML(el,blocks,10,{cool:true});lsNote(b)}},900);
+    return;
+  }
+  ganttHTML(el,blocks,b>=2?10:15,{hot:b<2?1:-1,cool:b>=2});lsNote(b);
+}
+function lsNote(b){
+  $('#lsnote').innerHTML=['Beban: VM1 = 5 · <b style="color:var(--hot)">VM2 = 15</b> · VM3 = 4','Kandidat: T2 membutuhkan 5 s di VM2 dan 5 s di VM1 → beban VM1 menjadi 10, VM2 menjadi 10','Beban: VM1 = 10 · VM2 = 10 · VM3 = 4 · <b style="color:var(--safe)">makespan 15 → 10 (optimal)</b>'][b];
+}
+
+
+
+/* ================= SCENE: ISTILAH & PERBANDINGAN ================= */
+function terms(b){document.querySelectorAll('.term').forEach(t=>{const i=+t.dataset.t;t.classList.toggle('off',b>0&&i>b);t.classList.toggle('now',i===b)});$('#hybdef').classList.toggle('off',b<4)}
+function cmp(b){const t=$('#cmp');t.classList.toggle('focus',b>0);t.querySelectorAll('[data-c]').forEach(c=>c.classList.toggle('hl',+c.dataset.c===b))}
+
+/* ================= SCENE: HYPER-HEURISTIC ================= */
+const QS=['Beban rendah','Beban sedang','Beban tinggi'],QA=['Min-Min','Max-Min','MCT'];
+const Q0=[[3.1,1.2,2.4],[2.0,2.2,2.9],[0.8,1.2,1.5]];
+function qtable(Q,upd){
+  let h='<table class="qt"><tr><th></th>'+QA.map(a=>'<th>'+a+'</th>').join('')+'</tr>';
+  Q.forEach((r,i)=>{const mx=Math.max(...r);h+='<tr><th class="r">'+QS[i]+'</th>'+r.map((v,j)=>`<td class="${v===mx?'best':''} ${upd&&upd[0]===i&&upd[1]===j?'upd':''}">${v.toFixed(2).replace('.',',')}</td>`).join('')+'</tr>'});
+  return h+'</table>';
+}
+function hh(b){
+  const on={0:['nHeu'],1:['nAgent','nHeu','nEnv'],2:['nAgent']}[b]||[];
+  ['nAgent','nHeu','nEnv'].forEach(id=>document.getElementById(id).classList.toggle('on',on.includes(id)));
+  $('#loop').classList.toggle('dim',b===0);
+  const P=[
+`<h3>Apa itu hyper-heuristic?</h3>
+<p>Metaheuristik biasa mencari <b>jadwal</b> secara langsung. Hyper-heuristic bekerja satu tingkat di atasnya: ia memilih <b>heuristik mana</b> yang dipakai untuk menjadwalkan task pada kondisi tertentu.</p>
+<div class="chipset"><span>Min-Min</span><span>Max-Min</span><span>MCT</span><span>Sufferage</span></div>
+<p>Alasannya: tidak ada satu heuristik yang selalu terbaik. Min-Min unggul pada kondisi tertentu, Max-Min pada kondisi lain.</p>`,
+`<h3>Belajar dari pengalaman</h3>
+<p>Pemilihnya bisa berupa agen <b>reinforcement learning</b>, misalnya Q-learning. Agen belajar dari coba-coba:</p>
+<ul>
+<li><b>State</b>: kondisi sistem, misalnya beban VM rendah / sedang / tinggi.</li>
+<li><b>Action</b>: heuristik yang dipilih untuk menjadwalkan task berikutnya.</li>
+<li><b>Reward</b>: seberapa baik hasilnya, misalnya makespan bertambah sedikit atau banyak.</li>
+</ul>
+<p>Siklus ini diulang berkali-kali sampai agen tahu pilihan terbaik untuk setiap kondisi.</p>`,
+`<h3>Hasil belajarnya: Q-table</h3>
+<p>Agen menyimpan nilai untuk setiap pasangan kondisi dan heuristik. Makin besar nilainya, makin bagus pilihan itu.</p>
+${qtable(Q0)}
+<p>Saat menjadwalkan, agen memilih nilai terbesar di baris kondisinya (kotak bergaris tebal). Sesekali agen tetap mencoba pilihan lain secara acak supaya tidak berhenti belajar.</p>`];
+  $('#hpanel').innerHTML=P[b];
+}
+
+/* ================= SCENE: TREN RISET ================= */
+const TY=[2015,2016,2017,2018,2019,2020,2021,2022,2023,2024,2025,2026];
+const TS=[
+ {k:'heur',n:'Heuristik',q:'heuristic OR greedy',c:'#2f6fdb',g:0,v:[36,47,63,65,79,78,109,107,120,104,169,157]},
+ {k:'ml',n:'Machine learning',q:'learning OR neural OR reinforcement',c:'#e8590c',g:1,v:[9,7,22,24,41,70,76,112,161,221,387,406]},
+ {k:'meta',n:'Metaheuristik',q:'metaheuristic OR genetic OR swarm',c:'#0e9f9e',g:0,v:[58,67,95,96,121,116,166,165,220,216,285,270]}
+];
+const TTOT={heur:1192,ml:1568,meta:1987};
+if($('#tleg'))$('#tleg').innerHTML=TS.map(t=>`<span data-k="${t.k}"><i style="background:${t.c}"></i>${t.n}</span>`).join('');
+if($('#tleg'))$('#gtab').innerHTML='<tr><th>Kelompok</th><th>2020</th><th>2025</th><th>×</th><th>Total</th></tr>'+TS.map(t=>`<tr data-k="${t.k}"><td>${t.n}</td><td>${t.v[5]}</td><td>${t.v[10]}</td><td>${(t.v[10]/t.v[5]).toFixed(1).replace('.',',')}×</td><td>${TTOT[t.k].toLocaleString('id-ID')}</td></tr>`).join('');
+function trend(b){
+  const W=860,H=380,L=44,R=170,T=40,B=28,mx=420;
+  const X=i=>L+i/(TY.length-1)*(W-L-R),Y=v=>T+(1-v/mx)*(H-T-B);
+  const show=t=>t.g===0||b>=1;
+  let s='';
+  for(let v=0;v<=mx;v+=100){s+=`<line x1="${L}" x2="${W-R}" y1="${Y(v)}" y2="${Y(v)}" stroke="#ececE6"/><text x="${L-8}" y="${Y(v)+4}" text-anchor="end">${v}</text>`}
+  TY.forEach((y,i)=>{s+=`<text x="${X(i)}" y="${H-8}" text-anchor="middle">${y===2026?'2026*':String(y).slice(2)==='15'?'2015':"'"+String(y).slice(2)}</text>`});
+  const labs=[];
+  TS.forEach(t=>{if(!show(t))return;const op=b===2&&t.k!=='ml'?0.35:1;
+    const p=t.v.slice(0,11).map((v,i)=>(i?'L':'M')+X(i)+' '+Y(v)).join(' ');
+    s+=`<g opacity="${op}"><path d="${p}" fill="none" stroke="${t.c}" stroke-width="2.5" stroke-linejoin="round"/>`;
+    s+=`<path d="M${X(10)} ${Y(t.v[10])} L${X(11)} ${Y(t.v[11])}" fill="none" stroke="${t.c}" stroke-width="2.5" stroke-dasharray="5 4"/>`;
+    s+=`<circle cx="${X(10)}" cy="${Y(t.v[10])}" r="4.5" fill="${t.c}" stroke="#fff" stroke-width="2"/><circle cx="${X(11)}" cy="${Y(t.v[11])}" r="4.5" fill="#fff" stroke="${t.c}" stroke-width="2.5"/></g>`;
+    labs.push({t,y:Y(t.v[11]),op})});
+  labs.sort((a,c)=>a.y-c.y);for(let i=1;i<labs.length;i++)if(labs[i].y-labs[i-1].y<15)labs[i].y=labs[i-1].y+15;
+  labs.forEach(l=>{s+=`<text class="lbl" x="${X(11)+10}" y="${l.y+4}" opacity="${l.op}">${l.t.n} · ${l.t.v[11]}</text>`});
+  s+=`<line id="tx" x1="0" x2="0" y1="${T}" y2="${H-B}" stroke="#141414" stroke-width="1" opacity="0"/><rect id="thit" x="${L}" y="${T}" width="${W-L-R}" height="${H-T-B}" fill="transparent"/>`;
+  $('#tsvg').innerHTML=s;
+  document.querySelectorAll('#tleg span').forEach(e=>{const t=TS.find(q=>q.k===e.dataset.k);e.style.opacity=show(t)?1:.25});
+  document.querySelectorAll('#gtab tr[data-k]').forEach(r=>{const t=TS.find(q=>q.k===r.dataset.k);r.style.opacity=show(t)?1:.25;r.classList.toggle('hl',b>=1&&t.k==='ml')});
+  $('#tnote').innerHTML=['Metaheuristik selalu di atas heuristik, dan keduanya tumbuh stabil: sekitar 2,2–2,5× dalam lima tahun.','Machine learning tumbuh <b>5,5×</b> dalam periode yang sama, dan sejak <b>2024</b> melewati metaheuristik.','Per November 2026: ML 406 paper, metaheuristik 270, heuristik 157. Secara kumulatif sejak awal, <b>metaheuristik masih terbanyak</b> (1.987 paper).'][b];
+  // hover
+  const svg=$('#tsvg'),tip=$('#ttip'),line=$('#tx'),box=$('#tchart');
+  $('#thit').onmousemove=e=>{const r=svg.getBoundingClientRect();const sx=(e.clientX-r.left)/r.width*W;let i=Math.round((sx-L)/(W-L-R)*(TY.length-1));i=Math.max(0,Math.min(TY.length-1,i));
+    line.setAttribute('x1',X(i));line.setAttribute('x2',X(i));line.setAttribute('opacity',.4);
+    tip.innerHTML='<b>'+TY[i]+(TY[i]===2026?' (s.d. Nov)':'')+'</b><br>'+TS.filter(show).map(t=>`<i style="background:${t.c}"></i>${t.n}: ${t.v[i]}`).join('<br>');
+    tip.style.display='block';const br=box.getBoundingClientRect(),sc=br.width/box.offsetWidth;let lx=(e.clientX-br.left)/sc+14;if(lx>box.offsetWidth-230)lx-=250;tip.style.left=lx+'px';tip.style.top=((e.clientY-br.top)/sc+10)+'px'};
+  $('#thit').onmouseleave=()=>{tip.style.display='none';line.setAttribute('opacity',0)};
+}
+function ind(b){document.querySelectorAll('.icard').forEach(c=>c.classList.toggle('off',+c.dataset.i>b+1))}
+/* ================= SCENE: TAKSONOMI ================= */
+function tax(b){document.querySelectorAll('.qd').forEach(q=>{const i=+q.dataset.q;q.classList.toggle('show',i<=b);q.classList.toggle('now',i===b)})}
+
+/* ================= POLA ================= */
+const P=[
+ {k:'A',n:'Heuristik + heuristik',
+  idea:'Dua atau lebih heuristik digabung. Heuristik dipilih sesuai kondisi task dan VM, atau dipakai bergantian.',
+  f:[['h','Analisis task'],'→',['h','Min-Min'],'⇄',['h','Max-Min'],'→',['x','Rebalancing']],
+  steps:['Hitung karakteristik workload, misalnya standar deviasi panjang task.','Pilih heuristik yang sesuai: Min-Min jika banyak task kecil, Max-Min jika ada beberapa task besar. Bisa juga bergantian di setiap langkah.','Opsional: rebalancing, yaitu memindah task dari VM dengan beban tertinggi.'],
+  pro:'Sangat cepat, deterministik, mudah diimplementasikan, tanpa parameter tuning.',
+  con:'Tetap greedy. Peningkatan kualitas terbatas dibanding metaheuristik.',
+  ex:'RASA · Selective Min-Min/Max-Min · LBIMM · Min-Min + Sufferage · MCT + OLB adaptif'},
+ {k:'B',n:'Heuristik → metaheuristik',
+  idea:'Solusi heuristik dimasukkan ke initial population metaheuristik (seeding), sehingga pencarian tidak dimulai dari nol.',
+  f:[['h','Min-Min / MCT'],'→',['x','Seed'],'→',['m','Initial population'],'→',['m','GA / PSO / ACO']],
+  steps:['Jalankan satu atau beberapa heuristik (Min-Min, Max-Min, MCT).','Masukkan hasilnya sebagai sebagian kecil individu atau partikel (± 1–10% populasi). Sisanya tetap acak agar populasi beragam.','Jalankan metaheuristik seperti biasa. Dengan elitism, hasil akhir minimal sebaik heuristiknya.'],
+  pro:'Konvergensi awal jauh lebih cepat. Mudah ditambahkan ke kode metaheuristik yang sudah ada.',
+  con:'Jika seed terlalu banyak, populasi kurang beragam dan rawan konvergensi prematur.',
+  ex:'GA + seed Min-Min/Max-Min · PSO + inisialisasi MCT · ACO + feromon awal dari Min-Min · WOA/GWO + inisialisasi heuristik'},
+ {k:'C',n:'Metaheuristik + metaheuristik',
+  idea:'Dua metaheuristik bekerja bersama dan saling bertukar solusi. Contoh GA-PSO: PSO bergerak cepat menuju solusi terbaik, GA menjaga keragaman populasi.',
+  f:[['m','Separuh populasi: PSO'],'⇄',['m','Separuh populasi: GA'],'→',['x','gbest bersama']],
+  steps:['Populasi dibagi dua. Separuh diperbarui dengan PSO (velocity dan position), separuh lagi dengan GA (selection, crossover, mutation).','Kedua kelompok berbagi solusi terbaik global (gbest), sehingga PSO dan GA saling memandu.','Setiap generasi, partikel PSO terburuk diganti individu terbaik GA. Informasi terus mengalir di antara keduanya.'],
+  pro:'Eksplorasi (GA) dan konvergensi cepat (PSO) saling melengkapi. Tetap dengan jumlah fitness evaluation yang sama.',
+  con:'Parameter lebih banyak (w, c1, c2, crossover rate, mutation rate) dan perlu tuning. Tanpa tuning, hasilnya bisa lebih buruk dari GA biasa.',
+  ex:'GA-PSO · GA-SA · ACO-PSO · GWO-PSO · WOA-SA · GA + Tabu Search'},
+ {k:'D',n:'Memetic algorithm',
+  idea:'GA yang setiap offspring-nya diperbaiki dengan local search sebelum masuk ke generasi berikutnya.',
+  f:[['m','Selection'],'→',['m','Crossover + mutation'],'→',['l','Local search'],'→',['m','Generasi baru']],
+  steps:['Lakukan selection, crossover, dan mutation seperti GA biasa.','Setiap offspring (atau sebagian) diperbaiki dengan local search, misalnya move/swap task dari VM dengan beban tertinggi.','Offspring hasil perbaikan ikut seleksi untuk generasi berikutnya.'],
+  pro:'Kualitas solusi tinggi; setiap generasi menghasilkan perbaikan yang lebih besar.',
+  con:'Fitness evaluation sangat banyak. Batasi iterasi local search atau terapkan hanya pada offspring terbaik.',
+  ex:'GA + hill climbing · PSO + Variable Neighborhood Search · DE + local search'},
+ {k:'E',n:'Hyper-heuristic',
+  idea:'Algoritma tingkat atas yang tidak mencari solusi langsung, melainkan memilih heuristik mana yang dipakai di setiap kondisi.',
+  f:[['x','State sistem'],'→',['m','Agen (Q-learning)'],'→',['h','Pilih heuristik'],'→',['x','Reward']],
+  steps:['State: kondisi sistem, misalnya tingkat beban VM atau panjang antrean task.','Action: memilih low-level heuristic (Min-Min, Max-Min, MCT, …) untuk menjadwalkan task berikutnya.','Reward: penurunan makespan atau waiting time. Q-table diperbarui, lalu proses diulang.'],
+  pro:'Adaptif terhadap workload yang berubah-ubah. Cocok untuk skenario dinamis.',
+  con:'Butuh fase training. Desain state dan reward tidak mudah.',
+  ex:'Q-learning untuk memilih Min-Min/Max-Min/MCT · Multi-armed bandit untuk memilih operator · Hyper-heuristic berbasis GA'}
+];
+$('#ptabs').innerHTML=P.map((p,i)=>`<button class="ptab" data-i="${i}" ><b>${p.k}</b>${p.n}</button>`).join('');
+$('#ptabs').querySelectorAll('.ptab').forEach(t=>t.onclick=()=>{beat=+t.dataset.i;render()});
+function pola(b){const p=P[b];
+  document.querySelectorAll('.ptab').forEach((t,i)=>t.classList.toggle('on',i===b));
+  $('#pIdea').textContent=p.idea;
+  $('#pFlow').innerHTML=p.f.map(x=>typeof x==='string'?`<span class="a">${x}</span>`:`<span class="n ${x[0]}">${x[1]}</span>`).join('');
+  $('#pSteps').innerHTML=p.steps.map(x=>'<li><span>'+x+'</span></li>').join('');
+  $('#pPro').textContent=p.pro;$('#pCon').textContent=p.con;$('#pEx').textContent=p.ex;
+}
+
+/* ================= LAB ================= */
+let simSeed=1,res={},selected=null;
+const ctrl=$('#ctrl');
+M.forEach((m,i)=>{if(i===0||M[i-1].g!==m.g)ctrl.insertAdjacentHTML('beforeend','<span class="plbl" style="margin-top:2px">'+m.g+'</span>');const b=document.createElement('button');b.className='mbtn';b.id='b-'+m.id;
+  b.innerHTML=`<span class="sw" style="background:${m.c}"></span><span>${m.n}</span><span class="ms">–</span>`;
+  b.onclick=()=>{runOne(m);selected=m.id;drawLab()};ctrl.appendChild(b)});
+const rs=document.createElement('button');rs.className='reseed';rs.textContent='↻ Ganti seed';
+rs.onclick=()=>{simSeed++;res={};selected=null;$('#seedlbl').textContent='seed '+simSeed;M.forEach(m=>$('#b-'+m.id+' .ms').textContent='–');drawLab()};
+ctrl.appendChild(rs);
+ctrl.insertAdjacentHTML('beforeend','<p class="small" style="font-size:12px;line-height:1.3">Populasi 12 · 30 generasi · Q-learning 40 episode</p>');
+$('#runall').onclick=()=>{M.forEach(runOne);selected='gas';drawLab()};
+function runOne(m){res[m.id]=runM(m,simSeed);$('#b-'+m.id+' .ms').textContent=res[m.id].mk.toFixed(1)+' s'}
+function cv(c,h){const dpr=(window.devicePixelRatio||1)*2;const w=c.clientWidth||800;if(!c.dataset.h)c.dataset.h=c.getAttribute('height')||c.clientHeight;h=h||+c.dataset.h;c.style.height=h+'px';c.width=w*dpr;c.height=h*dpr;const x=c.getContext('2d');x.setTransform(dpr,0,0,dpr,0,0);x.clearRect(0,0,w,h);return[x,w,h]}
+function drawGanttBig(c,a,mk,scaleMax,h){
+  const[x,w,H]=cv(c,h);const L=56,Rr=14,T=8,rowH=(H-T-10)/4;
+  x.font='700 12px "JetBrains Mono", monospace';x.textBaseline='middle';
+  for(let v=0;v<4;v++){x.fillStyle='#6f6f68';x.fillText('VM'+(v+1),6,T+v*rowH+rowH/2);x.fillStyle='#f3f3f0';x.fillRect(L,T+v*rowH+3,w-L-Rr,rowH-6)}
+  if(!a)return;
+  const sc=(w-L-Rr)/scaleMax,off=[0,0,0,0];
+  for(let i=0;i<N;i++){const v=a[i],d=ETC[i][v];x.fillStyle=VMC[v];x.fillRect(L+off[v]*sc,T+v*rowH+5,Math.max(1,d*sc-1.5),rowH-10);off[v]+=d}
+  const ld=loads(a),busy=ld.indexOf(Math.max(...ld));
+  x.strokeStyle='#141414';x.lineWidth=2.5;x.setLineDash([6,5]);x.beginPath();x.moveTo(L+mk*sc,2);x.lineTo(L+mk*sc,T+4*rowH);x.stroke();x.setLineDash([]);
+  x.fillStyle='#141414';x.font='700 13px "JetBrains Mono", monospace';
+  const lbl=mk.toFixed(1)+' s',tw=x.measureText(lbl).width+10,right=L+mk*sc>w-90,lx=right?L+mk*sc-tw-6:L+mk*sc+6,ly=T+busy*rowH+rowH/2;
+  x.fillStyle='#fff';x.fillRect(lx,ly-10,tw,20);x.strokeStyle='#141414';x.lineWidth=1.5;x.strokeRect(lx,ly-10,tw,20);x.fillStyle='#141414';x.fillText(lbl,lx+5,ly+1);
+}
+function drawLab(){
+  document.querySelectorAll('.mbtn').forEach(b=>b.classList.toggle('sel',b.id==='b-'+selected));
+  const r=selected&&res[selected];
+  const mx=selected==='rand'&&res.rand?res.rand.mk:Math.max(1,...Object.entries(res).filter(([k])=>k!=='rand').map(([,q])=>q.mk));
+  $('#gtitle').textContent=r?M.find(m=>m.id===selected).n:'pilih metode';
+  drawGanttBig($('#gantt'),r&&r.a,r&&r.mk,mx);
+  const[x,w,h]=cv($('#conv'));const L=56,Rr=140,T=10,B=22;
+  const gs=['ga','gas','gapso','mem'].filter(k=>res[k]);
+  x.font='12px "JetBrains Mono", monospace';x.fillStyle='#6f6f68';x.textBaseline='middle';
+  $('#evals').textContent=Object.keys(res).length?'fitness evaluation: '+['ga','gas','gapso','mem','qhh'].filter(k=>res[k]).map(k=>({ga:'GA ',gas:'B ',gapso:'C ',mem:'D ',qhh:'E '})[k]+fmt(res[k].ev)).join(' · '):'';
+  if(!gs.length){x.fillText('Jalankan varian GA untuk melihat kurva.',L,h/2);return}
+  const all=gs.flatMap(k=>res[k].curve).concat(res.minmin?[res.minmin.mk]:[]);
+  let lo=Math.min(...all),hi=Math.max(...all);const pd=(hi-lo)*.08||1;lo-=pd;hi+=pd;
+  const X=g=>L+g/29*(w-L-Rr),Y=v=>T+(hi-v)/(hi-lo)*(h-T-B);
+  for(let k=0;k<=3;k++){const v=lo+(hi-lo)*k/3;x.strokeStyle='#ececE6';x.beginPath();x.moveTo(L,Y(v));x.lineTo(w-Rr,Y(v));x.stroke();x.fillText(v.toFixed(0)+' s',4,Y(v))}
+  if(res.minmin){x.strokeStyle='#2f6fdb';x.lineWidth=2;x.setLineDash([6,5]);x.beginPath();x.moveTo(L,Y(res.minmin.mk));x.lineTo(w-Rr,Y(res.minmin.mk));x.stroke();x.setLineDash([])}
+  const labs=[];if(res.minmin)labs.push({t:'Min-Min',c:'#2f6fdb',y:Y(res.minmin.mk)});
+  gs.forEach(k=>{const m=M.find(q=>q.id===k),c=res[k].curve;x.strokeStyle=m.c;x.lineWidth=3;x.beginPath();c.forEach((v,g)=>g?x.lineTo(X(g),Y(v)):x.moveTo(X(g),Y(v)));x.stroke();
+    x.fillStyle=m.c;x.beginPath();x.arc(X(29),Y(c[29]),4.5,0,7);x.fill();labs.push({t:m.n,c:m.c,y:Y(c[29])})});
+  labs.sort((p,q)=>p.y-q.y);for(let i=1;i<labs.length;i++)if(labs[i].y-labs[i-1].y<15)labs[i].y=labs[i-1].y+15;
+  x.font='700 12px Inter, sans-serif';labs.forEach(l=>{x.fillStyle=l.c;x.fillText(l.t,w-Rr+8,l.y)});x.font='12px "JetBrains Mono", monospace';
+  x.lineWidth=1;
+}
+
+/* ================= HASIL GA vs HYBRID ================= */
+function dimb(a){const l=loads(a),av=l.reduce((x,y)=>x+y)/4;return (Math.max(...l)-Math.min(...l))/av}
+function tot(a){return loads(a).reduce((x,y)=>x+y)}
+function baScene(b){
+  const mx=Math.max(base.ga.mk,base.gas.mk)*1.04;
+  drawGanttBig($('#baC1'),base.ga.a,base.ga.mk,mx);drawGanttBig($('#baC2'),base.gas.a,base.gas.mk,mx);
+  $('#baM1').textContent='makespan '+base.ga.mk.toFixed(1)+' s';$('#baM2').textContent='makespan '+base.gas.mk.toFixed(1)+' s';
+  const red=(1-base.gas.mk/base.ga.mk)*100, d1=dimb(base.ga.a), d2=dimb(base.gas.a);
+  const blk=(t,html,on)=>`<div style="opacity:${on?1:.25};transition:opacity .3s;display:flex;flex-direction:column;gap:4px"><span class="plbl">${t}</span>${html}</div>`;
+  $('#baSide').innerHTML=
+    blk('Cara membaca','<p style="font-size:15px;line-height:1.4">Satu baris = satu VM. Satu blok = satu task; panjang blok = waktu eksekusi. Garis putus-putus = <b>makespan</b>, yaitu waktu VM terakhir selesai.</p>',true)+
+    blk('Makespan',`<p style="font-size:15px;line-height:1.4">${base.ga.mk.toFixed(1)} s → <b>${base.gas.mk.toFixed(1)} s</b></p><p style="font-size:34px;font-weight:900;letter-spacing:-.03em;color:var(--safe)">−${red.toFixed(0)}%</p>`,b>=1)+
+    blk('Total waktu eksekusi',`<p style="font-size:15px;line-height:1.4">${tot(base.ga.a).toFixed(0)} s → <b>${tot(base.gas.a).toFixed(0)} s</b><br>Beban GA murni sudah merata (degree of imbalance ${d1.toFixed(2)}), tetapi banyak task ditempatkan di VM yang lambat untuk task tersebut. Hybrid memilih VM yang lebih cocok.</p>`,b>=2);
+  $('#baP1').style.outline=b===1?'4px solid var(--now)':'none';$('#baP2').style.outline=b>=1?'4px solid var(--now)':'none';
+}
+$('#evA').textContent=fmt(base.gas.ev);$('#evB').textContent=fmt(base.mem.ev);
+CAP.jujur=["Memetic (D) memakai fitness evaluation *"+Math.round(base.mem.ev/base.gas.ev)+"×* *lebih* *banyak* daripada B, tetapi hasilnya belum tentu lebih baik. Hal ini wajib dilaporkan."];
+
+/* ================= KUIS ================= */
+const score={};
+document.querySelectorAll('.quiz').forEach(q=>{const fb=q.querySelector('.fb'),id=q.dataset.kc;
+  q.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{const ok=b.dataset.ok==='1';if(!(id in score))score[id]=ok;
+    q.querySelectorAll('.opt').forEach(o=>o.classList.remove('correct','wrong'));b.classList.add(ok?'correct':'wrong');
+    fb.innerHTML='<b>'+(ok?'Benar.':'Belum tepat.')+'</b> '+b.dataset.fb;caption(ok?'*Benar*. Silakan lanjut.':'Belum tepat, *coba* *lagi*.')})});
+document.querySelectorAll('.ck').forEach(t=>t.onclick=()=>t.classList.toggle('on'));
+
+/* ================= NAVIGASI ================= */
+const slides=[...document.querySelectorAll('.slide')].filter(x=>!x.hasAttribute('data-off'));
+const idx=k=>slides.findIndex(s=>s.dataset.k===k);
+const SCENE={trend:[3,trend],ind:[4,ind],hh:[3,hh],pola:[5,pola],ba:[3,baScene],hero:[4,hero],terms:[5,terms],cmp:[5,cmp],race:[3,race],minmin:[8,minmin],ga:[5,gaScene],ls:[3,lsScene],tax:[5,tax]};
+let cur=0,beat=0;
+function nBeats(){const s=SCENE[slides[cur].dataset.k];return s?s[0]:1}
+function render(){
+  const k=slides[cur].dataset.k;slides.forEach((s,i)=>s.classList.toggle('active',i===cur));
+  if(SCENE[k])SCENE[k][1](beat);
+  if(k==='lab')drawLab();
+  if(k==='skor')$('#score').textContent=Object.values(score).filter(Boolean).length+'/4';
+  const caps=CAP[k]||[''];caption(caps[Math.min(beat,caps.length-1)]);
+  const n=nBeats();$('#beats').innerHTML=n>1?Array.from({length:n},(_,i)=>`<button class="${i<beat?'done':i===beat?'cur':''}" data-b="${i}" aria-label="Langkah ${i+1}">${i+1}</button>`).join(''):'';
+  $('#beats').querySelectorAll('button').forEach(b=>b.onclick=()=>{beat=+b.dataset.b;render()});
+  $('#capwho').textContent=String(cur+1).padStart(2,'0')+' / '+slides.length;
+  $('#stitle').textContent=(slides[cur].querySelector('h1,h2,.q')||{}).textContent||'';
+  $('#prog i').style.width=((cur+1)/slides.length*100)+'%';
+  $('#prev').disabled=cur===0&&beat===0;$('#next').disabled=cur===slides.length-1&&beat===nBeats()-1;
+}
+function next(){if(beat<nBeats()-1){beat++}else if(cur<slides.length-1){cur++;beat=0}render()}
+function prev(){if(beat>0){beat--}else if(cur>0){cur--;beat=nBeats()-1}render()}
+$('#next').onclick=next;$('#prev').onclick=prev;
+document.addEventListener('keydown',e=>{if(e.target.tagName==='INPUT')return;
+  if(e.key==='ArrowRight'||e.key==='PageDown'||e.key===' '){e.preventDefault();next()}
+  if(e.key==='ArrowLeft'||e.key==='PageUp'){e.preventDefault();prev()}});
+function fit(){const vw=innerWidth-24,vh=innerHeight-58-20;$('#stage').style.transform='scale('+Math.min(vw/1280,vh/720)+')'}
+addEventListener('resize',()=>{fit();render()});
+fit();render();
+document.fonts&&document.fonts.ready.then(()=>render());
+})();
+</script>
+</body>
+</html>

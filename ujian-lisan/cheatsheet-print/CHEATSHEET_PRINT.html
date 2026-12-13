@@ -1,0 +1,2429 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang xml:lang>
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>Cheatsheet Ujian Lisan C-6 #203</title>
+  <style>
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+
+ul.task-list[class]{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+font-size: inherit;
+width: 0.8em;
+margin: 0 0.8em 0.2em -1.6em;
+vertical-align: middle;
+}
+.display.math{display: block; text-align: center; margin: 0.5rem auto;}
+</style>
+  <style type="text/css">
+@page { size: A4; margin: 6mm 6mm; }
+html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+body { font-family: "Arial Narrow", "Liberation Sans Narrow", Arial, sans-serif; font-size: 7.8pt; line-height: 1.18; margin: 0; max-width: none; color: #000;
+column-count: 2; column-gap: 4mm; column-rule: 0.4pt solid #999; }
+header#title-block-header { display: none; }
+h1 { font-size: 9pt; margin: 3px 0 2px; padding: 1px 3px; background: #000; color: #fff; break-after: avoid; column-span: none; }
+h2 { font-size: 8pt; margin: 4px 0 1px; padding: 0 2px; background: #ddd; break-after: avoid; }
+p { margin: 1px 0; }
+ul, ol { margin: 1px 0; padding-left: 11px; }
+li { margin: 0; }
+li > p { margin: 0; }
+table { border-collapse: collapse; width: 100%; margin: 2px 0; font-size: 7.3pt; line-height: 1.12; }
+th, td { border: 0.4pt solid #777; padding: 0 2px; vertical-align: top; }
+th { background: #e4e4e4; }
+tr { break-inside: avoid; }
+code { font-family: "Consolas", "DejaVu Sans Mono", monospace; font-size: 6.7pt; background: none; padding: 0; }
+pre { font-size: 6.3pt; line-height: 1.1; margin: 2px 0; padding: 2px; border: 0.4pt solid #999; white-space: pre; overflow: hidden; break-inside: avoid; }
+pre code { font-size: 6.3pt; }
+blockquote { margin: 2px 0; padding: 1px 4px; border-left: 2px solid #000; background: #f2f2f2; }
+hr { border: 0; border-top: 0.4pt solid #999; margin: 2px 0; }
+strong { font-weight: bold; }
+</style>
+</head>
+<body>
+<header id="title-block-header">
+<h1 class="title">Cheatsheet Ujian Lisan C-6 #203</h1>
+</header>
+<h1 id="daftar-singkatan--istilah--dengan-bahasa-sederhana">DAFTAR
+SINGKATAN &amp; ISTILAH — dengan bahasa sederhana</h1>
+<blockquote>
+<p>Kalau dosen bertanya &quot;maksudnya apa?&quot;, baca kolom <strong>Arti
+sederhana</strong>. Kalau masih diminta &quot;jelaskan lagi&quot;, pakai
+<strong>analogi</strong> atau bagian <strong>Penjelasan
+berlapis</strong> di bawah.</p>
+</blockquote>
+<h2 id="a-singkatan">A. Singkatan</h2>
+<h3 id="tentang-soal--penjadwalan">Tentang soal / penjadwalan</h3>
+<table>
+<thead>
+<tr class="header">
+<th>Singkatan</th>
+<th>Kepanjangan</th>
+<th>Arti sederhana</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>VM</strong></td>
+<td>Virtual Machine</td>
+<td>&quot;Komputer sewaan&quot; di cloud yang menjalankan task</td>
+</tr>
+<tr class="even">
+<td><strong>PE</strong></td>
+<td>Processing Element</td>
+<td>Jumlah inti CPU (core) di satu VM. 1 PE = bisa 1 task sekaligus; 2
+PE = 2 task sekaligus</td>
+</tr>
+<tr class="odd">
+<td><strong>CPU</strong></td>
+<td>Central Processing Unit</td>
+<td>Prosesor; juga dipakai untuk &quot;waktu hitung&quot; solver kita</td>
+</tr>
+<tr class="even">
+<td><strong>RAM</strong></td>
+<td>Random Access Memory</td>
+<td>Memori VM. Task butuh RAM minimal tertentu, jadi tidak semua VM
+boleh dipakai</td>
+</tr>
+<tr class="odd">
+<td><strong>MIPS</strong></td>
+<td>Million Instructions Per Second</td>
+<td>Kecepatan VM (juta instruksi per detik)</td>
+</tr>
+<tr class="even">
+<td><strong>MI</strong></td>
+<td>Million Instructions</td>
+<td>&quot;Panjang&quot; pekerjaan sebuah task. Durasi = MI ÷ MIPS</td>
+</tr>
+<tr class="odd">
+<td><strong>SMALL / MEDIUM / LARGE / XLARGE</strong></td>
+<td>Tipe VM</td>
+<td>SMALL 1 core 500 MIPS 1 GB · MEDIUM 1 core 1000 MIPS 2 GB · LARGE 2
+core 1000 MIPS 4 GB · XLARGE 2 core 2000 MIPS 8 GB</td>
+</tr>
+<tr class="even">
+<td><strong>M</strong></td>
+<td>Makespan</td>
+<td>Waktu selesai task yang paling terakhir, yaitu &quot;kapan semua
+pekerjaan beres&quot;</td>
+</tr>
+<tr class="odd">
+<td><strong>Mn, Cn</strong></td>
+<td>Makespan norm, Cost norm</td>
+<td>Angka pembagi supaya makespan dan biaya punya skala yang
+sebanding</td>
+</tr>
+<tr class="even">
+<td><strong>C</strong></td>
+<td>Cost</td>
+<td>Total biaya sewa VM</td>
+</tr>
+<tr class="odd">
+<td><strong>DI</strong></td>
+<td>Degree of Imbalance</td>
+<td>Seberapa timpang pembagian beban antar-VM (0 = rata sempurna)</td>
+</tr>
+<tr class="even">
+<td><strong>B</strong></td>
+<td>Busy / beban per core</td>
+<td>Total waktu kerja VM dibagi jumlah core-nya</td>
+</tr>
+<tr class="odd">
+<td><strong>SLA</strong></td>
+<td>Service Level Agreement</td>
+<td>Janji waktu selesai (deadline) tiap task. Nilai SLA = seberapa
+banyak dan seberapa lama task telat</td>
+</tr>
+<tr class="even">
+<td><strong>λ (lambda)</strong></td>
+<td>Pengali penalti</td>
+<td>Bernilai 3: pelanggaran batas global (deadline total, plafon biaya)
+dihukum 3×</td>
+</tr>
+<tr class="odd">
+<td><strong>est_length</strong></td>
+<td>Estimated length</td>
+<td>Perkiraan panjang task dari pengirim; <strong>sering
+meleset</strong></td>
+</tr>
+</tbody>
+</table>
+<h3 id="tentang-judge--penilaian">Tentang judge / penilaian</h3>
+<table>
+<thead>
+<tr class="header">
+<th>Singkatan</th>
+<th>Kepanjangan</th>
+<th>Arti sederhana</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>FE</strong></td>
+<td>Function Evaluation</td>
+<td><strong>1 kali &quot;bertanya&quot; ke evaluator resmi</strong> berapa nilai
+fitness sebuah jadwal. Jumlahnya dibatasi (budget)</td>
+</tr>
+<tr class="even">
+<td><strong>Budget</strong></td>
+<td>Jatah FE</td>
+<td>Misalnya 1.500–20.000 kali tanya per instance</td>
+</tr>
+<tr class="odd">
+<td><strong>Fitness (F)</strong></td>
+<td>Nilai kualitas jadwal</td>
+<td>Makin <strong>kecil</strong> makin bagus</td>
+</tr>
+<tr class="even">
+<td><strong>Q</strong></td>
+<td>Quality</td>
+<td>Seberapa bagus fitness akhir dibanding patokan (bobot 60%)</td>
+</tr>
+<tr class="odd">
+<td><strong>S</strong></td>
+<td>Stability / Consistency</td>
+<td>Seberapa mirip hasil antar-seed (bobot 10%)</td>
+</tr>
+<tr class="even">
+<td><strong>E</strong></td>
+<td>Efficiency</td>
+<td>Seberapa cepat solusi bagus didapat: dicek saat FE terpakai 10%,
+25%, 50% (bobot 15%)</td>
+</tr>
+<tr class="odd">
+<td><strong>K</strong></td>
+<td>Kepatuhan / Compliance</td>
+<td>Seberapa patuh pada deadline dan batas (bobot 15%)</td>
+</tr>
+<tr class="even">
+<td><strong>CV</strong></td>
+<td>Coefficient of Variation</td>
+<td>Simpangan ÷ rata-rata, dalam %. Kecil = hasil stabil</td>
+</tr>
+<tr class="odd">
+<td><strong>CPMK</strong></td>
+<td>Capaian Pembelajaran Mata Kuliah</td>
+<td>CPMK-1 = K (metrik &amp; batasan), CPMK-2 = E (pakai simulator),
+CPMK-3 = Q + S (optimasi)</td>
+</tr>
+<tr class="even">
+<td><strong>BKS / A0–A3</strong></td>
+<td>Best Known Solution / patokan</td>
+<td>Titik acuan nilai Q: A3 (terbaik diketahui) → 100, A2 (GA) → 80, A1
+(heuristik) → 50, A0 (acak) → 10</td>
+</tr>
+<tr class="odd">
+<td><strong>Rbest / R1 / R0</strong></td>
+<td>Patokan kepatuhan</td>
+<td>Untuk K: paling patuh → 100, heuristik terbaik → 50, acak → 0</td>
+</tr>
+<tr class="even">
+<td><strong>Seed</strong></td>
+<td>Benih acak</td>
+<td>Angka awal pengacak. Server menjalankan 3 seed per instance</td>
+</tr>
+<tr class="odd">
+<td><strong>Instance</strong></td>
+<td>Satu soal</td>
+<td>Misalnya H-G1. Hidden (H) = soal rahasia server, Public (P) = soal
+latihan</td>
+</tr>
+<tr class="even">
+<td><strong>H-G / H-R / H-S</strong></td>
+<td>Hidden GoCJ / Hidden R (sintetis) / Hidden SDSC</td>
+<td>Keluarga data: GoCJ = Google Cloud Jobs, SDSC = San Diego
+Supercomputer Center (log superkomputer asli), R/SYN = data buatan
+(synthetic)</td>
+</tr>
+<tr class="odd">
+<td><strong>P-G-N, P-G-T</strong></td>
+<td>Public-GoCJ-Normal / Tight</td>
+<td>Normal = budget FE longgar, Tight = budget FE ketat</td>
+</tr>
+<tr class="even">
+<td><strong>CloudSim Plus</strong></td>
+<td>Simulator cloud</td>
+<td>Simulator resmi yang memverifikasi hasil di server</td>
+</tr>
+<tr class="odd">
+<td><strong>gVisor</strong></td>
+<td>Sandbox server</td>
+<td>&quot;Kotak pengaman&quot; tempat solver dijalankan; komunikasinya agak
+lambat</td>
+</tr>
+<tr class="even">
+<td><strong>JSON / IPC</strong></td>
+<td>JavaScript Object Notation / Inter-Process Communication</td>
+<td>Format teks pesan dan cara solver &quot;mengobrol&quot; dengan judge</td>
+</tr>
+<tr class="odd">
+<td><strong>stdlib</strong></td>
+<td>Standard library</td>
+<td>Pustaka bawaan Python (tanpa install numpy dll.)</td>
+</tr>
+</tbody>
+</table>
+<h3 id="tentang-algoritma">Tentang algoritma</h3>
+<table>
+<thead>
+<tr class="header">
+<th>Singkatan</th>
+<th>Kepanjangan</th>
+<th>Arti sederhana</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>SA</strong></td>
+<td>Simulated Annealing</td>
+<td>Pencarian yang kadang mau menerima langkah lebih jelek supaya tidak
+terjebak, lalu makin lama makin pilih-pilih</td>
+</tr>
+<tr class="even">
+<td><strong>LS</strong></td>
+<td>Local Search</td>
+<td>Perbaikan kecil-kecilan di sekitar solusi yang sudah ada (pindah
+atau tukar task)</td>
+</tr>
+<tr class="odd">
+<td><strong>MH</strong></td>
+<td>Moore-Hodgson</td>
+<td>Cara mengurutkan antrean 1 VM supaya <strong>jumlah task telat
+paling sedikit</strong></td>
+</tr>
+<tr class="even">
+<td><strong>EDD</strong></td>
+<td>Earliest Due Date</td>
+<td>Urutkan task dari deadline paling dekat</td>
+</tr>
+<tr class="odd">
+<td><strong>MCT</strong></td>
+<td>Minimum Completion Time</td>
+<td>Taruh task di VM yang membuatnya <strong>paling cepat
+selesai</strong></td>
+</tr>
+<tr class="even">
+<td><strong>LPT</strong></td>
+<td>Longest Processing Time first</td>
+<td>Task paling panjang dikerjakan/ditempatkan dulu</td>
+</tr>
+<tr class="odd">
+<td><strong>SPT</strong></td>
+<td>Shortest Processing Time first</td>
+<td>Task paling pendek dulu</td>
+</tr>
+<tr class="even">
+<td><strong>CG</strong></td>
+<td>Composite Greedy</td>
+<td>Greedy yang skornya gabungan (makespan + biaya + beban + telat)</td>
+</tr>
+<tr class="odd">
+<td><strong>Greedy</strong></td>
+<td>Rakus</td>
+<td>Selalu ambil pilihan terbaik saat itu, tanpa memikirkan efek ke
+belakang</td>
+</tr>
+<tr class="even">
+<td><strong>Heuristik</strong></td>
+<td>Aturan praktis</td>
+<td>Cara cepat menyusun 1 solusi tanpa revisi</td>
+</tr>
+<tr class="odd">
+<td><strong>Metaheuristik</strong></td>
+<td>Strategi pencarian umum</td>
+<td>Mencoba banyak solusi berulang-ulang, biasanya ada unsur acak</td>
+</tr>
+<tr class="even">
+<td><strong>Hybrid</strong></td>
+<td>Gabungan</td>
+<td>Gabungan heuristik + metaheuristik + local search</td>
+</tr>
+<tr class="odd">
+<td><strong>GA / PSO / ACO</strong></td>
+<td>Genetic Algorithm / Particle Swarm Optimization / Ant Colony
+Optimization</td>
+<td>Metaheuristik berbasis populasi (meniru evolusi, kawanan burung,
+semut)</td>
+</tr>
+<tr class="even">
+<td><strong>GWO / WOA / DE</strong></td>
+<td>Grey Wolf Optimizer / Whale Optimization Algorithm / Differential
+Evolution</td>
+<td>Metaheuristik populasi lain di materi</td>
+</tr>
+<tr class="odd">
+<td><strong>VNS</strong></td>
+<td>Variable Neighborhood Search</td>
+<td>Local search yang berganti-ganti jenis langkah</td>
+</tr>
+<tr class="even">
+<td><strong>HRH / HTH / LRH / LTH</strong></td>
+<td>High-level Relay / High-level Teamwork / Low-level Relay / Low-level
+Teamwork Hybrid</td>
+<td>Taksonomi Talbi: cara menggabungkan algoritma (berurutan atau
+paralel; utuh atau disisipkan)</td>
+</tr>
+<tr class="odd">
+<td><strong>ML / DRL</strong></td>
+<td>Machine Learning / Deep Reinforcement Learning</td>
+<td>Pembelajaran mesin / belajar dari coba-coba dengan jaringan
+saraf</td>
+</tr>
+<tr class="even">
+<td><strong>Digital Twin / Twin</strong></td>
+<td>&quot;Kembaran digital&quot;</td>
+<td>Model tiruan evaluator yang kita buat sendiri, untuk menilai jadwal
+<strong>gratis tanpa FE</strong></td>
+</tr>
+<tr class="odd">
+<td><strong>Surrogate</strong></td>
+<td>Model pengganti</td>
+<td>Sama dengan Digital Twin: penilai perkiraan yang murah</td>
+</tr>
+<tr class="even">
+<td><strong>Probe</strong></td>
+<td>Jadwal uji</td>
+<td>Jadwal khusus yang dikirim hanya untuk <strong>mengukur</strong>
+durasi task</td>
+</tr>
+<tr class="odd">
+<td><strong>Ballast</strong></td>
+<td>Pemberat</td>
+<td>Task-task yang ditumpuk di 1 VM supaya VM itu pasti yang paling
+lama</td>
+</tr>
+<tr class="even">
+<td><strong>Newton</strong></td>
+<td>Metode Newton-Raphson</td>
+<td>Cara mencari angka yang cocok dengan menebak lalu membetulkan
+tebakan berulang-ulang</td>
+</tr>
+<tr class="odd">
+<td><strong>Empirical-Bayes</strong></td>
+<td>Perkiraan awal dari data</td>
+<td>Tebakan awal durasi berdasarkan statistik data lama (tabel
+kalibrasi)</td>
+</tr>
+<tr class="even">
+<td><strong>Prior</strong></td>
+<td>Tebakan awal</td>
+<td>Perkiraan durasi sebelum diukur</td>
+</tr>
+<tr class="odd">
+<td><strong>Quantum</strong></td>
+<td>Satuan pembulatan</td>
+<td>Langkah terkecil angka fitness setelah dibulatkan 4 angka penting
+(misalnya 0,001)</td>
+</tr>
+<tr class="even">
+<td><strong>2-opt swap</strong></td>
+<td>Tukar 2</td>
+<td>Menukar 2 task antar 2 VM sekaligus</td>
+</tr>
+<tr class="odd">
+<td><strong>Plateau walk</strong></td>
+<td>Jalan di dataran</td>
+<td>Tetap bergerak saat nilai evaluator sama persis karena
+pembulatan</td>
+</tr>
+<tr class="even">
+<td><strong>Combo</strong></td>
+<td>Gabungan langkah</td>
+<td>Beberapa langkah bagus digabung jadi 1 lompatan</td>
+</tr>
+<tr class="odd">
+<td><strong>Pareto</strong></td>
+<td>Pilihan seimbang</td>
+<td>Memilih trade-off antara fitness dan keterlambatan</td>
+</tr>
+<tr class="even">
+<td><strong>Φ (Phi)</strong></td>
+<td>Skor seleksi akhir</td>
+<td>Φ = fitness + 0,26 × perkiraan SLA</td>
+</tr>
+<tr class="odd">
+<td><strong>mgap</strong></td>
+<td>model gap</td>
+<td>Selisih % antara nilai model kita dan nilai evaluator asli</td>
+</tr>
+<tr class="even">
+<td><strong>O(1), O(n/m)</strong></td>
+<td>Notasi kecepatan</td>
+<td>O(1) = langsung, tidak tergantung jumlah data. O(n/m) = sebanding
+dengan isi 1 VM saja</td>
+</tr>
+<tr class="odd">
+<td><strong>L123</strong></td>
+<td>Line 123</td>
+<td>Baris ke-123 di file kode</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="b-penjelasan-berlapis-kalau-dosen-minta-jelaskan-lagi">B.
+Penjelasan berlapis (kalau dosen minta &quot;jelaskan lagi&quot;)</h2>
+<p><strong>1. Kenapa harus mengukur durasi?</strong></p>
+<ul>
+<li><em>Inti:</em> tebakan durasi (<code>est_length</code>) sering
+salah, jadi jadwal yang disusun dari tebakan juga salah.</li>
+<li><em>Lebih jelas:</em> ibarat membagi pekerjaan ke 40 tukang tapi
+perkiraan lama kerjanya meleset 3×. Hasilnya ada tukang yang kelamaan
+dan ada yang menganggur.</li>
+<li><em>Bukti:</em> waktu durasinya diganti durasi asli, kualitas (Q)
+langsung 96–99.</li>
+</ul>
+<p><strong>2. Bagaimana mengukur kalau evaluator cuma memberi 1
+angka?</strong></p>
+<ul>
+<li><em>Inti:</em> kita sengaja membuat 1 VM jadi yang paling lama, lalu
+menaruh 1 task di situ. Kenaikan nilai fitness = efek task itu
+saja.</li>
+<li><em>Analogi:</em> menimbang 1 apel dengan cara menimbang keranjang
+dulu, lalu keranjang + apel. Selisihnya = berat apel.</li>
+<li><em>Detail:</em> VM uji diberi &quot;pemberat&quot; (ballast) supaya pasti
+paling lama. Dari selisih nilai, durasi dihitung balik dengan metode
+Newton (tebak → cek → betulkan, 5 kali).</li>
+</ul>
+<p><strong>3. Apa itu Empty-Anchor (<code>z_empty</code>)?</strong></p>
+<ul>
+<li><em>Inti:</em> satu VM sengaja dikosongkan saat mengukur.</li>
+<li><em>Kenapa:</em> rumus ketimpangan (DI) memakai &quot;VM paling ringan&quot;.
+Kalau VM paling ringan berganti-ganti saat diukur, hitungannya kacau.
+Kalau ada VM kosong, yang paling ringan <strong>selalu</strong> dia
+(beban 0), jadi hitungan stabil.</li>
+<li><em>Analogi:</em> memakai titik nol yang tetap saat mengukur.</li>
+<li><em>Catatan:</em> hanya dipakai di jadwal uji,
+<strong>bukan</strong> di jadwal akhir.</li>
+</ul>
+<p><strong>4. Kenapa 3 tingkat VM uji (3-tier)?</strong></p>
+<ul>
+<li>Task yang butuh RAM besar tidak boleh masuk VM kecil, jadi perlu VM
+uji di setiap ukuran RAM.</li>
+<li>VM lambat (SMALL) membuat selisih nilai lebih besar, jadi
+pengukurannya lebih tajam.</li>
+</ul>
+<p><strong>5. Apa itu Digital Twin?</strong></p>
+<ul>
+<li><em>Inti:</em> kalkulator tiruan evaluator yang kita buat
+sendiri.</li>
+<li><em>Kenapa:</em> tanya evaluator dibatasi (FE terbatas), sedangkan
+tanya kalkulator sendiri gratis dan cepat.</li>
+<li><em>Kenapa cepat:</em> kalau hanya 1–2 VM yang berubah, hanya VM itu
+yang dihitung ulang. VM lain tetap memakai hasil sebelumnya.</li>
+</ul>
+<p><strong>6. Apa itu Simulated Annealing?</strong></p>
+<ul>
+<li><em>Inti:</em> coba ubah jadwal sedikit. Kalau lebih bagus, ambil.
+Kalau lebih jelek, <strong>kadang</strong> tetap diambil.</li>
+<li><em>Kenapa mau menerima yang jelek:</em> supaya bisa keluar dari
+&quot;lembah kecil&quot; dan menemukan lembah yang lebih dalam.</li>
+<li><em>Analogi:</em> logam dipanaskan lalu didinginkan pelan-pelan.
+Awalnya &quot;panas&quot; (bebas bergerak), lama-lama &quot;dingin&quot; (hanya menerima
+perbaikan).</li>
+</ul>
+<p><strong>7. Apa itu Moore-Hodgson?</strong></p>
+<ul>
+<li><em>Inti:</em> urutkan task menurut deadline. Kalau ada yang bakal
+telat, buang task <strong>terlama</strong> ke belakang antrean.</li>
+<li><em>Kenapa task terlama:</em> satu task panjang yang dikorbankan
+bisa menyelamatkan beberapa task pendek, jadi jumlah yang telat paling
+sedikit.</li>
+</ul>
+<p><strong>8. Apa itu Two-Phase SLA (2.8 / 4.5)?</strong></p>
+<ul>
+<li><em>Inti:</em> tahap 1 &quot;terlalu peduli deadline&quot; (bobot SLA
+dibesarkan 2,8× atau 4,5×) supaya SA berani merombak demi mengurangi
+task telat. Tahap 2 bobot diturunkan lagi (1,75×) untuk merapikan
+makespan dan keseimbangan.</li>
+<li><em>Kenapa:</em> jumlah task telat itu bilangan bulat (berubah
+meloncat). Dengan bobot normal, SA ragu melewati &quot;anak tangga&quot; itu.</li>
+</ul>
+<p><strong>9. Kenapa E (Efficiency) tinggi?</strong></p>
+<ul>
+<li><em>Inti:</em> E dicek saat FE terpakai 10%, 25%, 50%. Kita
+memastikan jadwal bagus <strong>sudah dikirim sebelum titik
+10%</strong>.</li>
+</ul>
+<p><strong>10. Apa itu seleksi akhir Φ?</strong></p>
+<ul>
+<li><em>Inti:</em> di akhir kita boleh memilih jadwal yang fitness-nya
+sedikit lebih jelek (maks 1,05%) <strong>asal</strong> jumlah task
+telatnya jauh lebih sedikit.</li>
+<li><em>Kenapa:</em> nilai K (kepatuhan, 15%) ikut naik. Pengorbanan
+Q-nya kecil.</li>
+</ul>
+<p><strong>11. Apa itu plateau walk?</strong></p>
+<ul>
+<li><em>Inti:</em> evaluator membulatkan nilai ke 4 angka. Jadi dua
+jadwal bisa tampak &quot;sama&quot; padahal yang satu sedikit lebih baik. Jika
+model kita bilang lebih baik, kita tetap pindah ke jadwal itu.</li>
+</ul>
+<p><strong>12. Kenapa S = 100 (hasil stabil)?</strong></p>
+<ul>
+<li>Tebakan awal memakai seed tetap.</li>
+<li>Durasi hasil ukur sama di setiap run.</li>
+<li>Perbaikan akhir (polish) tidak memakai acak.</li>
+</ul>
+<p>Jadi 3 seed berakhir di jadwal yang hampir sama, dengan selisih
+rata-rata cuma 0,12%.</p>
+<h1 id="cara-kerja-algoritma-final--langkah-demi-langkah-dari-input-sampai-jawaban">CARA
+KERJA ALGORITMA FINAL — LANGKAH DEMI LANGKAH (dari input sampai
+jawaban)</h1>
+<blockquote>
+<p>Bagian ini menceritakan <strong>apa yang terjadi pada task</strong>
+di setiap langkah. Contoh angka memakai soal <strong>&quot;biasa&quot;</strong>:
+600 task, 40 VM (Virtual Machine), jatah 12.000 FE (Function Evaluation
+= 1× tanya nilai ke evaluator). Untuk soal <strong>&quot;ketat&quot;</strong>
+(jatah ≤ 8× jumlah task, misalnya 300 task dengan jatah 1.500 FE),
+perbedaannya ditulis di setiap langkah.</p>
+</blockquote>
+<h2 id="gambaran-besar-hafalkan-ini-dulu">Gambaran besar (hafalkan ini
+dulu)</h2>
+<pre><code>INPUT: daftar task + daftar VM + jatah FE
+  │
+  ├─ LANGKAH 1  Tebak durasi task dari tabel ................ 0 FE
+  ├─ LANGKAH 2  Susun 6 jadwal awal (heuristik) ............. 0 FE
+  ├─ LANGKAH 3  Rapikan 1 jadwal, kirim ke evaluator ........ 1 FE
+  ├─ LANGKAH 4  UKUR durasi asli task (VM uji) .............. ±3–9% jatah
+  │     (soal ketat: kirim 2 jadwal dulu, lalu ukur gelombang 2)
+  ├─ LANGKAH 5  5× Simulated Annealing di model tiruan ...... 0 FE
+  ├─ LANGKAH 6  Kirim 5 hasil SA, ambil yang terbaik ........ 5 FE
+  ├─ LANGKAH 7  Perbaiki sedikit-sedikit + cek ke evaluator .. sisa jatah
+  ├─ LANGKAH 8  Sapuan akhir (anti-telat) ................... maks 7 FE
+  └─ LANGKAH 9  Pilih jawaban akhir &amp; kembalikan ............ 0 FE
+OUTPUT: untuk setiap task → (VM mana, urutan ke berapa)</code></pre>
+<p><strong>Kalimat ringkas:</strong> &quot;Tebak → susun →
+<strong>ukur</strong> → cari di model gratis → cek ke evaluator →
+perbaiki → pilih.&quot;</p>
+<hr />
+<h2 id="langkah-0--apa-yang-diterima-program-solveproblem-evaluate-rng-l1279">LANGKAH
+0 — Apa yang diterima program?
+(<code>solve(problem, evaluate, rng)</code>, L1279)</h2>
+<ul>
+<li><strong><code>problem</code></strong>: data soal.
+<ul>
+<li>Untuk setiap task: perkiraan panjang (<code>est_length</code>,
+sering meleset), kebutuhan RAM, dan deadline.</li>
+<li>Untuk setiap VM: kecepatan (MIPS, Million Instructions Per Second),
+jumlah core (PE), RAM, dan harga sewa.</li>
+<li>Ditambah jatah FE dan batas waktu.</li>
+</ul></li>
+<li><strong><code>evaluate</code></strong>: &quot;loket&quot; untuk bertanya nilai
+jadwal ke evaluator resmi. Setiap jadwal yang ditanyakan memakai 1
+FE.</li>
+<li><strong><code>rng</code></strong>: pengacak resmi (seed dari
+judge).</li>
+<li><strong>Yang harus dikembalikan:</strong> untuk setiap task,
+<strong>VM mana</strong> dan <strong>urutan ke berapa</strong> di
+antrean VM itu.</li>
+</ul>
+<p><strong>Persiapan (L1280–1325):</strong></p>
+<ol type="1">
+<li>Catat batas waktu: berhenti di 80% waktu hitung dan 90% waktu
+nyata.</li>
+<li>Tentukan soal ini &quot;ketat&quot; atau &quot;biasa&quot; (L1287). Contoh: 12.000 / 600
+= 20 &gt; 8, jadi <strong>biasa</strong>.</li>
+<li>Untuk setiap task, buat <strong>daftar VM yang boleh</strong> (RAM
+VM ≥ kebutuhan task) (L1292). Mulai sekarang task <strong>hanya pernah
+ditaruh di VM dari daftar ini</strong>, jadi jadwal pasti sah.</li>
+<li>Siapkan buku catatan: jadwal yang sudah pernah dikirim (supaya tidak
+dobel), jadwal terbaik, dan kumpulan calon jawaban akhir.</li>
+</ol>
+<h2 id="langkah-1--tebak-durasi-setiap-task-l1330-fungsi-l88147--0-fe">LANGKAH
+1 — Tebak durasi setiap task (L1330, fungsi L88–147) — 0 FE</h2>
+<ul>
+<li>Masalahnya, <code>est_length</code> (perkiraan pengirim) sering
+meleset; task pendek sering ditulis terlalu panjang.</li>
+<li>Kita punya <strong>tabel kalibrasi</strong> publik yang berisi
+&quot;untuk task seukuran ini, biasanya durasi aslinya sekian kali
+perkiraan&quot;.</li>
+<li><strong>Yang terjadi pada task:</strong> setiap task mendapat dua
+angka:
+<ul>
+<li><strong>perkiraan durasi</strong> (<code>mean</code>);</li>
+<li><strong>seberapa tidak yakin</strong> kita (<code>var</code>).</li>
+</ul></li>
+<li>Seed-nya tetap, jadi hasil tebakan selalu sama di setiap run.</li>
+</ul>
+<h2 id="langkah-2--susun-6-jadwal-awal-dengan-heuristik-l1332-fungsi-l708736--0-fe">LANGKAH
+2 — Susun 6 jadwal awal dengan heuristik (L1332, fungsi L708–736) — 0
+FE</h2>
+<p><strong>Task diurutkan dengan 3 cara:</strong></p>
+<ul>
+<li><strong>EDD</strong> (Earliest Due Date): deadline terdekat
+dulu.</li>
+<li><strong>LPT</strong> (Longest Processing Time first): task
+terpanjang dulu.</li>
+<li><strong>SPT</strong> (Shortest Processing Time first): task
+terpendek dulu.</li>
+</ul>
+<p><strong>Lalu task ditaruh satu per satu ke VM:</strong></p>
+<ul>
+<li><code>edd_mct</code>, <code>lpt_mct</code>, <code>spt_mct</code>:
+setiap task ditaruh di VM yang membuatnya <strong>paling cepat
+selesai</strong> (MCT, Minimum Completion Time).</li>
+<li><code>cg_bal</code>, <code>cg_cost</code>: ditaruh di VM dengan skor
+gabungan terbaik (makespan + biaya + beban + telat). Satu versi
+seimbang, satu versi hemat biaya.</li>
+<li><code>min_cost</code> (hanya kalau ada batas biaya): task ditaruh di
+VM termurah.</li>
+</ul>
+<p><strong>Setelah task dibagi, antrean setiap VM dirapikan dengan
+Moore-Hodgson:</strong></p>
+<ol type="1">
+<li>Urutkan task menurut deadline.</li>
+<li>Kalau ada task yang bakal telat, <strong>task paling lama dipindah
+ke ujung antrean</strong>.</li>
+</ol>
+<p>Hasilnya: jumlah task telat di VM itu paling sedikit.</p>
+<h2 id="langkah-3--rapikan-1-jadwal-dan-kirim-l13331343--1-fe">LANGKAH 3
+— Rapikan 1 jadwal dan kirim (L1333–1343) — 1 FE</h2>
+<ol type="1">
+<li>Keenam jadwal dinilai di <strong>model tiruan</strong> (Digital
+Twin, kalkulator nilai buatan sendiri), lalu dipilih yang terbaik
+(L1334).</li>
+<li>Jadwal itu diperbaiki singkat dengan SA (Simulated Annealing) selama
+±2% waktu (L1335), lalu dirapikan (L1336).</li>
+<li><strong>Dikirim ke evaluator: 1 FE</strong> (L1343).</li>
+</ol>
+<p><strong>Tujuannya:</strong> sejak awal sudah ada jawaban sah, jadi
+kalau terjadi apa-apa tetap ada yang dikembalikan.</p>
+<h2 id="langkah-4--ukur-durasi-asli-task-l13481393-fungsi-l817977--inti-algoritma">LANGKAH
+4 — UKUR durasi asli task (L1348–1393, fungsi L817–977) — inti
+algoritma</h2>
+<p><strong>Batas jatah ukur:</strong> 9,4% jatah − yang sudah terpakai −
+6. Contoh: 0,094 × 12.000 = 1.128 → ±1.121 FE. Soal biasa biasanya cukup
+±3–7%.</p>
+<p><strong>4a. Pilih VM uji</strong> (L834–839).</p>
+<ul>
+<li>Untuk setiap ukuran RAM (1, 2, 4, 8 GB) dipilih 1 VM yang
+<strong>paling lambat</strong>. Di VM lambat, efek setiap task paling
+terasa.</li>
+<li>Setiap task diukur di VM uji terkecil yang muat untuknya
+(L841–848).</li>
+</ul>
+<p><strong>4b. Pilih task yang diukur</strong> (L859–871).</p>
+<ul>
+<li>Task terbesar didahulukan.</li>
+<li>Task yang <strong>terlalu kecil dilewati</strong> (L864): efeknya ke
+nilai lebih kecil dari pembulatan 4 angka, jadi tidak akan
+terlihat.</li>
+<li>Task kecil ini tetap memakai tebakan Langkah 1.</li>
+</ul>
+<p><strong>4c. Susun jadwal dasar</strong> (L884–935):</p>
+<ol type="1">
+<li><strong>1 VM dikosongkan</strong> (<code>z_empty</code>) sebagai
+titik nol tetap untuk hitungan ketimpangan beban.</li>
+<li>Task lain dibagi ke VM-VM biasa.</li>
+<li><strong>VM uji diberi pemberat:</strong> task-task (yang sudah
+terukur didahulukan) dipindah ke VM uji sampai VM itu ≥ 1,85× lebih lama
+dari VM lain. Sekarang <strong>VM uji pasti yang paling akhir
+selesai</strong>.</li>
+</ol>
+<p><strong>4d. Buat jadwal uji</strong> (L940–951). Untuk <strong>setiap
+task target</strong>, dibuat 1 jadwal yang sama persis dengan jadwal
+dasar, kecuali <strong>task itu dipindah ke ujung VM uji</strong>.</p>
+<p><strong>4e. Kirim semuanya sekaligus</strong> (L953–955): 1 jadwal
+dasar + 1 jadwal uji per task. Contoh: 300 task di tingkat ini = 301
+FE.</p>
+<p><strong>4f. Hitung balik</strong> (L742–814):</p>
+<ol type="1">
+<li>Selisih nilai (jadwal uji − jadwal dasar) hanya disebabkan oleh task
+itu.</li>
+<li>Durasi asli dicari dengan <strong>metode Newton</strong>: tebak
+durasi → model menghitung selisihnya → bandingkan dengan selisih asli →
+betulkan tebakan, 5 kali.</li>
+<li>Hasil dipakai hanya kalau selisihnya ≥ 3,5× langkah pembulatan
+(L805). Kalau tidak, task tetap memakai tebakan.</li>
+</ol>
+<ul>
+<li><strong>Yang terjadi pada task:</strong> perkiraan durasinya diganti
+<strong>durasi hasil ukur</strong>, dengan kesalahan median
+±0,25–1%.</li>
+<li>Proses diulang untuk tingkat RAM berikutnya (SMALL → MEDIUM → LARGE
+→ XLARGE).</li>
+<li><strong>4g.</strong> Setelah semua tingkat selesai, hitung balik
+<strong>diulang 2×</strong> dengan data yang sama (L968–975). Tidak ada
+FE tambahan; tujuannya supaya angka makin akurat.</li>
+</ul>
+<p><strong>Khusus soal KETAT (L1358–1391):</strong></p>
+<ul>
+<li>Jatah ukur 9,4% belum cukup untuk semua task. Contoh: 1.500 FE →
+maks ±141 FE untuk 300 task.</li>
+<li>Kalau masih ≥ 12 task penting belum terukur:
+<ol type="1">
+<li>Jalankan 2 SA dengan data yang sudah ada, lalu <strong>kirim 2
+jadwal sebelum jatah terpakai 10%</strong> (L1375). Tujuannya supaya
+nilai E (Efficiency) di titik cek 10% sudah bagus.</li>
+<li><strong>Gelombang 2:</strong> ukur task sisanya sampai jatah
+terpakai ±25% (L1386–1390).</li>
+</ol></li>
+</ul>
+<h2 id="langkah-5--5-simulated-annealing-di-model-tiruan-l13991434--0-fe">LANGKAH
+5 — 5× Simulated Annealing di model tiruan (L1399–1434) — 0 FE</h2>
+<p>Sekarang durasi sudah (hampir) benar, jadi model tiruan menjadi
+akurat. <strong>Semua pencarian berikut gratis</strong> (tidak memakai
+FE).</p>
+<p><strong>Lima variasi (L1413–1419):</strong></p>
+<table>
+<thead>
+<tr class="header">
+<th>Nama</th>
+<th>Mulai dari</th>
+<th>Bedanya</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>sa_exact</code></td>
+<td>jadwal awal terbaik</td>
+<td>sedikit cadangan untuk ketidakpastian</td>
+</tr>
+<tr class="even">
+<td><code>sa_det</code></td>
+<td><code>lpt_mct</code></td>
+<td>anggap durasi pasti</td>
+</tr>
+<tr class="odd">
+<td><code>2ph_2.8</code></td>
+<td>jadwal awal terbaik untuk deadline</td>
+<td><strong>sangat peduli deadline</strong> (bobot ×2,8), lalu dirapikan
+dengan ×1,75</td>
+</tr>
+<tr class="even">
+<td><code>2ph_4.5</code></td>
+<td><code>edd_mct</code></td>
+<td>lebih peduli deadline lagi (×4,5), lalu dirapikan dengan ×1,75</td>
+</tr>
+<tr class="odd">
+<td><code>sa_rob1</code></td>
+<td><code>cg_bal</code></td>
+<td>sangat hati-hati (cadangan besar)</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Apa yang terjadi pada task di dalam SA (L1113–1158)? Diulang
+ribuan sampai jutaan kali:</strong></p>
+<ol type="1">
+<li><strong>Pilih perubahan kecil</strong> (L1010–1107):
+<ul>
+<li><strong>pindah</strong> 1 task ke VM lain (disisipkan sesuai
+deadline);</li>
+<li><strong>tukar</strong> 2 task antar-VM (sering dipilih yang
+panjangnya mirip);</li>
+<li><strong>ubah urutan</strong> task di dalam 1 VM.</li>
+<li>Setelah 35% waktu, sebagian langkah dibuat
+<strong>bertujuan</strong>: pindah task dari VM tersibuk ke VM paling
+ringan, tukar task VM sibuk ↔︎ VM sepi, majukan task yang telat, jalankan
+Moore-Hodgson di VM yang ada telatnya, atau pindah task dari VM mahal ke
+VM murah kalau biaya mendekati batas.</li>
+</ul></li>
+<li><strong>Nilai di model.</strong> Hanya 1–2 VM yang berubah yang
+dihitung ulang, jadi sangat cepat.</li>
+<li><strong>Terima atau tolak:</strong>
+<ul>
+<li>lebih baik → <strong>terima</strong>;</li>
+<li>lebih jelek → <strong>kadang</strong> diterima (peluangnya makin
+kecil seiring &quot;suhu&quot; turun).</li>
+<li>Tujuannya supaya tidak terjebak di jadwal &quot;lumayan&quot;.</li>
+</ul></li>
+<li>Di awal, VM yang <em>hampir</em> paling lama juga ikut dihitung
+(<code>smooth</code>), supaya beban diratakan ke semua VM. Efek ini
+hilang di 55% waktu.</li>
+</ol>
+<p><strong>Setelah SA, dirapikan tanpa acak (polish, L1161–1245), maks 4
+putaran:</strong></p>
+<ol type="1">
+<li>setiap task dicoba di semua VM yang boleh, lalu ditaruh di posisi
+terbaik;</li>
+<li>coba tukar pasangan task antara 4 VM tersibuk dan 6 VM tersepi;</li>
+<li>Moore-Hodgson di semua VM.</li>
+</ol>
+<p>Berhenti kalau sudah tidak ada perbaikan.</p>
+<h2 id="langkah-6--kirim-5-hasil-ambil-titik-mulai-l14361458--5-fe">LANGKAH
+6 — Kirim 5 hasil, ambil titik mulai (L1436–1458) — 5 FE</h2>
+<ul>
+<li>Kelima jadwal dikirim sekaligus (L1437).</li>
+<li>Semua hasilnya dicatat sebagai <strong>calon jawaban akhir</strong>,
+termasuk perkiraan keterlambatannya.</li>
+<li>Jadwal dengan nilai asli terbaik menjadi <strong>jadwal
+aktif</strong> untuk Langkah 7.</li>
+<li>Untuk soal biasa, semua ini terjadi <strong>sebelum jatah terpakai
+10%</strong>, jadi nilai E tinggi.</li>
+</ul>
+<p><strong>Cek kejujuran model (L1483–1485):</strong> bandingkan nilai
+model dengan nilai asli. Kalau meleset &gt; 2,5% (misalnya kecepatan VM
+ternyata berbeda dari spesifikasi), Langkah 7 akan lebih banyak mencoba
+acak dan pemilihan akhir di Langkah 9 dimatikan.</p>
+<h2 id="langkah-7--perbaiki-sedikit-sedikit-dengan-sisa-jatah-l14871626">LANGKAH
+7 — Perbaiki sedikit-sedikit dengan sisa jatah (L1487–1626)</h2>
+<p>Diulang sampai jatah atau waktu habis. Setiap putaran:</p>
+<ol type="1">
+<li><strong>Buat 3–4× calon perubahan</strong> pada jadwal aktif
+(pindah/tukar/urutan, selang-seling acak dan bertujuan). Semuanya
+dinilai di model (gratis).</li>
+<li><strong>Pilih yang dikirim:</strong> k calon terbaik menurut model,
+ditambah beberapa acak supaya tidak 100% percaya model (L1560–1574).
+<ul>
+<li>k = 10 untuk soal ketat, 20 untuk soal biasa, 28 untuk ≥ 800 task.
+Bisa dinaikkan sampai 96 kalau waktu mepet (L1494–1507).</li>
+</ul></li>
+<li><strong>Kirim k jadwal (k FE)</strong> (L1576).</li>
+<li><strong>Kalau ada yang lebih baik menurut evaluator:</strong>
+<ul>
+<li>kalau ≥ 2 perubahan membaik dan menyentuh VM yang berbeda,
+<strong>coba gabungkan</strong> 2/4/8 perubahan menjadi 1 jadwal, lalu
+kirim 1–3 FE (L1601);</li>
+<li>pakai gabungan kalau lebih bagus; kalau tidak, pakai perubahan
+tunggal terbaik.</li>
+</ul></li>
+<li><strong>Kalau nilainya sama persis</strong> (karena pembulatan 4
+angka) tapi model bilang lebih baik, tetap pindah (<em>plateau
+walk</em>, L1617–1625). Perbaikan kecil yang tidak terlihat lama-lama
+terkumpul.</li>
+<li>Di 12% terakhir, model diganti ke versi yang lebih peduli deadline
+(L1510–1513).</li>
+</ol>
+<p><strong>Yang terjadi pada task:</strong> task terus dipindah atau
+ditukar sedikit demi sedikit. Setiap perubahan <strong>dibuktikan dulu
+ke evaluator asli</strong> sebelum dipakai.</p>
+<h2 id="langkah-8--sapuan-akhir-anti-telat-l15161558--maks-7-fe">LANGKAH
+8 — Sapuan akhir anti-telat (L1516–1558) — maks 7 FE</h2>
+<p>Dijalankan sekali saat jatah &gt; 51% dan progres ≥ 86%, hanya kalau
+soal punya deadline. Calon yang dibuat:</p>
+<ul>
+<li><strong>4 jadwal:</strong> jadwal aktif + Moore-Hodgson dengan 4
+tingkat kelonggaran deadline (0,86 / 0,95 / 1,00 / 1,12);</li>
+<li><strong>2 jadwal:</strong> perapian ulang jadwal paling seimbang
+dari Langkah 6;</li>
+<li><strong>1 jadwal:</strong> SA dua fase singkat (deadline ×3,8, lalu
+dirapikan).</li>
+</ul>
+<p>Semuanya dikirim (maks 7 FE) dan masuk ke calon jawaban akhir.
+Langkah ini terjadi <strong>setelah titik cek 50%</strong>, jadi tidak
+mengganggu nilai E.</p>
+<h2 id="langkah-9--pilih-jawaban-akhir-dan-kembalikan-l16321654--0-fe">LANGKAH
+9 — Pilih jawaban akhir dan kembalikan (L1632–1654) — 0 FE</h2>
+<ul>
+<li><strong>Bawaannya:</strong> jadwal dengan nilai asli terbaik.</li>
+<li><strong>Pemilihan seimbang</strong> hanya aktif kalau ada deadline,
+≥ 35% task terukur, dan model tidak meleset &gt; 2,5%:
+<ul>
+<li>Dari calon yang nilainya <strong>paling banyak 1,05% lebih
+jelek</strong> dari juara, pilih yang <strong>nilai + 0,26 × perkiraan
+keterlambatan</strong> paling kecil.</li>
+<li>Artinya, kita rela rugi sedikit di kualitas (Q) demi task telat jauh
+lebih sedikit, sehingga kepatuhan (K) naik.</li>
+</ul></li>
+<li>Catatan log ditulis ke stderr, bukan stdout (stdout khusus untuk
+komunikasi dengan judge).</li>
+<li><strong>Dikembalikan</strong> (L1654): untuk setiap task,
+<code>assign</code> = nomor VM dan <code>prio</code> = urutan 0, 1, 2, …
+di antrean VM itu.</li>
+</ul>
+<hr />
+<h2 id="contoh-pemakaian-jatah-perkiraan">Contoh pemakaian jatah
+(perkiraan)</h2>
+<table>
+<thead>
+<tr class="header">
+<th>Langkah</th>
+<th>Soal biasa (600 task, 12.000 FE)</th>
+<th>Soal ketat (300 task, 1.500 FE)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>3. Jadwal pertama</td>
+<td>1</td>
+<td>1</td>
+</tr>
+<tr class="even">
+<td>4. Ukur gelombang 1</td>
+<td>±400–800 (selesai &lt; 9,4%)</td>
+<td>maks ±134</td>
+</tr>
+<tr class="odd">
+<td>4. 2 jadwal SA</td>
+<td>—</td>
+<td>2 (sebelum 10% = 150)</td>
+</tr>
+<tr class="even">
+<td>4. Ukur gelombang 2</td>
+<td>—</td>
+<td>sampai ±367 (sebelum 25% = 375)</td>
+</tr>
+<tr class="odd">
+<td>6. 5 hasil SA</td>
+<td>5 (sebelum 10%)</td>
+<td>5 (sebelum 25%)</td>
+</tr>
+<tr class="even">
+<td>7. Perbaikan</td>
+<td>sisa jatah (bisa berhenti lebih awal karena waktu)</td>
+<td>sisa ±1.100</td>
+</tr>
+<tr class="odd">
+<td>8. Sapuan akhir</td>
+<td>≤ 7</td>
+<td>≤ 7</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Inti jawabannya kalau ditanya &quot;kenapa urutannya
+begini&quot;:</strong></p>
+<ol type="1">
+<li>Ukur dulu, karena tanpa durasi yang benar pencarian apa pun salah
+arah.</li>
+<li>Cari di model gratis, karena jatah tanya terbatas.</li>
+<li>Cek ke evaluator di akhir, karena model tetap bisa sedikit
+meleset.</li>
+<li>Patuhi titik cek 10/25/50%, karena di situ nilai E diukur.</li>
+</ol>
+<h1 id="cheatsheet-ujian-lisan--kelompok-c-6--multitierid-mhsa-c6--submission-203--nilai-96-a">CHEATSHEET
+UJIAN LISAN — Kelompok C-6 · <code>MultiTierID-MHSA-C6</code> ·
+Submission #203 · Nilai 96 (A)</h1>
+<p><strong>Arti nama (kemungkinan besar):</strong> MultiTier
+IDentification + Moore-Hodgson + Simulated Annealing, Kelompok C-6.
+Singkatnya: &quot;mengukur durasi di beberapa tingkat VM, lalu mengatur
+jadwal dengan Moore-Hodgson dan Simulated Annealing&quot;. <em>Kepanjangan
+&quot;MHSA&quot; tidak tertulis di kode maupun dokumen. Konfirmasikan ke Anggota 1
+(pembuat nama).</em></p>
+<p><strong>Skor resmi #203:</strong> Nilai <strong>96 (A)</strong>
+(angka mentah 95,91)</p>
+<ul>
+<li><strong>Q</strong> (Quality, kualitas) 98,13</li>
+<li><strong>S</strong> (Stability, konsistensi) 100</li>
+<li><strong>E</strong> (Efficiency, kecepatan dapat solusi bagus)
+97,63</li>
+<li><strong>K</strong> (Kepatuhan deadline/batas) 82,60</li>
+<li>Dijalankan pada 9 soal rahasia × 3 seed = 27 run.</li>
+</ul>
+<p><strong>File:</strong>
+<code>submissions/v06_multitier_id_mhsa_c6.py</code> · 1658 baris ·
+hanya pustaka bawaan Python (tanpa numpy) · kategori
+<strong>Hybrid</strong>.</p>
+<hr />
+<h2 id="a-pembukaan-30-detik">A. PEMBUKAAN 30 DETIK</h2>
+<blockquote>
+<p>&quot;Masalah utamanya, kita <strong>tidak tahu berapa lama sebenarnya
+setiap task</strong>. Perkiraannya bisa meleset sampai 3–5 kali.
+Evaluator resmi juga cuma memberi satu angka nilai, dan kita hanya boleh
+bertanya ke evaluator sebanyak jatah tertentu (FE, Function Evaluation).
+Jadi algoritma kami <strong>mengukur dulu durasi asli</strong> task
+dengan jadwal uji khusus; kesalahannya tinggal sekitar 1%. Setelah
+durasinya tahu, kami menyusun jadwal di <strong>model tiruan buatan
+sendiri</strong> yang gratis dipakai, dengan Simulated Annealing dan
+aturan anti-telat Moore-Hodgson. Sisa jatah tanya dipakai untuk
+memperbaiki jadwal sedikit demi sedikit, langsung dicek ke evaluator.
+Hasilnya nilai 96, dan hasil antar-run sangat stabil.&quot;</p>
+</blockquote>
+<h2 id="b-pertanyaan-umum-1--kenapa-pilih-algoritma-itu">B. PERTANYAAN
+UMUM 1 — &quot;Kenapa pilih algoritma itu?&quot;</h2>
+<ol type="1">
+<li><strong>Masalahnya ada di data, bukan di cara mencarinya.</strong>
+<ul>
+<li>Track B sudah mencoba beberapa cara mencari: SA + LS (Simulated
+Annealing + Local Search), Tabu Search, dan SA multi-skenario. Semuanya
+mentok di nilai <strong>87</strong>.</li>
+<li>Begitu SA diberi <strong>durasi yang benar</strong>, kualitas
+langsung 96–99.</li>
+<li>Kesimpulan: yang perlu diperbaiki adalah <strong>pengetahuan tentang
+durasi</strong>, bukan algoritma pencariannya.</li>
+</ul></li>
+<li><strong>Kenapa SA, bukan GA (Genetic Algorithm) atau PSO (Particle
+Swarm Optimization)?</strong>
+<ul>
+<li>SA cukup mengurus 1 jadwal. Setiap perubahan kecil bisa dinilai
+sangat cepat di model kita (hanya VM yang berubah yang dihitung ulang,
+L408), jadi jutaan percobaan <strong>tidak memakai jatah
+FE</strong>.</li>
+<li>GA butuh populasi besar dan banyak evaluasi.</li>
+<li>Materi minggu 12 juga bilang GA bisa kalah dari heuristik sederhana
+kalau populasi awalnya acak dan generasinya sedikit.</li>
+</ul></li>
+<li><strong>Kenapa hybrid (gabungan)?</strong> Sesuai materi minggu 12,
+setiap bagian menutup kelemahan bagian lain:
+<ul>
+<li><strong>Heuristik</strong> cepat memberi jadwal awal, tapi tidak
+pernah merevisi keputusan. Kita pakai EDD-MCT, LPT-MCT, SPT-MCT,
+Composite Greedy, dan min_cost:
+<ul>
+<li>EDD = Earliest Due Date, deadline terdekat dulu;</li>
+<li>MCT = Minimum Completion Time, pilih VM yang membuat task paling
+cepat selesai;</li>
+<li>LPT/SPT = task terpanjang/terpendek dulu.</li>
+</ul></li>
+<li><strong>Metaheuristik SA</strong> menjelajah banyak
+kemungkinan.</li>
+<li><strong>Local search</strong> (pindah task, tukar task,
+Moore-Hodgson) merapikan VM yang paling sibuk.</li>
+</ul></li>
+<li><strong>Termasuk jenis hybrid apa (taksonomi Talbi)?</strong>
+<ul>
+<li>Utamanya <strong>HRH</strong> (High-level Relay Hybrid): algoritma
+dijalankan berurutan, hasil satu jadi bahan berikutnya (heuristik → SA →
+perapian → local search).</li>
+<li>Ada sisipan <strong>LRH</strong> (Low-level Relay Hybrid): di dalam
+langkah SA kadang dipanggil Moore-Hodgson (L1090–1095).</li>
+<li>Dalam 5 pola hybrid materi, paling dekat ke <strong>pola B</strong>
+(heuristik → metaheuristik) ditambah local search.</li>
+</ul></li>
+</ol>
+<h2 id="c-pertanyaan-umum-2--prosesnya-gimana-kok-bisa-dapat-96">C.
+PERTANYAAN UMUM 2 — &quot;Prosesnya gimana kok bisa dapat 96?&quot;</h2>
+<table>
+<thead>
+<tr class="header">
+<th>Submission</th>
+<th>Nilai</th>
+<th>Yang ditambahkan</th>
+<th>Efeknya</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>#61 <code>MHS-CalHybrid</code></td>
+<td>83</td>
+<td>Tebakan awal durasi dari tabel kalibrasi + heuristik +
+Moore-Hodgson</td>
+<td>Titik awal</td>
+</tr>
+<tr class="even">
+<td>#66 <code>OP-CalHybrid</code></td>
+<td>85</td>
+<td>Ringkas format kiriman + teknik tebak dari evaluator</td>
+<td>Naik sedikit</td>
+</tr>
+<tr class="odd">
+<td>#156 Track B v2</td>
+<td>87</td>
+<td>Model tiruan + SA + local search</td>
+<td>Nilai A pertama</td>
+</tr>
+<tr class="even">
+<td>#161 <code>MeasuredSA-LS</code> (Track B v3)</td>
+<td>92</td>
+<td><strong>Tahap mengukur durasi asli</strong> (1 VM uji)</td>
+<td>Kualitas 87,5 → 94,2</td>
+</tr>
+<tr class="odd">
+<td><strong>#203 (final)</strong></td>
+<td><strong>96</strong></td>
+<td>Ukur di 3 tingkat VM + VM kosong sebagai acuan + ukur 2 gelombang +
+SA dua fase untuk deadline + Moore-Hodgson</td>
+<td>E +7, Q +4, K +4, S 100</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Cara kerja tim:</strong></p>
+<ol type="1">
+<li>Setiap versi diuji di 6 soal latihan × 3 seed (18 run).</li>
+<li>Dicari komponen mana yang lemah (Q/S/E/K).</li>
+<li>Ditambah <strong>satu perbaikan per putaran</strong>, lalu diuji
+ulang. Ini disebut <em>ablasi</em>: membuktikan sumbangan tiap
+fitur.</li>
+<li>Ada juga 5 uji ekstrem: soal sangat besar, jatah sangat ketat, ada
+batas biaya, tanpa deadline, dan kecepatan VM yang dibuat meleset.</li>
+</ol>
+<p><strong>Kenapa #161 (92) bisa naik ke #203 (96)? Tiga kelemahan dan
+perbaikannya:</strong></p>
+<ol type="1">
+<li><em>Task yang butuh RAM &gt; 2 GB tidak bisa diukur.</em> →
+Diperbaiki dengan <strong>VM uji di setiap ukuran RAM</strong> (3
+tingkat).</li>
+<li><em>Hasil ukur bisa meleset −17% sampai +24%,</em> karena VM paling
+ringan berganti-ganti. → Diperbaiki dengan <strong>satu VM
+dikosongkan</strong> sebagai titik nol tetap.</li>
+<li><em>Di soal berjatah ketat, jadwal bagus baru dikirim setelah titik
+cek 10%,</em> jadi nilai E rendah. → Diperbaiki dengan
+<strong>pengukuran dibatasi 9,4% dari jatah</strong>, lalu 2 jadwal
+langsung dikirim sebelum titik 10% (L1375).</li>
+</ol>
+<h2 id="d-alur-program-solve-l12791654--4-tahap">D. ALUR PROGRAM
+<code>solve()</code> (L1279–1654) — 4 TAHAP</h2>
+<table>
+<thead>
+<tr class="header">
+<th>Tahap</th>
+<th>Baris</th>
+<th>Jatah tanya (FE)</th>
+<th>Yang dilakukan</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1. Jadwal awal</td>
+<td>L1328–1343</td>
+<td><strong>1</strong></td>
+<td>Tebak durasi dari tabel kalibrasi → buat 5–6 jadwal heuristik →
+perbaiki singkat dengan SA → kirim 1 jadwal (supaya sejak awal sudah
+punya jawaban sah)</td>
+</tr>
+<tr class="even">
+<td>2A. Ukur gelombang 1</td>
+<td>L1346–1383</td>
+<td>maks <strong>9,4%</strong> jatah</td>
+<td>Ukur durasi task dengan jadwal uji. Kalau jatah ketat: langsung
+kirim 2 jadwal SA <strong>sebelum titik cek 10%</strong></td>
+</tr>
+<tr class="odd">
+<td>2B. Ukur gelombang 2</td>
+<td>L1385–1393</td>
+<td>sampai ±25% jatah</td>
+<td>Hanya untuk soal berjatah ketat yang masih banyak task belum
+terukur</td>
+</tr>
+<tr class="even">
+<td>3. Lima SA</td>
+<td>L1396–1461</td>
+<td><strong>5</strong> (L1437)</td>
+<td>Jalankan 5 variasi SA di model tiruan (gratis), masing-masing
+dirapikan, lalu kirim 5 hasilnya sekaligus</td>
+</tr>
+<tr class="odd">
+<td>4. Perbaikan akhir</td>
+<td>L1464–1628</td>
+<td>sisa jatah</td>
+<td>Model memilih calon perubahan terbaik → dicek ke evaluator → diambil
+kalau lebih baik</td>
+</tr>
+<tr class="even">
+<td>Pilih jawaban akhir</td>
+<td>L1630–1654</td>
+<td>0</td>
+<td>Boleh pilih jadwal yang fitness-nya sedikit lebih jelek (≤ 1,05%)
+asal task telatnya lebih sedikit</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Tempat bertanya ke evaluator:</strong></p>
+<ul>
+<li>Panggilan <code>evaluate()</code> asli hanya ada di <strong>1 baris:
+L1318</strong>, di dalam fungsi pembungkus <code>evaluate_batch</code>
+(L1308).</li>
+<li>Pembungkus itu dipanggil dari 7 tempat: L1343, L955, L1375, L1437,
+L1548, L1576, L1601.</li>
+<li>Jadwal yang pernah dikirim dicatat (<code>seen</code>, L1311–1314),
+jadi jadwal kembar tidak dikirim dua kali dan jatah tidak terbuang.</li>
+</ul>
+<h2 id="e-rumus-resmi">E. RUMUS RESMI</h2>
+<p><strong>Fitness</strong> (makin kecil makin bagus):</p>
+<p>F = 0,35·M/Mn + 0,25·C/Cn + 0,10·DI + 0,30·SLA + 3·penalti</p>
+<ul>
+<li><strong>M</strong> = makespan (kapan task terakhir selesai),
+<strong>C</strong> = biaya total; Mn dan Cn adalah pembagi supaya
+skalanya sebanding.</li>
+<li><strong>DI</strong> (Degree of Imbalance) = (beban VM tersibuk −
+beban VM tersepi) ÷ rata-rata beban.</li>
+<li><strong>SLA</strong> (Service Level Agreement) = rata-rata lama
+terlambat + persentase task yang telat (dianggap telat kalau lewat &gt;
+0,05 detik).</li>
+<li><strong>Penalti</strong> = pelanggaran batas global: deadline
+keseluruhan dan plafon biaya.</li>
+<li>Nilai dari evaluator <strong>dibulatkan ke 4 angka penting</strong>.
+Jadi untuk F antara 1 dan 10, perbedaan terkecil yang terlihat adalah
+0,001.</li>
+</ul>
+<p><strong>Nilai akhir</strong> = 0,60·Q + 0,10·S + 0,15·E + 0,15·K.
+Batas nilai A adalah ≥ 86.</p>
+<ul>
+<li><strong>Q</strong> = fitness tengah (median) dari 3 seed,
+dibandingkan dengan patokan: terbaik diketahui → 100, GA → 80, heuristik
+→ 50, acak → 10.</li>
+<li><strong>S</strong> = selisih antar-seed (CV, Coefficient of
+Variation). ≤ 0,5% → 100; ≥ 5% → 0.</li>
+<li><strong>E</strong> = rata-rata kualitas jadwal terbaik <strong>saat
+jatah terpakai 10%, 25%, dan 50%</strong>.</li>
+<li><strong>K</strong> = seberapa sedikit pelanggaran (SLA + 3·penalti),
+dibandingkan patokan: paling patuh → 100, heuristik → 50, acak → 0.</li>
+</ul>
+<p><strong>CPMK</strong> (Capaian Pembelajaran Mata Kuliah):</p>
+<ul>
+<li>CPMK-1 = K (memahami metrik dan batasan);</li>
+<li>CPMK-2 = E (memakai simulator);</li>
+<li>CPMK-3 = Q + S (optimasi).</li>
+</ul>
+<h2 id="f-angka-angka-di-kode-paling-sering-ditanya">F. ANGKA-ANGKA DI
+KODE (paling sering ditanya)</h2>
+<table>
+<thead>
+<tr class="header">
+<th>Angka</th>
+<th>Baris</th>
+<th>Penjelasan sederhana</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>CPU_STOP 0.80</code>, <code>WALL_STOP 0.90</code></td>
+<td>L57–58</td>
+<td>Berhenti di 80% batas waktu hitung dan 90% batas waktu nyata, supaya
+jawaban sempat terkirim sebelum waktu habis</td>
+</tr>
+<tr class="even">
+<td><code>tight = budget/n ≤ 8</code></td>
+<td>L1287</td>
+<td>Kalau jatah tanya ≤ 8 kali per task, soalnya dianggap &quot;jatah ketat&quot;.
+Tidak melihat nama soal</td>
+</tr>
+<tr class="odd">
+<td><code>0.094·budget</code></td>
+<td>L1349</td>
+<td>Pengukuran gelombang 1 dibatasi 9,4% jatah, supaya sebelum titik cek
+10% jadwal bagus sudah terkirim</td>
+</tr>
+<tr class="even">
+<td><code>sig_est &lt; 0.0018</code></td>
+<td>L864</td>
+<td>Task yang terlalu kecil dilewati: efeknya ke nilai lebih kecil dari
+pembulatan, jadi mengukurnya buang jatah</td>
+</tr>
+<tr class="odd">
+<td><code>z_empty</code></td>
+<td>L884–893</td>
+<td>Satu VM dikosongkan sebagai titik nol tetap saat mengukur</td>
+</tr>
+<tr class="even">
+<td><code>1.85 × VM lain</code></td>
+<td>L925</td>
+<td>VM uji diberi pemberat sampai hampir 2× VM lain, supaya pasti dia
+yang paling lama</td>
+</tr>
+<tr class="odd">
+<td>Newton 5 kali, syarat <code>3.5 × quantum</code></td>
+<td>L798, L805</td>
+<td>Durasi dihitung balik dengan tebak-betulkan 5 kali; hasil dipakai
+hanya kalau efeknya ≥ 3,5× langkah pembulatan (bukan sekadar noise)</td>
+</tr>
+<tr class="even">
+<td>2× hitung ulang</td>
+<td>L969–975</td>
+<td>Setelah semua terukur, hitungan diulang 2× dengan data yang sama,
+supaya lebih akurat (tanpa tambah jatah)</td>
+</tr>
+<tr class="odd">
+<td><code>0.997·Cmax</code></td>
+<td>L340</td>
+<td>Model menganggap batas biaya 0,3% lebih rendah, sebagai cadangan
+aman kalau pengukuran sedikit meleset</td>
+</tr>
+<tr class="even">
+<td><code>smooth0 = 5</code> hilang di 55%</td>
+<td>L1114, L1134</td>
+<td>Di awal SA, VM yang <em>hampir</em> paling lama juga dianggap; di
+akhir hanya nilai asli</td>
+</tr>
+<tr class="odd">
+<td>Rasio terima 28% → 0,15%</td>
+<td>L1136, L1140</td>
+<td>&quot;Suhu&quot; SA diatur supaya awalnya sering menerima langkah jelek,
+akhirnya hampir tidak pernah</td>
+</tr>
+<tr class="even">
+<td><code>sla_mult 2.8 / 4.5</code> → <code>1.75</code></td>
+<td>L1403–1417</td>
+<td>SA dua fase: sangat peduli deadline dulu, lalu dirapikan dengan
+bobot normal</td>
+</tr>
+<tr class="odd">
+<td><code>base_k</code> 10 / 20 / 28 (maks 96)</td>
+<td>L1467, L1502</td>
+<td>Jumlah jadwal yang dikirim per putaran. Bisa diperbesar kalau waktu
+mepet</td>
+</tr>
+<tr class="even">
+<td><code>max(3k, min(84, 4k))</code></td>
+<td>L1560</td>
+<td>Setiap 1 jadwal yang dikirim dipilih dari 3–4 calon yang sudah
+dinilai model</td>
+</tr>
+<tr class="odd">
+<td><code>model_gap &gt; 0.025</code></td>
+<td>L1483–1485</td>
+<td>Kalau model meleset &gt; 2,5% dari evaluator, lebih banyak coba acak
+dan pemilihan akhir Φ dimatikan (L1637)</td>
+</tr>
+<tr class="even">
+<td><code>0.26</code> dan <code>1.05%</code></td>
+<td>L1640–1641</td>
+<td>Pemilihan akhir: boleh rugi fitness maks 1,05% demi task telat lebih
+sedikit</td>
+</tr>
+<tr class="odd">
+<td><code>prio[i] = urutan</code></td>
+<td>L537–547</td>
+<td>Urutan dikirim sebagai 0, 1, 2, …; urutannya sama, pesan lebih
+pendek</td>
+</tr>
+</tbody>
+</table>
+<h1 id="kartu-jawaban--20-soal-paling-mungkin">KARTU JAWABAN — 20 SOAL
+PALING MUNGKIN</h1>
+<blockquote>
+<p><strong>Cara dapat skor 3:</strong> (1) jawab intinya 1 kalimat → (2)
+beri alasan dengan bahasa sederhana → (3) <strong>tunjuk baris kode atau
+angka hasil</strong>. Kalau lupa detail, <strong>tetap jawab
+intinya</strong>: diam = −5, jawaban kurang tepat masih dapat 1.
+Pengingat: FE = Function Evaluation (1× tanya nilai ke evaluator resmi),
+SA = Simulated Annealing, VM = Virtual Machine, L123 = baris ke-123.</p>
+</blockquote>
+<h2 id="i-source-code">I. SOURCE CODE</h2>
+<p><strong>1. Di baris mana program bertanya ke evaluator, dan berapa
+jatah (FE) yang dipakai?</strong></p>
+<ul>
+<li>Tanya ke evaluator yang asli <strong>hanya di 1 baris:
+L1318</strong>, di dalam fungsi pembungkus <code>evaluate_batch</code>
+(L1308).</li>
+<li>Aturannya: <strong>1 jadwal yang dikirim = 1 FE</strong>.</li>
+<li>Pembungkus itu dipanggil dari 7 tempat:</li>
+</ul>
+<table>
+<thead>
+<tr class="header">
+<th>Baris</th>
+<th>Untuk apa</th>
+<th>FE</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>L1343</td>
+<td>Jadwal pertama</td>
+<td>1</td>
+</tr>
+<tr class="even">
+<td>L955</td>
+<td>Pengukuran durasi</td>
+<td>1 jadwal dasar + 1 per task yang diukur</td>
+</tr>
+<tr class="odd">
+<td>L1375</td>
+<td>2 jadwal SA, khusus soal jatah ketat</td>
+<td>2</td>
+</tr>
+<tr class="even">
+<td>L1437</td>
+<td>Hasil 5 SA</td>
+<td>5</td>
+</tr>
+<tr class="odd">
+<td>L1548</td>
+<td>Sapuan akhir</td>
+<td>maks 7</td>
+</tr>
+<tr class="even">
+<td>L1576</td>
+<td>Perbaikan akhir per putaran</td>
+<td>10/20/28, bisa sampai 96</td>
+</tr>
+<tr class="odd">
+<td>L1601</td>
+<td>Gabungan langkah (combo)</td>
+<td>1–3</td>
+</tr>
+</tbody>
+</table>
+<p><strong>2. Bagaimana supaya jatah FE tidak terbuang?</strong></p>
+<ul>
+<li>Setiap jadwal yang pernah dikirim dicatat sidik jarinya (hash) di
+<code>seen</code> (L1311–1314). Jadwal kembar tidak dikirim lagi.</li>
+<li>Jumlah kiriman dipotong supaya tidak melebihi sisa jatah
+(L1317).</li>
+<li>Kalau jatah habis, programnya tidak error karena &quot;jatah habis&quot;
+ditangkap (L1627), lalu jadwal terbaik tetap dikembalikan.</li>
+</ul>
+<p><strong>3. Apa itu Digital Twin? Kenapa tidak pakai
+<code>problem.surrogate()</code> bawaan?</strong></p>
+<ul>
+<li>Digital Twin = <strong>kalkulator tiruan evaluator buatan kami
+sendiri</strong> (L171–534). Bisa dipakai ribuan kali per detik tanpa
+memakai jatah FE.</li>
+<li><code>surrogate()</code> bawaan memakai perkiraan durasi yang mentah
+(sering salah) dan selalu menghitung ulang seluruh jadwal.</li>
+<li>Punya kami memakai durasi <strong>hasil ukur</strong>. Kalau hanya
+1–2 VM yang berubah, <strong>hanya VM itu yang dihitung ulang</strong>
+(<code>try_change</code>, L408). Data VM tersibuk dan tersepi disimpan
+(3 teratas dan 3 terbawah), jadi tidak perlu mencari ulang.</li>
+</ul>
+<p><strong>4. Bagaimana tahu durasi asli task, padahal evaluator cuma
+memberi 1 angka?</strong></p>
+<ul>
+<li><em>Analogi:</em> menimbang keranjang, lalu keranjang + 1 apel.
+Selisihnya = berat apel.</li>
+<li>Satu VM dijadikan <strong>VM uji</strong>, dipilih yang paling
+lambat supaya efeknya besar. VM itu diberi <strong>pemberat</strong>
+(task-task lain) sampai ≥ 1,85× VM lain (L925), jadi dia pasti yang
+paling lama selesai.</li>
+<li>Lalu <strong>1 task dipindah ke VM uji</strong> (L950). Kenaikan
+nilai fitness = efek task itu saja.</li>
+<li>Dari selisih itu, durasi dihitung balik dengan <strong>metode
+Newton</strong> (tebak → cek → betulkan, 5 kali, L798).</li>
+<li>Hasilnya dipakai <strong>hanya kalau selisihnya cukup
+jelas</strong>, yaitu ≥ 3,5× langkah pembulatan (L805).</li>
+</ul>
+<p><strong>5. Kenapa ada satu VM dikosongkan (<code>z_empty</code>,
+L884–893)?</strong></p>
+<ul>
+<li>Rumus ketimpangan beban (DI, Degree of Imbalance) memakai &quot;VM paling
+sepi&quot;. Kalau VM paling sepi berganti-ganti selama pengukuran, hitungan
+balik jadi melenceng (−17% sampai +24%).</li>
+<li>Dengan satu VM kosong, VM paling sepi <strong>selalu dia</strong>
+(bebannya 0). Titik nolnya tetap, jadi pengukuran akurat.</li>
+<li>Buktinya: kesalahan terburuk (persentil 90) turun dari 6,62% → 1,44%
+di soal P-G-N, dan dari 15,69% → 2,41% di P-R-N.</li>
+<li>VM kosong ini <strong>hanya dipakai saat mengukur</strong>, bukan di
+jadwal akhir.</li>
+</ul>
+<p><strong>6. Kenapa VM uji dibuat 3 tingkat (SMALL → MEDIUM →
+LARGE/XLARGE)?</strong></p>
+<ul>
+<li><strong>(a) Batas RAM:</strong> task yang butuh RAM 4–8 GB tidak
+boleh masuk VM kecil. Versi sebelumnya (#161) cuma punya 1 VM uji, jadi
+task besar tidak pernah terukur.</li>
+<li><strong>(b) Lebih tajam:</strong> VM SMALL paling lambat (500 MIPS,
+Million Instructions Per Second), jadi selisih nilainya 2× lebih besar
+dan lebih mudah terbaca.</li>
+<li><strong>(c) Pemberat lebih akurat:</strong> untuk VM 2 core,
+pemberatnya memakai task yang <strong>sudah terukur</strong> dan disusun
+dari yang terpanjang (L935).</li>
+</ul>
+<p><strong>7. Apa itu Moore-Hodgson (MH) dan di mana
+dipakai?</strong></p>
+<ul>
+<li>Cara mengurutkan antrean 1 VM supaya <strong>jumlah task telat
+paling sedikit</strong>.</li>
+<li>Caranya: urutkan menurut deadline terdekat. Kalau ada yang bakal
+telat, <strong>buang task yang paling lama ke belakang</strong> antrean
+(L569–573). Satu task panjang dikorbankan supaya beberapa task pendek
+selamat.</li>
+<li>Dipakai di:
+<ul>
+<li>jadwal awal (L708–736);</li>
+<li>perapian (L1237–1242);</li>
+<li>di dalam langkah SA (L1090–1095);</li>
+<li>sapuan akhir dengan 4 variasi kelonggaran (L1525).</li>
+</ul></li>
+</ul>
+<p><strong>8. Apa isi 5 SA di tahap 3 (L1396–1461)?</strong></p>
+<ul>
+<li>3 SA biasa, bedanya di seberapa hati-hati terhadap ketidakpastian:
+<ul>
+<li><code>sa_exact</code> (sedang);</li>
+<li><code>sa_det</code> (anggap durasi pasti);</li>
+<li><code>sa_rob1</code> (sangat hati-hati).</li>
+</ul></li>
+<li>2 <strong>SA dua fase</strong>: <code>2ph_2.8</code> dan
+<code>2ph_4.5</code>. Awalnya bobot deadline dibesarkan 2,8× atau 4,5×,
+lalu dirapikan dengan bobot 1,75× (L1403–1417).</li>
+<li>Kelima hasilnya dikirim bersamaan: 5 FE di L1437.</li>
+</ul>
+<h2 id="ii-strategy-card-4-isian">II. STRATEGY CARD (4 isian)</h2>
+<p><strong>9. Ide utama algoritma?</strong> Gabungan 4 tahap:</p>
+<ol type="1">
+<li>tebak durasi dari tabel kalibrasi (tanpa jatah) + kirim 1 jadwal
+awal;</li>
+<li>ukur durasi asli dengan VM uji 3 tingkat + 1 VM kosong, dalam 2
+gelombang;</li>
+<li>5 variasi SA di model tiruan (gratis) + perapian +
+Moore-Hodgson;</li>
+<li>sisa jatah dipakai memperbaiki langsung dengan evaluator, lalu pilih
+jawaban akhir yang seimbang antara nilai dan ketepatan deadline.</li>
+</ol>
+<p><strong>10. Bagaimana memakai jatah FE dan model tiruan?</strong></p>
+<ul>
+<li><strong>Patuh titik cek nilai E:</strong> E diukur saat jatah
+terpakai 10%, 25%, 50%. Jadi jadwal bagus harus sudah dikirim sebelum
+titik itu.
+<ul>
+<li>Soal jatah longgar: semua task terukur dengan 3–7% jatah, lalu 5
+jadwal SA dikirim sebelum 10%.</li>
+<li>Soal jatah ketat: ukur maks 9,4% + 2 jadwal SA sebelum 10%, lalu
+ukur sisanya + 5 jadwal SA sebelum 25%.</li>
+</ul></li>
+<li><strong>Model menyaring dulu:</strong> setiap 1 jadwal yang dikirim
+di tahap 4 adalah yang terbaik dari 3–4 calon yang dinilai model secara
+gratis (L1560).</li>
+</ul>
+<p><strong>11. Bagaimana menangani deadline (SLA, Service Level
+Agreement), batas biaya, dan RAM?</strong></p>
+<ul>
+<li><strong>RAM:</strong> setiap task hanya boleh ditaruh di VM dari
+daftar <code>eligible_vms(i)</code> (L1292). Jadi semua jadwal pasti
+sah.</li>
+<li><strong>Deadline:</strong>
+<ul>
+<li>Moore-Hodgson di setiap VM;</li>
+<li>SA dua fase yang sangat peduli deadline;</li>
+<li>pemilihan akhir Φ = fitness + 0,26 × perkiraan keterlambatan
+(L1641).</li>
+</ul></li>
+<li><strong>Biaya:</strong>
+<ul>
+<li>ada jadwal &quot;paling murah&quot; sebagai cadangan (L722);</li>
+<li>model menganggap batas biaya 0,3% lebih rendah sebagai cadangan aman
+(L340);</li>
+<li>langkah khusus memindah task dari VM mahal ke VM murah saat biaya
+mendekati batas (L1054).</li>
+</ul></li>
+</ul>
+<p><strong>12. Deklarasi pemakaian AI (Artificial
+Intelligence)?</strong></p>
+<ul>
+<li>Kategorinya: <strong>&quot;Memakai AI untuk menghasilkan sebagian
+kode&quot;</strong>.</li>
+<li>AI dipakai sebagai teman analisis dan menulis kode. Desain,
+percobaan, dan pengecekan dikerjakan tim, dan kami bisa menjelaskan
+setiap baris.</li>
+<li>Lihat catatan di <code>README.md</code> soal nama AI yang
+dicantumkan.</li>
+</ul>
+<h2 id="iii-konsep-dasar">III. KONSEP DASAR</h2>
+<p><strong>13. Apa beda heuristik, metaheuristik, local search, dan
+hybrid?</strong> (materi minggu 12)</p>
+<ul>
+<li><strong>Heuristik:</strong> aturan praktis yang langsung menyusun 1
+jadwal, tanpa revisi. Cepat, hasilnya selalu sama. Contoh: Min-Min, MCT
+(Minimum Completion Time), EDD (Earliest Due Date).</li>
+<li><strong>Metaheuristik:</strong> mencoba banyak jadwal
+berulang-ulang, biasanya dengan unsur acak. Contoh: GA (Genetic
+Algorithm), PSO (Particle Swarm Optimization), SA.</li>
+<li><strong>Local search:</strong> perbaikan kecil di sekitar 1 jadwal
+(pindah/tukar task). Bisa terjebak di solusi &quot;lumayan&quot;.</li>
+<li><strong>Hybrid:</strong> gabungan dari yang di atas.</li>
+<li>Di kode kita: jadwal heuristik (L708) → SA (L1113) → perbaikan lokal
+(tahap 4).</li>
+</ul>
+<p><strong>14. Kenapa SA bisa keluar dari solusi yang &quot;lumayan&quot; (local
+optimum)?</strong></p>
+<ul>
+<li>SA kadang <strong>mau menerima perubahan yang lebih jelek</strong>,
+dengan peluang yang makin kecil kalau makin jelek (L1150).</li>
+<li>Peluang ini dikendalikan &quot;suhu&quot;: awalnya 28% langkah jelek diterima,
+di akhir tinggal 0,15% (L1136).</li>
+<li><em>Analogi:</em> untuk turun ke lembah yang lebih dalam, kadang
+harus mendaki bukit kecil dulu.</li>
+</ul>
+<p><strong>15. EDD, MCT, LPT itu apa?</strong></p>
+<ul>
+<li><strong>EDD</strong> (Earliest Due Date): urutkan dari deadline
+terdekat.</li>
+<li><strong>MCT</strong> (Minimum Completion Time): taruh task di VM
+yang membuatnya paling cepat selesai.</li>
+<li><strong>LPT</strong> (Longest Processing Time first): task paling
+panjang ditempatkan dulu, supaya beban lebih rata. <strong>SPT</strong>
+kebalikannya.</li>
+<li>Kita membuat jadwal awal EDD-MCT, LPT-MCT, SPT-MCT (L632,
+L708).</li>
+</ul>
+<p><strong>16. Arti M, C, DI, SLA di rumus?</strong></p>
+<ul>
+<li><strong>M</strong> (makespan) = kapan task terakhir selesai.</li>
+<li><strong>C</strong> (cost) = total biaya sewa VM.</li>
+<li><strong>DI</strong> (Degree of Imbalance) = seberapa timpang beban
+antar-VM.</li>
+<li><strong>SLA</strong> (Service Level Agreement) = seberapa banyak dan
+seberapa lama task terlambat.</li>
+<li>Bobotnya 0,35 / 0,25 / 0,10 / 0,30, ditambah 3× penalti pelanggaran
+batas.</li>
+</ul>
+<h2 id="iv-hasil-run">IV. HASIL RUN</h2>
+<p><strong>17. Kenapa nilai terendah ada di H-R1 (93,81), H-S1 (94,56),
+H-R3 (94,74), H-S2 (94,94)?</strong></p>
+<ul>
+<li>Itu soal dari data superkomputer SDSC (San Diego Supercomputer
+Center) dan data buatan (R). Ukuran task-nya sangat beragam, dan
+<strong>banyak task kecil</strong>.</li>
+<li>Efek task kecil ke nilai lebih kecil dari langkah pembulatan, jadi
+tidak bisa diukur: dilewati (L864) atau hasilnya ditolak (L805). Untuk
+task itu kita masih memakai tebakan awal.</li>
+<li>H-S2: kualitas (Q) 99,10, tapi kepatuhan (K) ≈ 71 karena
+deadline-nya bentrok dengan target makespan/biaya.</li>
+<li>H-R3 punya 1000 task dengan jatah ketat, jadi waktu hitung habis
+banyak untuk mengukur dan sisa waktu untuk SA lebih sedikit.</li>
+</ul>
+<p><strong>18. Kenapa konsistensi S = 100?</strong></p>
+<ul>
+<li>Selisih hasil antar-seed sangat kecil: rata-rata 0,12% (S = 100
+kalau ≤ 0,5%).</li>
+<li>Tebakan awal memakai seed tetap (L93).</li>
+<li>Durasi hasil ukur sama di setiap run.</li>
+<li>Perapian akhir (polish) tidak memakai acak, jadi semua seed berakhir
+di jadwal yang hampir sama.</li>
+</ul>
+<p><strong>19. Kenapa efisiensi E tinggi (97,63; versi sebelumnya
+90,62)?</strong></p>
+<ul>
+<li>E dicek saat jatah terpakai 10%, 25%, 50%.</li>
+<li>Di #203, jadwal hasil ukur + SA <strong>sudah dikirim sebelum titik
+10%</strong>: pengukuran gelombang 1 dibatasi 9,4% (L1349), lalu 2
+jadwal SA dikirim di L1375.</li>
+</ul>
+<p><strong>20. Kenapa nilai lokal 97 tapi server 96?</strong></p>
+<ul>
+<li>Selisihnya hanya 0,66 poin (96,57 vs 95,91).</li>
+<li>Server memakai 9 soal <strong>rahasia</strong> (termasuk 3 soal
+berisi 1000 task) dan lingkungan yang lebih lambat.</li>
+<li>Kode tidak pernah melihat nama soal; semua penyesuaian berdasarkan
+ukuran soal. Jadi tidak &quot;menghafal&quot; soal latihan (tidak overfit).</li>
+</ul>
+<p><strong>Bonus — &quot;Kalau ada 1 kesempatan lagi, apa yang
+diperbaiki?&quot;</strong></p>
+<ul>
+<li>Task kecil yang hasil ukurnya ditolak (L805) tetap kita ketahui
+batas atasnya. Informasi itu bisa dipakai, daripada kembali ke tebakan
+awal.</li>
+<li>Mempercepat hitung balik untuk soal 1000 task.</li>
+</ul>
+<h1 id="materi-dosen-minggu-12--15-dikaitkan-ke-kode-kita--tabel-hasil">MATERI
+DOSEN (Minggu 12 &amp; 15) DIKAITKAN KE KODE KITA + TABEL HASIL</h1>
+<h2 id="a-minggu-12--hybrid-task-scheduling">A. Minggu 12 — Hybrid Task
+Scheduling</h2>
+<p><strong>Tiga bagian dasar:</strong></p>
+<ul>
+<li><strong>Heuristik</strong> memberi jadwal awal dalam sekejap.</li>
+<li><strong>Metaheuristik</strong> menjelajah lebih luas daripada aturan
+rakus (greedy).</li>
+<li><strong>Local search</strong> memperbaiki VM (Virtual Machine) yang
+jadi penghambat.</li>
+</ul>
+<table>
+<thead>
+<tr class="header">
+<th>Pendekatan</th>
+<th>Kata materi</th>
+<th>Di kode kita</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Heuristik</td>
+<td>Aturan praktis, 1 jalur, keputusan tidak diubah lagi; cepat, hasil
+selalu sama</td>
+<td><code>build_initial_starts</code> L708: 6 jadwal awal EDD-MCT,
+LPT-MCT, SPT-MCT, CG-bal, CG-cost, min_cost</td>
+</tr>
+<tr class="even">
+<td>Metaheuristik</td>
+<td>Mencoba banyak calon berulang-ulang, ada unsur acak</td>
+<td><code>run_sa</code> L1113 (SA, Simulated Annealing)</td>
+</tr>
+<tr class="odd">
+<td>Local search</td>
+<td>Pindah/tukar kecil; bisa terjebak di solusi &quot;lumayan&quot;</td>
+<td>Perapian <code>deterministic_twin_polish</code> L1161, perbaikan
+tahap 4 L1464</td>
+</tr>
+<tr class="even">
+<td>Hybrid</td>
+<td>Gabungan; mulai dari jadwal heuristik, lalu jelajah + perbaikan</td>
+<td>Seluruh <code>solve()</code> L1279</td>
+</tr>
+</tbody>
+</table>
+<p>Singkatan pada tabel:</p>
+<ul>
+<li>EDD = Earliest Due Date (deadline terdekat dulu);</li>
+<li>MCT = Minimum Completion Time (VM yang paling cepat
+menyelesaikan);</li>
+<li>LPT/SPT = Longest/Shortest Processing Time first;</li>
+<li>CG = Composite Greedy (greedy dengan skor gabungan).</li>
+</ul>
+<p><strong>Taksonomi Talbi (cara menggabungkan algoritma):</strong></p>
+<ul>
+<li><strong>HRH</strong> (High-level Relay Hybrid): algoritma utuh
+dijalankan <strong>berurutan</strong>; hasil A jadi masukan B.</li>
+<li><strong>HTH</strong> (High-level Teamwork Hybrid): algoritma utuh
+berjalan <strong>bersamaan</strong> dan saling tukar solusi.</li>
+<li><strong>LRH</strong> (Low-level Relay Hybrid): satu algoritma
+<strong>memanggil prosedur lain di setiap langkahnya</strong>.</li>
+<li><strong>LTH</strong> (Low-level Teamwork Hybrid): operator algoritma
+lain jadi bagian dari populasi (contoh: memetic).</li>
+</ul>
+<p>→ <strong>Kita termasuk HRH:</strong> heuristik → SA → perapian →
+local search, berurutan. → Ada unsur <strong>LRH</strong>: di dalam
+langkah SA kadang dipanggil Moore-Hodgson (L1090–1095).</p>
+<p><strong>Lima pola hybrid:</strong></p>
+<ul>
+<li><strong>A.</strong> Heuristik + heuristik (tidak memenuhi syarat
+tugas).</li>
+<li><strong>B.</strong> Heuristik → metaheuristik: jadwal heuristik
+dipakai sebagai titik awal (<em>seeding</em>). Cepat konvergen, tapi
+bisa terlalu cepat puas.</li>
+<li><strong>C.</strong> Metaheuristik + metaheuristik (GA-PSO, GA-SA,
+…).</li>
+<li><strong>D.</strong> Memetic: GA (Genetic Algorithm) + local search
+di setiap anak. Hasil bagus, tapi <strong>butuh sangat banyak
+evaluasi</strong>.</li>
+<li><strong>E.</strong> Hyper-heuristic: Q-learning memilih heuristik
+mana yang dipakai.</li>
+</ul>
+<p>→ <strong>Kita paling dekat pola B + local search.</strong> SA
+dimulai dari jadwal heuristik terbaik (L1334–1335, L1416–1430). →
+<strong>Kenapa bukan memetic (D)?</strong></p>
+<ul>
+<li>Di materi, memetic butuh 12.929 evaluasi dibanding 372 untuk GA +
+seeding. Jatah kita hanya 1.500–20.000 FE (Function Evaluation).</li>
+<li>Jadi perbaikan yang &quot;mahal&quot; kita lakukan di <strong>model tiruan
+sendiri (gratis)</strong>, bukan di evaluator.</li>
+</ul>
+<p><strong>Checklist eksperimen adil (materi) → bukti kita:</strong></p>
+<ul>
+<li><strong>Ablasi</strong> (uji satu-satu fitur): setiap fitur ditambah
+per putaran dan diukur efeknya (#161 → putaran 1 → 2 → 6 → final; lihat
+dokumen 04 §3B).</li>
+<li><strong>Jatah setara:</strong> semua versi diuji dengan jatah FE
+resmi yang sama.</li>
+<li><strong>Banyak run:</strong> lokal 18 run (6 soal × 3 seed), server
+27 run. Kestabilan dilaporkan sebagai CV (Coefficient of Variation)
+0,04–0,18%.</li>
+<li><strong>Metrik lengkap:</strong> fitness memuat makespan, biaya,
+ketimpangan (DI), keterlambatan (SLA), dan penalti; nilai Q/S/E/K
+dilaporkan terpisah.</li>
+<li><strong>Waktu penjadwal ikut dihitung:</strong> program berhenti di
+80% batas waktu hitung (CPU) dan 90% waktu nyata (L57–58), dan ukuran
+kiriman menyesuaikan sisa waktu (L1495–1507).</li>
+</ul>
+<p><strong>Kunci jawaban kuis minggu 12 (bisa ditanya
+ulang):</strong></p>
+<ol type="1">
+<li>GA kalah dari Min-Min → <strong>B</strong>: populasi awal acak dan
+jumlah generasi terbatas.</li>
+<li>Local search di setiap anak GA → <strong>D</strong>: LTH
+(memetic).</li>
+<li>Memetic vs GA murni sudah adil? → <strong>B</strong>: belum, jumlah
+evaluasinya beda jauh.</li>
+<li>Makespan turun 1% tapi waktu 8× lebih lama → <strong>C</strong>:
+tergantung; analisis untung-ruginya dan uji signifikansinya.</li>
+</ol>
+<h2 id="b-minggu-15--riset-vs-industri-siapa-yang-dipakai">B. Minggu 15
+— Riset vs industri: siapa yang dipakai?</h2>
+<ul>
+<li><strong>Industri memakai heuristik.</strong> Kubernetes
+<code>kube-scheduler</code> (dipakai 82% pengguna container) bekerja
+dengan cara: <strong>saring node yang tidak layak → beri skor → pilih
+yang tertinggi</strong>.
+<ul>
+<li>Mirip kode kita: <code>eligible_vms</code> (saring berdasarkan RAM)
+→ pilih VM yang terbaik.</li>
+</ul></li>
+<li><strong>ML (Machine Learning) dipakai sebagai <em>peramal</em>,
+bukan yang menaruh task:</strong>
+<ul>
+<li>Google Autopilot meramal kebutuhan CPU/RAM; sumber daya yang
+terbuang turun dari 46% ke 23%.</li>
+<li>Azure Resource Central meramal perilaku VM.</li>
+<li><strong>Ini sama dengan ide kita:</strong> bagian &quot;meramal/mengukur
+durasi&quot; (kalibrasi + pengukuran + model tiruan) dipisah dari bagian
+&quot;menaruh task&quot; (heuristik + SA + local search).</li>
+</ul></li>
+<li><strong>DRL</strong> (Deep Reinforcement Learning, misalnya Decima):
+≥ 21% lebih baik dari heuristik, tapi masih tahap riset.</li>
+<li><strong>Metaheuristik:</strong> belum ada laporan publik dipakai
+sebagai penjadwal utama skala besar di industri, walaupun populer di
+riset. Karena itu waktu jalannya harus dihitung; kita punya pembatas
+waktu CPU/wall.</li>
+</ul>
+<h2 id="c-hasil-resmi-server-203-9-soal-rahasia--3-seed">C. HASIL RESMI
+SERVER #203 (9 soal rahasia × 3 seed)</h2>
+<p>Keterangan nama soal: <strong>H</strong> = Hidden (rahasia).</p>
+<ul>
+<li><strong>G</strong> = GoCJ (Google Cloud Jobs);</li>
+<li><strong>R</strong> = data buatan (synthetic);</li>
+<li><strong>S</strong> = SDSC (San Diego Supercomputer Center).</li>
+</ul>
+<p>&quot;Ketat&quot; = jatah FE sedikit (≤ 8 per task).</p>
+<table>
+<thead>
+<tr class="header">
+<th>Soal</th>
+<th>Jenis · jumlah task/VM · jatah</th>
+<th>Q (kualitas)</th>
+<th>Nilai</th>
+<th>Catatan</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>H-G1</td>
+<td>GoCJ · 300/20 · 1.500 ketat</td>
+<td>99,17</td>
+<td><strong>98,55</strong></td>
+<td>tertinggi</td>
+</tr>
+<tr class="even">
+<td>H-G2</td>
+<td>GoCJ · 600/40 · 12.000</td>
+<td>98,67</td>
+<td>97,00</td>
+<td></td>
+</tr>
+<tr class="odd">
+<td>H-G3</td>
+<td>GoCJ · 1000/64 · 20.000</td>
+<td>98,92</td>
+<td>96,01</td>
+<td></td>
+</tr>
+<tr class="even">
+<td>H-R1</td>
+<td>Buatan · 500/32 · 2.500 ketat</td>
+<td>96,69</td>
+<td><strong>93,81</strong></td>
+<td>terendah: banyak task kecil yang tidak terukur</td>
+</tr>
+<tr class="odd">
+<td>H-R2</td>
+<td>Buatan · 800/52 · 16.000</td>
+<td>99,44</td>
+<td>97,48</td>
+<td>task RAM besar kini terukur (3 tingkat)</td>
+</tr>
+<tr class="even">
+<td>H-R3</td>
+<td>Buatan · 1000/64 · 5.000 ketat</td>
+<td>96,22</td>
+<td>94,74</td>
+<td>banyak task + jatah ketat</td>
+</tr>
+<tr class="odd">
+<td>H-S1</td>
+<td>SDSC · 300/20 · 6.000</td>
+<td>96,50</td>
+<td>94,56</td>
+<td>ukuran task sangat beragam</td>
+</tr>
+<tr class="even">
+<td>H-S2</td>
+<td>SDSC · 600/40 · 3.000 ketat</td>
+<td>99,10</td>
+<td>94,94</td>
+<td>K ≈ 71 (deadline bentrok)</td>
+</tr>
+<tr class="odd">
+<td>H-S3</td>
+<td>SDSC · 1000/64 · 20.000</td>
+<td>98,50</td>
+<td>96,12</td>
+<td></td>
+</tr>
+<tr class="even">
+<td><strong>Rata-rata</strong></td>
+<td></td>
+<td><strong>98,13</strong></td>
+<td><strong>95,91 → 96</strong></td>
+<td>S 100 · E 97,63 · K 82,60</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Dibanding #161:</strong> menang di <strong>9 dari 9
+soal</strong>, naik 4,13 poin (91,78 → 95,91).</p>
+<p><strong>Lokal (6 soal latihan × 3 seed):</strong> Q 99,1 · S 100 · E
+98,5 · K 82,2 → <strong>97</strong>. Selisih antar-seed 0,04–0,18%.</p>
+<p><strong>5 uji ekstrem, semua lolos tanpa penalti:</strong></p>
+<ul>
+<li>1000 task.</li>
+<li>Jatah sangat ketat.</li>
+<li>Ada batas biaya: cadangan 0,3% membuat penalti 0.</li>
+<li>Tanpa deadline.</li>
+<li>Kecepatan VM dibuat meleset ±16%: model meleset 25,5%, terdeteksi,
+lalu pengaman aktif.</li>
+</ul>
+<h1 id="peta-kode-ringkas--v06_multitier_id_mhsa_c6py-1658-baris">PETA
+KODE RINGKAS — <code>v06_multitier_id_mhsa_c6.py</code> (1658
+baris)</h1>
+<blockquote>
+<p><strong>Cara pakai:</strong> cari pertanyaan dosen di bagian
+<strong>&quot;Menjawab&quot;</strong>, lalu tunjuk <strong>rentang baris</strong>
+bloknya. Kalau diminta detail, tunjuk <strong>baris penting</strong> di
+dalamnya dan baca penjelasannya.</p>
+<p><strong>Singkatan:</strong></p>
+<ul>
+<li>L = Line (baris);</li>
+<li>FE = Function Evaluation (1× tanya ke evaluator);</li>
+<li>VM = Virtual Machine;</li>
+<li>SA = Simulated Annealing;</li>
+<li>MH = Moore-Hodgson;</li>
+<li>DI = Degree of Imbalance;</li>
+<li>SLA = Service Level Agreement (deadline);</li>
+<li>PE = Processing Element (core).</li>
+</ul>
+<p><code>n</code> = jumlah task, <code>m</code> = jumlah VM,
+<code>F</code> = fitness.</p>
+</blockquote>
+<h2 id="garis-besar-file-7-bagian">Garis besar file (7 bagian)</h2>
+<table>
+<thead>
+<tr class="header">
+<th>Baris</th>
+<th>Bagian</th>
+<th>Isi satu kalimat</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>L1–51</td>
+<td>Keterangan + import</td>
+<td>Ringkasan algoritma; hanya pustaka bawaan Python +
+<code>soka_sdk</code></td>
+</tr>
+<tr class="even">
+<td>L53–82</td>
+<td>Konstanta</td>
+<td>Toleransi telat, batas waktu, tabel kalibrasi</td>
+</tr>
+<tr class="odd">
+<td>L88–147</td>
+<td>1. Tebakan awal durasi</td>
+<td>Perkiraan durasi task dari tabel kalibrasi, tanpa FE</td>
+</tr>
+<tr class="even">
+<td>L153–547</td>
+<td>2. Model tiruan (Digital Twin)</td>
+<td>Kalkulator nilai buatan sendiri yang cepat</td>
+</tr>
+<tr class="odd">
+<td>L553–736</td>
+<td>3. Moore-Hodgson + jadwal awal</td>
+<td>Aturan anti-telat + 5–6 jadwal heuristik</td>
+</tr>
+<tr class="even">
+<td>L742–977</td>
+<td>4. Pengukuran durasi</td>
+<td>VM uji 3 tingkat + hitung balik</td>
+</tr>
+<tr class="odd">
+<td>L983–1108</td>
+<td>5. Pembuat langkah</td>
+<td>Cara mengubah jadwal (pindah/tukar)</td>
+</tr>
+<tr class="even">
+<td>L1113–1245</td>
+<td>6. SA + perapian</td>
+<td>Simulated Annealing + perbaikan tanpa acak</td>
+</tr>
+<tr class="odd">
+<td>L1248–1654</td>
+<td>7. <code>solve()</code></td>
+<td>Pengatur 4 tahap + pemilihan akhir</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="0-konstanta-l5382">0. Konstanta (L53–82)</h2>
+<p><strong>Menjawab:</strong> &quot;Kenapa berhenti di 80%?&quot;, &quot;Tabel angka
+itu dari mana?&quot;</p>
+<ul>
+<li><strong>L54</strong> <code>LATE_TOL = 0.05</code>: task dianggap
+telat kalau lewat &gt; 0,05 detik (sama dengan aturan evaluator).</li>
+<li><strong>L57–58</strong> <code>CPU_STOP 0.80</code>,
+<code>WALL_STOP 0.90</code>: berhenti di 80% batas waktu hitung dan 90%
+waktu nyata, supaya jawaban sempat terkirim.</li>
+<li><strong>L61–82</strong> <code>RATIO_TABLE</code>: tabel 20 kelompok
+ukuran task × 51 titik persentil, berisi &quot;biasanya durasi asli berapa
+kali perkiraan&quot;. Diambil dari file publik
+<code>calibration.json</code>.</li>
+</ul>
+<h2 id="1-calibrate_prior-l88147--tebakan-awal-durasi-tanpa-fe">1.
+<code>calibrate_prior</code> (L88–147) — tebakan awal durasi, tanpa
+FE</h2>
+<p><strong>Menjawab:</strong> &quot;Sebelum mengukur, durasi ditebak dari
+mana?&quot;, &quot;Kenapa tidak percaya perkiraan pengirim?&quot;</p>
+<ul>
+<li><strong>L93</strong> seed tetap 20261204: tebakan <strong>selalu
+sama</strong> di setiap run, sehingga hasil stabil.</li>
+<li><strong>L97–108</strong>: setiap task diambilkan contoh-contoh rasio
+dari tabel sesuai ukurannya (&quot;kalau task seukuran ini, biasanya aslinya
+×berapa&quot;).</li>
+<li><strong>L110–124</strong>: contoh-contoh itu dikelompokkan; tiap
+kelompok dihitung rata-rata koreksinya dan seberapa menyebar.</li>
+<li><strong>L141–144</strong>: hasil akhir per task berupa
+<strong>perkiraan durasi</strong> (<code>mean</code>) dan
+<strong>seberapa tidak pasti</strong> (<code>var</code>).</li>
+</ul>
+<h2 id="2-model-tiruan--digital-twin-l153547">2. Model tiruan / Digital
+Twin (L153–547)</h2>
+<p><strong>Menjawab:</strong> &quot;Model pengganti (surrogate) kalian apa?&quot;,
+&quot;Kenapa SA bisa jutaan langkah tanpa FE?&quot;, &quot;Bagaimana nilai
+dihitung?&quot;</p>
+<p><strong><code>_lateness_gauss</code> (L153–168):</strong> menghitung
+perkiraan lama telat dan peluang telat kalau waktu selesainya belum
+pasti. <strong>L155</strong>: kalau sudah pasti, pakai hitungan biasa
+(selesai − deadline).</p>
+<p><strong><code>DigitalTwin.__init__</code> (L174–208): pengaturan
+model</strong></p>
+<ul>
+<li><code>safety</code> = cadangan waktu untuk ketidakpastian
+(&quot;tambahkan sedikit untuk jaga-jaga&quot;).</li>
+<li><code>var_scale</code> = seberapa besar ketidakpastian
+dianggap.</li>
+<li><code>sla_mult</code> = pengali bobot deadline.</li>
+<li><strong>L200</strong>: bobot deadline = 0,30 ×
+<code>sla_mult</code>. Inilah bedanya SA dua fase (2,8× / 4,5×) dengan
+SA biasa.</li>
+</ul>
+<p><strong><code>vm_stats</code> (L210–315): mensimulasikan 1
+VM</strong></p>
+<ul>
+<li>Hasilnya: waktu selesai VM, beban, biaya, total telat, jumlah
+telat.</li>
+<li><strong>L229–253</strong>: VM 1 core, task dikerjakan satu per satu
+berurutan.</li>
+<li><strong>L255–297</strong>: VM 2 core, task masuk ke core yang lebih
+dulu kosong (sama seperti simulator CloudSim).</li>
+<li><strong>L299–315</strong>: VM dengan core lebih banyak.</li>
+</ul>
+<p><strong><code>compose</code> (L317–348): rumus nilai
+resmi</strong></p>
+<ul>
+<li><strong>L330</strong> ketimpangan DI.</li>
+<li><strong>L331</strong> makespan + biaya + DI.</li>
+<li><strong>L335</strong> deadline.</li>
+<li><strong>L337–342</strong> penalti; <strong>L340</strong> batas biaya
+dianggap 0,3% lebih rendah sebagai cadangan aman.</li>
+<li><strong>L343</strong> penalti × 3.</li>
+<li><strong>L344–347</strong> <code>smooth</code>: VM yang sudah &gt;
+85% makespan ikut &quot;dihukum&quot; ringan. Gunanya, SA tidak hanya mengurus 1
+VM terlama tapi juga VM yang hampir terlama.</li>
+</ul>
+<p><strong><code>FastSchedule</code> (L351–534): jadwal yang bisa
+dinilai ulang dengan cepat</strong></p>
+<ul>
+<li><strong>L362–371</strong>: data tiap VM dan total keseluruhan
+dihitung sekali di awal.</li>
+<li><strong>L373–379</strong>: menyimpan 3 VM paling lama, 3 paling
+sibuk, dan 3 paling sepi.</li>
+<li><strong>L408–492 <code>try_change</code> — kunci kecepatan:</strong>
+<ul>
+<li>kalau jadwal diubah, <strong>hanya 1–2 VM yang berubah yang dihitung
+ulang</strong> (L413–421);</li>
+<li>VM terlama/tersibuk/tersepi yang baru langsung ketemu dari simpanan
+3 teratas/terbawah, tanpa memeriksa semua VM (L423–467).</li>
+</ul></li>
+<li><strong>L494–510 <code>apply</code>:</strong> menerapkan
+perubahan.</li>
+<li><strong>L397–406 <code>sla_metric</code>:</strong> perkiraan total
+keterlambatan + penalti, dipakai untuk memperkirakan nilai K
+(kepatuhan).</li>
+</ul>
+<p><strong><code>queues_to_solution</code> (L537–547):</strong> mengubah
+antrean tiap VM menjadi format kiriman: <code>assign</code> = task di VM
+mana, <code>prio</code> = urutan ke berapa (0, 1, 2, …). Evaluator
+mengurutkan antrean menurut <code>prio</code>, jadi hasilnya sama
+persis, tapi pesannya lebih pendek.</p>
+<h2 id="3-moore-hodgson--jadwal-awal-l553736">3. Moore-Hodgson + jadwal
+awal (L553–736)</h2>
+<p><strong>Menjawab:</strong> &quot;Bagaimana menangani deadline?&quot;, &quot;Jadwal
+awal dari mana?&quot;, &quot;EDD/MCT/LPT itu apa?&quot;</p>
+<p><strong><code>moore_hodgson_queue</code> (L553–602): aturan
+anti-telat per VM</strong></p>
+<ul>
+<li><strong>L559</strong>: urutkan task dari deadline terdekat (EDD,
+Earliest Due Date).</li>
+<li><strong>L563–574 (VM 1 core):</strong> jalankan satu per satu. Kalau
+ada yang bakal telat (L569), <strong>keluarkan task yang paling
+lama</strong> ke belakang (L570–573). Hasilnya terbukti jumlah task
+telat paling sedikit.</li>
+<li><strong>L575–601 (VM 2 core):</strong> cara yang sama, dicek dengan
+simulasi 2 core (L587–594).</li>
+<li><strong>L602:</strong> antrean akhir = task yang tepat waktu dulu,
+task yang &quot;dikorbankan&quot; di belakang.</li>
+</ul>
+<p><strong><code>apply_moore_hodgson_all</code> (L605–620):</strong> MH
+dicoba di setiap VM, <strong>hanya dipakai kalau nilai model
+membaik</strong> (L617–619).</p>
+<p><strong><code>_edd_pos</code> (L623–629):</strong> saat task
+dipindah, ia disisipkan di posisi sesuai deadline-nya, jadi antrean
+tetap urut deadline.</p>
+<p><strong><code>_build_mct_queues</code> (L632–653): MCT (Minimum
+Completion Time)</strong></p>
+<ul>
+<li>Setiap task ditaruh di VM yang membuatnya <strong>paling cepat
+selesai</strong> (L641–646).</li>
+<li>Lalu setiap antrean dirapikan dengan MH (L649–652).</li>
+</ul>
+<p><strong><code>_build_composite_queues</code> (L656–705): greedy
+dengan skor gabungan</strong></p>
+<ul>
+<li>Skor per VM (L683) mempertimbangkan kenaikan makespan, waktu
+selesai, biaya, dan beban.</li>
+<li>Ditambah hukuman kalau telat (L684–689), melewati deadline global
+(L690), atau melewati batas biaya (L692).</li>
+</ul>
+<p><strong><code>build_initial_starts</code> (L708–736):</strong></p>
+<ul>
+<li><strong>L711–713</strong>: tiga urutan: deadline terdekat (EDD),
+terpanjang dulu (LPT), terpendek dulu (SPT).</li>
+<li><strong>L714–720</strong>: 5 jadwal awal: <code>edd_mct</code>,
+<code>lpt_mct</code>, <code>spt_mct</code>, <code>cg_bal</code>
+(seimbang), <code>cg_cost</code> (hemat biaya).</li>
+<li><strong>L722–735</strong> <code>min_cost</code>: hanya kalau ada
+batas biaya. Task ditaruh di VM termurah, sebagai cadangan yang pasti
+tidak kena penalti biaya.</li>
+</ul>
+<h2 id="4-pengukuran-durasi-l742977--ide-utama">4. Pengukuran durasi
+(L742–977) — ide utama</h2>
+<p><strong>Menjawab:</strong> &quot;Bagaimana tahu durasi asli?&quot;, &quot;Berapa FE
+untuk mengukur?&quot;, &quot;Kenapa ada VM kosong?&quot;, &quot;Kenapa 3 tingkat?&quot;, &quot;Newton
+itu apa?&quot;</p>
+<p><strong><code>measure_tier_batch</code> (L817–977):</strong></p>
+<ul>
+<li><strong>L834–839 Pilih VM uji:</strong> untuk setiap ukuran RAM,
+dipilih 1 VM yang <strong>paling lambat</strong> (core paling sedikit,
+MIPS paling kecil), supaya efek tiap task paling terasa. Hasilnya 3–4 VM
+uji.</li>
+<li><strong>L841–848:</strong> setiap task yang belum terukur diukur di
+VM uji <strong>terkecil</strong> yang boleh menampungnya (sesuai
+RAM).</li>
+<li><strong>L856 Perkiraan seberapa jelas efeknya:</strong>
+<code>sig_est</code> = perkiraan kenaikan nilai kalau task ini ditaruh
+di VM uji.</li>
+<li><strong>L859–871 Pilih task yang diukur, sesuai jatah:</strong> task
+terbesar didahulukan (L859). <strong>L864</strong>: task yang efeknya
+&lt; 0,0018 dilewati, karena tidak akan terlihat setelah pembulatan.
+Biayanya per tingkat = 1 jadwal dasar + 1 per task.</li>
+<li><strong>L884–893 VM kosong (<code>z_empty</code>):</strong> dipilih
+VM kecil yang boleh dikosongkan tanpa membuat task lain kehilangan
+tempat (L887). Fungsinya jadi titik nol tetap untuk hitungan
+ketimpangan.</li>
+<li><strong>L895–909 Jadwal dasar:</strong> task dibagi secara MCT ke VM
+selain VM uji dan VM kosong, lalu diurutkan menurut deadline.</li>
+<li><strong>L917–935 Pemberat:</strong> task (yang <strong>sudah terukur
+didahulukan</strong>, L919) dipindah ke VM uji sampai VM uji ≥ 1,85× VM
+lain + task target terbesar (L925). Jadi VM uji pasti yang paling lama.
+Kalau VM uji punya 2 core, pemberat diurutkan dari yang terpanjang
+supaya kedua core seimbang (L935).</li>
+<li><strong>L940–951 Jadwal uji:</strong> untuk tiap task target, buat 1
+jadwal di mana task itu dipindah ke ujung antrean VM uji (L950).</li>
+<li><strong>L953–955 Kirim:</strong> jadwal dasar + semua jadwal uji
+dalam 1 kiriman. <strong>FE = 1 + jumlah task yang diukur.</strong></li>
+<li><strong>L959 Langkah pembulatan:</strong> misalnya nilai 1,234 →
+langkahnya 0,001.</li>
+<li><strong>L960–966:</strong> data disimpan, lalu dihitung balik.</li>
+<li><strong>L968–975 Hitung ulang 2×, tanpa FE:</strong> setelah semua
+tingkat terukur, rata-rata beban jadi lebih tepat, jadi hitung balik
+diulang memakai data yang sama.</li>
+</ul>
+<p><strong><code>_invert_tier</code> (L742–814): hitung balik
+durasi</strong></p>
+<ul>
+<li><strong>L762–790 <code>_pred_df</code>:</strong> &quot;kalau durasi task
+= x, model memperkirakan nilai naik berapa?&quot;</li>
+<li><strong>L795:</strong> kenaikan nilai <strong>sebenarnya</strong>
+dari evaluator (jadwal uji − jadwal dasar).</li>
+<li><strong>L798–804 Metode Newton, 5 kali:</strong> tebak x, bandingkan
+prediksi dengan kenyataan, betulkan tebakan. x dibatasi 0,12–7× tebakan
+awal supaya tidak liar.</li>
+<li><strong>L805–810 Syarat diterima:</strong> efek task harus ≥ 3,5×
+langkah pembulatan, supaya bukan noise. Tingkat ketidakpastian baru
+dicatat di L807.</li>
+<li><strong>L812–813:</strong> hasil disimpan sekaligus setelah semua
+task di tingkat itu selesai dihitung, supaya hitungan task berikutnya
+tidak terganggu.</li>
+</ul>
+<h2 id="5-pembuat-langkah-l9831108">5. Pembuat langkah (L983–1108)</h2>
+<p><strong>Menjawab:</strong> &quot;Jenis perubahan (neighborhood) apa saja
+yang dicoba?&quot;</p>
+<ul>
+<li><strong><code>_move_task</code> L983–990:</strong> pindahkan 1 task
+ke VM lain, disisipkan sesuai deadline.</li>
+<li><strong><code>_late_tasks_vm</code> L993–1007:</strong> cari task
+yang telat di 1 VM.</li>
+<li><strong><code>_random_change</code> L1010–1046 (acak):</strong>
+<ul>
+<li>44% pindah task (L1013–1016);</li>
+<li>32% tukar 2 task antar-VM, setengahnya dipilih yang panjangnya mirip
+supaya beban tidak rusak (L1017–1037);</li>
+<li>24% ubah urutan di dalam 1 VM (L1038–1046).</li>
+</ul></li>
+<li><strong><code>_targeted_change</code> L1049–1107
+(bertujuan):</strong>
+<ul>
+<li><strong>Biaya:</strong> kalau biaya &gt; 98% batas, pindah task dari
+VM termahal ke 3 VM termurah (L1054–1060).</li>
+<li><strong>42%:</strong> pindah task dari VM terlama/tersibuk ke 4 VM
+paling ringan (L1061–1069).</li>
+<li><strong>20%:</strong> tukar task antara VM tersibuk dan VM tersepi;
+pasangannya kira-kira 0,75× panjangnya (L1070–1084).</li>
+<li><strong>38%, urusan deadline:</strong>
+<ul>
+<li>pilih VM yang ada task telat (L1086);</li>
+<li>25% jalankan MH di VM itu (L1090–1095);</li>
+<li>selain itu majukan task telat di antrean (L1099–1103) atau pindahkan
+ke VM yang lebih cepat (L1104–1106).</li>
+</ul></li>
+</ul></li>
+</ul>
+<h2 id="6-sa--perapian-l11131245">6. SA + perapian (L1113–1245)</h2>
+<p><strong>Menjawab:</strong> &quot;Bagaimana SA bekerja?&quot;, &quot;Suhunya diatur
+bagaimana?&quot;, &quot;Apa itu polish/2-opt?&quot;</p>
+<p><strong><code>run_sa</code> (L1113–1158):</strong></p>
+<ul>
+<li><strong>L1121:</strong> suhu awal kecil, 0,1% dari nilai
+jadwal.</li>
+<li><strong>L1130–1139:</strong> setiap 256 langkah, cek progres
+(berdasarkan waktu):
+<ul>
+<li><strong>L1134</strong> efek <code>smooth</code> dikurangi sampai
+hilang di 55% waktu;</li>
+<li><strong>L1136</strong> target &quot;berapa persen langkah jelek diterima&quot;
+turun dari 28% ke 0,15%;</li>
+<li><strong>L1138</strong> kalau langkah jelek terlalu jarang diterima,
+suhu dinaikkan (×1,25); kalau terlalu sering, diturunkan (×0,8).</li>
+</ul></li>
+<li><strong>L1140–1143:</strong> setelah 35% waktu, 1 dari 4 langkah
+adalah langkah bertujuan; sisanya acak.</li>
+<li><strong>L1146–1152 Aturan terima:</strong> langkah lebih baik selalu
+diambil; langkah lebih jelek diambil dengan peluang
+<code>exp(−selisih/suhu)</code> (L1150). Makin jelek atau makin dingin,
+makin jarang diambil.</li>
+<li><strong>L1154–1158:</strong> simpan jadwal terbaik
+<strong>setelah</strong> <code>smooth</code> hilang (nilai murni), lalu
+kembalikan.</li>
+</ul>
+<p><strong><code>deterministic_twin_polish</code> (L1161–1245): perapian
+tanpa acak, maks 4 putaran</strong></p>
+<ol type="1">
+<li><strong>L1174–1196 Pindah terbaik:</strong> setiap task (dari VM
+tersibuk dulu) dicoba di semua VM yang boleh, lalu ambil posisi
+terbaik.</li>
+<li><strong>L1198–1235 Tukar sibuk↔︎sepi (2-opt swap):</strong> 4 VM
+tersibuk × 6 VM tersepi; coba tukar pasangan task yang RAM-nya cocok
+(L1215, L1220), dengan syarat task yang masuk ke VM sibuk tidak lebih
+panjang (&lt; 1,15×, L1223).</li>
+<li><strong>L1237–1242:</strong> MH di semua VM.</li>
+</ol>
+<ul>
+<li><strong>L1243:</strong> kalau satu putaran tidak ada perbaikan,
+berhenti (sudah mentok).</li>
+</ul>
+<p><strong><code>make_ctx</code> (L1248–1273):</strong> daftar task yang
+bisa dipindah. <strong>L1258–1263:</strong> saat memilih task, 45% acak
+biasa dan 55% lebih sering memilih task besar (karena efeknya lebih
+besar).</p>
+<h2 id="7-solve-l12791654">7. <code>solve()</code> (L1279–1654)</h2>
+<p><strong>Menjawab:</strong> &quot;Jelaskan alurnya&quot;, &quot;Kapan FE dipakai?&quot;,
+&quot;Kenapa E tinggi?&quot;, &quot;Jawaban akhir dipilih bagaimana?&quot;</p>
+<p><strong>Persiapan (L1280–1325):</strong></p>
+<ul>
+<li><strong>L1284–1290:</strong> batas waktu dan fungsi
+<code>time_left()</code> (&quot;masih ada waktu?&quot;).</li>
+<li><strong>L1287:</strong> <code>tight</code> (jatah ketat) kalau jatah
+≤ 8× jumlah task.</li>
+<li><strong>L1292:</strong> <code>allowed</code> = daftar VM yang boleh
+untuk tiap task (cukup RAM). <strong>Inilah jaminan RAM.</strong></li>
+<li><strong>L1295–1297:</strong> catatan jadwal yang sudah dikirim,
+jadwal terbaik, dan kumpulan calon jawaban akhir.</li>
+<li><strong>L1299–1306 <code>_update_best</code>:</strong> nilai lebih
+kecil langsung jadi juara. Kalau nilainya sama (karena pembulatan),
+pilih yang menurut model lebih bagus dan telatnya lebih sedikit.</li>
+<li><strong>L1308–1325 <code>evaluate_batch</code> (pembungkus tanya ke
+evaluator):</strong>
+<ul>
+<li>buang kembaran (L1311–1314);</li>
+<li>potong sesuai sisa jatah (L1317);</li>
+<li><strong>L1318: satu-satunya <code>evaluate()</code></strong>;</li>
+<li>catat juara (L1323–1324).</li>
+</ul></li>
+</ul>
+<p><strong>Tahap 1, L1330–1343 (1 FE):</strong></p>
+<ul>
+<li>tebakan durasi (L1330), 5–6 jadwal awal (L1332);</li>
+<li>model yang hati-hati (L1333);</li>
+<li>pilih jadwal awal terbaik (L1334), SA singkat (L1335), perapian
+(L1336);</li>
+<li><strong>L1343: kirim 1 jadwal.</strong></li>
+</ul>
+<p><strong>Tahap 2, L1348–1393 (ukur):</strong></p>
+<ul>
+<li><strong>L1348–1351 Gelombang 1:</strong> jatah ukur = 9,4% jatah
+total − yang sudah terpakai − 6 (cadangan).</li>
+<li><strong>L1358–1361 Perlu gelombang 2?</strong> Ya, kalau jatah
+ketat, masih ≥ 12 task penting belum terukur, dan sisa jatah &gt;
+18%.</li>
+<li><strong>L1364–1383:</strong> 2 SA dengan data gelombang 1;
+<strong>L1375: kirim 2 jadwal sebelum titik cek 10%.</strong></li>
+<li><strong>L1386–1390 Gelombang 2:</strong> ukur sampai jatah terpakai
+±25% − 8.</li>
+</ul>
+<p><strong>Tahap 3, L1399–1461 (5 FE):</strong></p>
+<ul>
+<li><strong>L1400–1405: 6 pengaturan model:</strong>
+<ul>
+<li><code>tw_exact</code> (sedang);</li>
+<li><code>tw_det</code> (anggap pasti);</li>
+<li><code>tw_rob1</code> (sangat hati-hati);</li>
+<li><code>tw_phi</code> (deadline ×1,75);</li>
+<li><code>tw_hi1</code> (×2,8);</li>
+<li><code>tw_hi2</code> (×4,5).</li>
+</ul></li>
+<li><strong>L1411:</strong> porsi waktu dikecilkan (0,72) kalau
+gelombang 2 sudah memakan waktu; kalau tidak, 0,84.</li>
+<li><strong>L1413–1419: daftar 5 SA</strong>: nama, model untuk SA,
+model untuk perapian, jadwal awal, porsi waktu.</li>
+<li><strong>L1427–1434:</strong> jalankan. Untuk SA dua fase,
+perapiannya memakai model berbeda (L1431–1432).</li>
+<li><strong>L1436–1437: kirim 5 jadwal.</strong></li>
+<li><strong>L1441–1458:</strong> catat semua hasil ke kumpulan calon
+jawaban akhir, simpan jadwal yang paling seimbang (L1452–1454), dan
+jadikan yang nilainya terbaik sebagai titik mulai tahap 4
+(L1455–1457).</li>
+</ul>
+<p><strong>Tahap 4, L1467–1626 (sisa FE):</strong></p>
+<ul>
+<li><strong>L1467:</strong> jumlah kiriman per putaran: 10 (ketat), 20
+(biasa), 28 (≥ 800 task).</li>
+<li><strong>L1483–1485 Pengecekan kejujuran model:</strong> selisih
+model vs evaluator. Kalau &gt; 2,5%, lebih banyak coba acak (22% →
+45%).</li>
+<li><strong>L1487–1491:</strong> perulangan; progres = yang paling jauh
+di antara jatah, waktu nyata, dan waktu hitung.</li>
+<li><strong>L1494–1507 Atur kecepatan:</strong> kalau waktu kurang,
+kiriman per putaran diperbesar 1,6×/2,5×/4× (maks 96).</li>
+<li><strong>L1510–1513:</strong> di 12% terakhir, model diganti ke versi
+yang lebih peduli deadline (×1,85).</li>
+<li><strong>L1516–1558 Sapuan akhir (maks 7 FE, L1548):</strong> setelah
+jatah &gt; 51% dan progres ≥ 86%, kirim:
+<ul>
+<li>4 variasi MH dengan kelonggaran berbeda (L1525–1530);</li>
+<li>2 perapian ulang jadwal paling seimbang (L1532–1537);</li>
+<li>1 SA dua fase singkat (L1539–1547).</li>
+</ul></li>
+<li><strong>L1560–1574 Saring calon:</strong> buat 3–4× calon perubahan
+(selang-seling bertujuan/acak), nilai di model, ambil yang terbaik +
+beberapa acak.</li>
+<li><strong>L1576: kirim.</strong></li>
+<li><strong>L1580–1615 Terima perbaikan:</strong>
+<ul>
+<li>kalau ada beberapa yang membaik, coba <strong>gabungkan</strong>
+2/4/8 perubahan yang tidak saling tumpang tindih VM (L1587–1599);
+<strong>L1601: kirim 1–3 gabungan</strong>;</li>
+<li>kalau gabungan lebih bagus, pakai gabungan; kalau tidak, pakai
+perubahan tunggal terbaik (L1612).</li>
+</ul></li>
+<li><strong>L1617–1625 Jalan di dataran (plateau walk):</strong> kalau
+nilai evaluator sama persis (karena pembulatan) tapi model bilang lebih
+baik, tetap pindah.</li>
+<li><strong>L1627:</strong> jatah habis → keluar dengan aman.</li>
+</ul>
+<p><strong>Pemilihan jawaban akhir (L1632–1654):</strong></p>
+<ul>
+<li><strong>L1632:</strong> bawaannya = jadwal dengan nilai
+terbaik.</li>
+<li><strong>L1633–1638:</strong> pemilihan seimbang hanya aktif kalau
+ada deadline, ≥ 35% task terukur, dan model tidak meleset &gt;
+2,5%.</li>
+<li><strong>L1640–1646:</strong> dari jadwal yang nilainya paling banyak
+1,05% lebih jelek dari juara, pilih yang <strong>nilai + 0,26 ×
+perkiraan keterlambatan</strong> paling kecil.</li>
+<li><strong>L1649–1653:</strong> catatan log ditulis ke stderr (jalur
+pesan error), karena stdout dipakai untuk komunikasi dengan judge.</li>
+<li><strong>L1654:</strong> kembalikan jawaban.</li>
+</ul>
+</body>
+</html>
