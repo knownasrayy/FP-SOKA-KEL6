@@ -17,6 +17,7 @@
 
 | # | Berkas | Kegunaan Saat Ujian Lisan | Prioritas Baca |
 | :---: | :--- | :--- | :---: |
+| **★** | [`README_KETENTUAN_UJIAN.md`](./README_KETENTUAN_UJIAN.md) | **Ketentuan Resmi 11 Poin + Strategi Cerdas Cermat 4 Ronde**: aturan **tanpa laptop (wajib print)**, timer 30/35 dtk, simulasi nilai base `96`, template jawaban 35 dtk, & **Kamus Kilat 3-Detik "Kata Kunci → Baris Kode"** anti-`−2`! | **WAJIB PRINT!** |
 | **01** | [`01_strategy_card_final.md`](./01_strategy_card_final.md) | **Strategy Card Final** (selaras 100% dengan kode `#203`), pemetaan setiap klaim ke nomor baris kode, & panduan menjawab pertanyaan soal **Deklarasi AI**. | **Wajib** |
 | **02** | [`02_bedah_kode_baris_demi_baris.md`](./02_bedah_kode_baris_demi_baris.md) | **Peta Bedah Kode `v06` (`L1–L1658`)**: diagram alur `solve()`, daftar **7 titik pemanggil `evaluate_batch()`** beserta jumlah FE eksak, dan fungsi setiap blok kode. | **Wajib** |
 | **03** | [`03_bank_soal_jawaban_ujian_lisan.md`](./03_bank_soal_jawaban_ujian_lisan.md) | **25 Pertanyaan & Jawaban Kritis Ala Dosen SOKA** (kode/baris spesifik, budget FE, surrogate vs aktual, rumus, instance lemah `H-R1/H-R3/H-S1/H-S2`, & etika AI). | **Wajib** |
