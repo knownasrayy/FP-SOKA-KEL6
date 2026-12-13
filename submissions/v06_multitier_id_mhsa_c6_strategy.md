@@ -21,7 +21,7 @@ MultiTierID-MHSA-C6 adalah algoritma hybrid 4-tahap (pure Python stdlib) yang me
 
 3. Fast Incremental DigitalTwin + Two-Phase High-SLA SA -> Rubric-Phi Polish: model moment-aware inkremental O(n/m) dengan total inkremental & top-3 extrema O(1) menjalankan 5 run penuh di 0 FE: 3 jangkar pure-F (sa_exact, sa_det, sa_rob1) dan 2 varian Two-Phase (SA ber-bobot SLA tinggi 2.8 & 4.5 untuk melewati barier diskrit deadline, lalu dipoles makespan & DI-nya pada bobot rubrik 1.75). Setiap run ditutup Exhaustive Deterministic Polish (best_relocate + Hot<->Cold 2-Opt Swap + Exact Per-VM Moore-Hodgson 1||sum U_j).
 
-4. Oracle Local Search + Seleksi Akhir Sadar-Rubrik: sisa FE dipakai untuk pencarian lokal terpandu DigitalTwin (relocate, size-matched swap, targeted hot-VM/late-task rescue, per-VM Moore-Hodgson) dengan Multi-Tier Combo Acceptance, plateau walk sadar-tie_score pada 4 angka penting, deteksi otomatis model_gap > 2.5% (meningkatkan eksplorasi oracle ke 45% jika ada hidden VM MIPS jitter), serta seleksi solusi akhir berbasis kurva Pareto terukur (Phi = F + 0.23*SLA_hat dengan pagar ketat dF <= 0.90% F*, otomatis nonaktif bila model_gap > 2.5%).
+4. Oracle Local Search + Seleksi Akhir Sadar-Rubrik: sisa FE dipakai untuk pencarian lokal terpandu DigitalTwin (relocate, size-matched swap, targeted hot-VM/late-task rescue, per-VM Moore-Hodgson) dengan Multi-Tier Combo Acceptance, plateau walk sadar-tie_score pada 4 angka penting, deteksi otomatis model_gap > 2.5% (meningkatkan eksplorasi oracle ke 45% jika ada hidden VM MIPS jitter), serta seleksi solusi akhir berbasis kurva Pareto terukur (Phi = F + 0.26*SLA_hat dengan pagar ketat dF <= 1.05% F*, otomatis nonaktif bila model_gap > 2.5%).
 ```
 
 ### 2. Pemakaian Evaluation Budget (FE) & Surrogate
@@ -36,7 +36,7 @@ Alokasi budget FE dirancang sadar-checkpoint (10%, 25%, 50% FE):
 ### 3. Penanganan Deadline (SLA), Cost Cap, & Constraint RAM
 ```text
 1. Constraint RAM (100% feasible): seluruh konstruksi awal, pengukuran lintas tier RAM (SMALL/MEDIUM/LARGE/XLARGE), operator relocate, size-matched swap, Hot<->Cold 2-opt swap, dan pencarian lokal oracle hanya memilih VM dari problem.eligible_vms(i).
-2. Deadline / SLA (Compliance K): di setiap VM diterapkan Exact Per-VM Moore-Hodgson (1||sum U_j beserta ekstensi 2-PE) saat inisialisasi, selama SA/polish, dan pada sapuan akhir (4 variasi margin 0.86..1.12). Varian Two-Phase High-SLA SA -> Rubric-Phi Polish + seleksi akhir sadar-rubrik (berpagar dF <= 0.90% F* dan guard model_gap <= 2.5%) memangkas keterlambatan secara konsisten tanpa mengorbankan kualitas Q maupun konsistensi S.
+2. Deadline / SLA (Compliance K): di setiap VM diterapkan Exact Per-VM Moore-Hodgson (1||sum U_j beserta ekstensi 2-PE) saat inisialisasi, selama SA/polish, dan pada sapuan akhir (4 variasi margin 0.86..1.12). Varian Two-Phase High-SLA SA -> Rubric-Phi Polish + seleksi akhir sadar-rubrik (berpagar dF <= 1.05% F* dan guard model_gap <= 2.5%) memangkas keterlambatan secara konsisten tanpa mengorbankan kualitas Q maupun konsistensi S.
 3. Cost Cap (cost_max) & Global Deadline (deadline_s): menyertakan jangkar zero-penalty min_cost saat cost_max aktif, penalti eksplisit lambda*over di konstruksi & DigitalTwin dengan cushion aman 0.997*cost_max agar fluktuasi <0.3% durasi tidak pernah menimbulkan penalti biaya (terbukti pen=0.0000 pada stress-test S-CostCap), serta operator khusus pemindahan task dari VM termahal ke termurah saat biaya mendekati plafon.
 ```
 
