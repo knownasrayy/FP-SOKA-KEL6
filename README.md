@@ -18,6 +18,7 @@ Repositori acuan dan pengerjaan Final Project mata kuliah **Strategi Optimasi Ko
 | **Benchmark Tools** | [`tools/`](./tools/README.md) | Skrip benchmark otomatis (`tools/benchmark.py`) untuk evaluasi paralel 6 public instance × 3 seed (`Q, S, E, K, Nilai, CPMK`). |
 | **Experiments (4 Track)** | [`experiments/`](./experiments/README.md) | Area kerja parsial 4 anggota (`member1_track_a/` s.d. `member4_track_d/`) bebas konflik Git. |
 | **Submissions** | [`submissions/`](./submissions/README.md) | Arsip kandidat solver `.py` siap upload beserta dokumen Strategy Card `.md`. |
+| **Ujian Lisan (`#203`)** | [`ujian-lisan/`](./ujian-lisan/README.md) | Paket lengkap persiapan Ujian Lisan untuk submission final **`MultiTierID-MHSA-C6`** (`#203`, `96/100 · Grade A`): Strategy Card final, bedah kode baris-per-baris, bank 25 Q&A dosen, analisis `Compare` & 9 hidden instance, cheat sheet rumus, dan simulasi 4 anggota. |
 
 ## Jadwal Contest
 
