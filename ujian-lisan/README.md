@@ -3,7 +3,7 @@
 > **Kontes:** Final Project SOKA — *Hybrid Task Scheduling 2026* (Departemen Teknologi Informasi ITS)  
 > **Submission Final (`★`):** **Submission `#203` — `MultiTierID-MHSA-C6`** (`v06`, kategori `Hybrid`)  
 > **Skor Resmi Server (9 Hidden × 3 Seed = 27 Run):** **`96 / 100 (Grade A)`** *(`95.91` mentah · `Q = 98.13` · `S = 100.00` · `E = 97.63` · `K = 82.60` · `CPMK-3 = 98.40`)*  
-> **Berkas Kode Final:** [`../submissions/v06_multitier_id_mhsa_c6.py`](../submissions/v06_multitier_id_mhsa_c6.py) *(1.658 baris · 75,6 KB · 100% pure Python stdlib)*
+> **Berkas Kode Final (Salinan Identik di Folder Ini):** [`./v06_multitier_id_mhsa_c6.py`](./v06_multitier_id_mhsa_c6.py) *(byte-for-byte sama dengan [`../submissions/v06_multitier_id_mhsa_c6.py`](../submissions/v06_multitier_id_mhsa_c6.py) · 1.658 baris · 75,6 KB · 100% pure Python stdlib)*
 
 ---
 
@@ -23,6 +23,8 @@
 | **04** | [`04_analisis_hasil_dan_compare.md`](./04_analisis_hasil_dan_compare.md) | **Data Resmi Server, Lokal, Stress-Test & `Compare`**: progres `#61 (83) → #66 (85) → #156 (87) → #161 (92) → #203 (96)`, rincian 9 hidden instance, dan 5 skenario ekstrem. | **Penting** |
 | **05** | [`05_cheat_sheet_rumus_dan_parameter.md`](./05_cheat_sheet_rumus_dan_parameter.md) | **Contekan Cepat 1 Halaman**: seluruh rumus `fitness`, `Q`, `S`, `E`, `K`, `CPMK`, tabel konstanta kunci `v06` + alasan ilmiahnya, serta jebakan jawaban yang harus dihindari. | **Bawa / Buka** |
 | **06** | [`06_simulasi_dan_pembagian_4_anggota.md`](./06_simulasi_dan_pembagian_4_anggota.md) | **Pembagian Peran 4 Anggota, Checklist Kesiapan Lisan, & Skrip Simulasi 15 Menit** agar semua 4 anggota siap ditanya acak oleh dosen. | **Latihan Tim** |
+| **07** | [`07_cuplikan_kode_kunci.md`](./07_cuplikan_kode_kunci.md) | **Cuplikan Kode Kunci Verbatim Bernomor Baris (`L53–L1658`)**: blok kode inti lengkap dengan nomor baris asli untuk langsung dibaca saat dosen menunjuk baris tertentu. | **Buka Saat Ujian** |
+| **Kode** | [`v06_multitier_id_mhsa_c6.py`](./v06_multitier_id_mhsa_c6.py) | **Salinan Lengkap Kode Final `#203` (`MultiTierID-MHSA-C6`)** identik byte-for-byte (SHA-256 sama) agar seluruh folder `ujian-lisan/` mandiri 100%. | **Kode Utama** |
 
 ---
 
